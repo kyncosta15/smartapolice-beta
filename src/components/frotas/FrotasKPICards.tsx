@@ -32,7 +32,7 @@ export function FrotasKPICards({
     return (
       <div className="mb-4 md:mb-6">
         <div className="text-[10px] font-semibold tracking-[0.18em] text-muted-foreground/70 mb-3 uppercase">
-          Versão refinada · Dashboard de Frotas
+          Versão refinada · Categorias de Frotas
         </div>
         <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4">
           {[...Array(4)].map((_, i) => (
