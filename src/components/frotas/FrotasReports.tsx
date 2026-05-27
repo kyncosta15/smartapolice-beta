@@ -998,7 +998,298 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
     }
   };
 
-  // ============== UI HELPERS ==============
+  // ============== DASHBOARD DA FROTA ==============
+  const handleExportPDFDashboard = async () => {
+    if (veiculosToExport.length === 0) {
+      toast({ title: 'Nenhum veículo', description: 'Selecione ao menos um veículo.', variant: 'destructive' });
+      return;
+    }
+    setGenerating('pdf-dash');
+    try {
+      // 1) Buscar apólices vigentes para os veículos (por placa)
+      const placas = Array.from(new Set(
+        veiculosToExport.map(v => (v.placa || '').toUpperCase().replace(/[^A-Z0-9]/g, '')).filter(Boolean)
+      ));
+      const placasUpper = new Set(placas);
+
+      let policiesRows: Array<{ placa: string | null; fim_vigencia: string | null; status: string | null; seguradora: string | null; valor_mensal_num: number | null }> = [];
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const { data } = await supabase
+            .from('policies')
+            .select('placa, fim_vigencia, status, seguradora, valor_mensal_num')
+            .eq('user_id', user.id);
+          policiesRows = (data || []) as any[];
+        }
+      } catch (e) {
+        console.warn('policies fetch failed', e);
+      }
+      // map placa normalizada -> apolice mais recente (fim_vigencia maior)
+      const policyByPlate = new Map<string, typeof policiesRows[number]>();
+      policiesRows.forEach(p => {
+        const norm = (p.placa || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!norm || !placasUpper.has(norm)) return;
+        const cur = policyByPlate.get(norm);
+        const a = p.fim_vigencia ? String(p.fim_vigencia) : '';
+        const b = cur?.fim_vigencia ? String(cur.fim_vigencia) : '';
+        if (!cur || a > b) policyByPlate.set(norm, p);
+      });
+
+      // 2) KPIs
+      const total = veiculosToExport.length;
+      const segurados = veiculosToExport.filter(v => v.status_seguro === 'segurado' || v.status_seguro === 'com_seguro').length;
+      const semSeguro = veiculosToExport.filter(v => v.status_seguro === 'sem_seguro').length;
+      const pendentes = total - segurados - semSeguro;
+
+      const today = new Date();
+      const todayStr = today.toISOString().slice(0, 10);
+      const in30 = new Date(today); in30.setDate(in30.getDate() + 30);
+      const in30Str = in30.toISOString().slice(0, 10);
+
+      type VencItem = { placa: string; veiculo: string; seguradora: string; fim_vigencia: string; diasRestantes: number };
+      const vencendo: VencItem[] = [];
+      const vencidas: VencItem[] = [];
+      veiculosToExport.forEach(v => {
+        const norm = (v.placa || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const p = policyByPlate.get(norm);
+        if (!p?.fim_vigencia) return;
+        const fim = String(p.fim_vigencia).slice(0, 10);
+        const [fy, fm, fd] = fim.split('-').map(Number);
+        const [ty, tm, td] = todayStr.split('-').map(Number);
+        const fimDate = new Date(fy, (fm || 1) - 1, fd || 1);
+        const todayDate = new Date(ty, (tm || 1) - 1, td || 1);
+        const dias = Math.round((fimDate.getTime() - todayDate.getTime()) / (1000 * 60 * 60 * 24));
+        const item: VencItem = {
+          placa: v.placa || '-',
+          veiculo: [v.marca, v.modelo].filter(Boolean).join(' ') || '-',
+          seguradora: p.seguradora || '-',
+          fim_vigencia: fim,
+          diasRestantes: dias,
+        };
+        if (fim < todayStr) vencidas.push(item);
+        else if (fim <= in30Str) vencendo.push(item);
+      });
+      vencendo.sort((a, b) => a.diasRestantes - b.diasRestantes);
+      vencidas.sort((a, b) => a.diasRestantes - b.diasRestantes);
+
+      // 3) Distribuições
+      const distBy = (key: 'categoria' | 'marca' | 'modelo') => {
+        const m = new Map<string, number>();
+        veiculosToExport.forEach(v => {
+          const raw = (v as any)[key];
+          const k = raw ? String(raw).trim() : 'Não informado';
+          m.set(k, (m.get(k) || 0) + 1);
+        });
+        return Array.from(m.entries())
+          .map(([name, count]) => ({ name, count, pct: total ? (count / total) * 100 : 0 }))
+          .sort((a, b) => b.count - a.count);
+      };
+      const distCat = distBy('categoria');
+      const distMarca = distBy('marca');
+      const distModelo = distBy('modelo').slice(0, 15);
+
+      const somaFipe = veiculosToExport.reduce((acc, v) => acc + (Number(v.preco_fipe) || 0), 0);
+
+      // 4) PDF
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+
+      const rawEmpresa = clienteNome || activeEmpresaName || 'Empresa';
+      const empresa = rawEmpresa.replace(/^Cliente\s*-\s*/i, '').trim() || 'Empresa';
+      const tituloRel = reportTitle && reportTitle !== 'Relatório de Frotas'
+        ? reportTitle
+        : 'Dashboard da Frota';
+
+      const drawHeader = async () => {
+        doc.setFillColor(12, 21, 57);
+        doc.rect(0, 0, pageWidth, 26, 'F');
+        doc.setFillColor(59, 130, 246);
+        doc.rect(0, 26, pageWidth, 1.2, 'F');
+        const logo = await loadImageAsDataURL(logoSrc);
+        if (logo) {
+          const targetH = 14;
+          const ratio = logo.w / logo.h;
+          try { doc.addImage(logo.data, 'PNG', 8, 6, targetH * ratio, targetH); } catch {}
+        }
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+        doc.text(tituloRel, pageWidth / 2, 12, { align: 'center' });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+        doc.setTextColor(200, 215, 240);
+        doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}  •  ${total} veículo(s)`, pageWidth / 2, 18, { align: 'center' });
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+        doc.text('SmartControl', pageWidth - 8, 11, { align: 'right' });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
+        doc.setTextColor(200, 215, 240);
+        doc.text('Gestão Inteligente de Frotas', pageWidth - 8, 16, { align: 'right' });
+        // Empresa bar
+        doc.setFillColor(245, 247, 250);
+        doc.rect(0, 27.2, pageWidth, 9, 'F');
+        doc.setTextColor(80, 90, 110);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+        doc.text('EMPRESA', 8, 33);
+        const lw = doc.getTextWidth('EMPRESA');
+        doc.setTextColor(12, 21, 57);
+        doc.text(empresa.toUpperCase(), 8 + lw + 4, 33);
+      };
+
+      await drawHeader();
+
+      // ===== KPI Cards =====
+      const kpis = [
+        { label: 'Total de Veículos', value: String(total), tone: [12, 21, 57] as [number, number, number] },
+        { label: 'Segurados', value: String(segurados), tone: [22, 163, 74] as [number, number, number] },
+        { label: 'Sem Seguro', value: String(semSeguro), tone: [220, 38, 38] as [number, number, number] },
+        { label: 'Próx. Vencimentos (30d)', value: String(vencendo.length), tone: [217, 119, 6] as [number, number, number] },
+      ];
+      const kpiTop = 42;
+      const kpiH = 22;
+      const gap = 4;
+      const kpiW = (pageWidth - 12 - gap * 3) / 4;
+      kpis.forEach((k, i) => {
+        const x = 6 + i * (kpiW + gap);
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(228, 230, 235);
+        doc.roundedRect(x, kpiTop, kpiW, kpiH, 2, 2, 'FD');
+        doc.setFillColor(k.tone[0], k.tone[1], k.tone[2]);
+        doc.rect(x, kpiTop, 2, kpiH, 'F');
+        doc.setTextColor(110, 115, 130);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
+        doc.text(k.label.toUpperCase(), x + 5, kpiTop + 6);
+        doc.setTextColor(k.tone[0], k.tone[1], k.tone[2]);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
+        doc.text(k.value, x + 5, kpiTop + 16);
+      });
+
+      // Linha extra: pendentes + soma FIPE
+      doc.setTextColor(80, 90, 110);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+      doc.text(`Pendentes/Outros: ${pendentes}   •   Soma FIPE: ${formatBRL(somaFipe)}   •   Vencidas: ${vencidas.length}`, 6, kpiTop + kpiH + 5);
+
+      // Helper de tabela de distribuição com barras
+      const drawDistTable = (title: string, rows: { name: string; count: number; pct: number }[], startY: number): number => {
+        if (startY + 18 > pageHeight - 14) { doc.addPage(); startY = 41; }
+        doc.setFillColor(12, 21, 57);
+        doc.rect(6, startY, pageWidth - 12, 7, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+        doc.text(title.toUpperCase(), 9, startY + 4.8);
+        doc.text(`${rows.length} itens`, pageWidth - 9, startY + 4.8, { align: 'right' });
+        const head = [['Item', 'Qtd', '%', 'Distribuição']];
+        const body = rows.map(r => [r.name, String(r.count), `${r.pct.toFixed(1)}%`, '']);
+        autoTable(doc, {
+          head, body, startY: startY + 8,
+          styles: { fontSize: 8, cellPadding: 1.8, textColor: [40, 40, 40] },
+          headStyles: { fillColor: [59, 130, 246], textColor: 255, fontStyle: 'bold', fontSize: 8 },
+          alternateRowStyles: { fillColor: [248, 250, 253] },
+          columnStyles: {
+            0: { cellWidth: 70 },
+            1: { cellWidth: 18, halign: 'right' },
+            2: { cellWidth: 18, halign: 'right' },
+            3: { cellWidth: 'auto' },
+          },
+          margin: { left: 6, right: 6, top: 41 },
+          didDrawCell: (data) => {
+            if (data.section === 'body' && data.column.index === 3) {
+              const row = rows[data.row.index];
+              if (!row) return;
+              const cell = data.cell;
+              const padX = 2, padY = 2.5;
+              const barX = cell.x + padX;
+              const barY = cell.y + padY;
+              const barW = cell.width - padX * 2;
+              const barH = cell.height - padY * 2;
+              doc.setFillColor(230, 235, 245);
+              doc.rect(barX, barY, barW, barH, 'F');
+              const fill = Math.max(0, Math.min(1, row.pct / 100));
+              doc.setFillColor(59, 130, 246);
+              doc.rect(barX, barY, barW * fill, barH, 'F');
+            }
+          },
+        });
+        return (doc as any).lastAutoTable.finalY + 4;
+      };
+
+      let cursorY = kpiTop + kpiH + 10;
+      cursorY = drawDistTable('Distribuição por Categoria', distCat, cursorY);
+      cursorY = drawDistTable('Distribuição por Marcas', distMarca, cursorY);
+      cursorY = drawDistTable(`Top ${distModelo.length} Modelos`, distModelo, cursorY);
+
+      // Próximos vencimentos
+      const vencHead = [['Placa', 'Veículo', 'Seguradora', 'Vencimento', 'Dias']];
+      const vencBody = vencendo.map(v => [v.placa, v.veiculo, v.seguradora, formatDate(v.fim_vigencia), String(v.diasRestantes)]);
+      if (cursorY + 18 > pageHeight - 14) { doc.addPage(); cursorY = 41; }
+      doc.setFillColor(217, 119, 6);
+      doc.rect(6, cursorY, pageWidth - 12, 7, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text('PRÓXIMOS VENCIMENTOS (30 DIAS)', 9, cursorY + 4.8);
+      doc.text(`${vencendo.length} apólice(s)`, pageWidth - 9, cursorY + 4.8, { align: 'right' });
+      if (vencendo.length === 0) {
+        cursorY += 8;
+        doc.setFillColor(248, 250, 253);
+        doc.rect(6, cursorY, pageWidth - 12, 7, 'F');
+        doc.setTextColor(120, 120, 120);
+        doc.setFont('helvetica', 'italic'); doc.setFontSize(8);
+        doc.text('Nenhuma apólice vence nos próximos 30 dias.', 9, cursorY + 4.8);
+        cursorY += 10;
+      } else {
+        autoTable(doc, {
+          head: vencHead, body: vencBody, startY: cursorY + 8,
+          styles: { fontSize: 8, cellPadding: 1.8, textColor: [40, 40, 40] },
+          headStyles: { fillColor: [217, 119, 6], textColor: 255, fontStyle: 'bold', fontSize: 8 },
+          alternateRowStyles: { fillColor: [255, 248, 235] },
+          margin: { left: 6, right: 6, top: 41 },
+        });
+        cursorY = (doc as any).lastAutoTable.finalY + 4;
+      }
+
+      // Vencidas (se houver)
+      if (vencidas.length > 0) {
+        if (cursorY + 18 > pageHeight - 14) { doc.addPage(); cursorY = 41; }
+        doc.setFillColor(220, 38, 38);
+        doc.rect(6, cursorY, pageWidth - 12, 7, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+        doc.text('APÓLICES VENCIDAS', 9, cursorY + 4.8);
+        doc.text(`${vencidas.length} apólice(s)`, pageWidth - 9, cursorY + 4.8, { align: 'right' });
+        autoTable(doc, {
+          head: vencHead,
+          body: vencidas.map(v => [v.placa, v.veiculo, v.seguradora, formatDate(v.fim_vigencia), String(v.diasRestantes)]),
+          startY: cursorY + 8,
+          styles: { fontSize: 8, cellPadding: 1.8, textColor: [40, 40, 40] },
+          headStyles: { fillColor: [220, 38, 38], textColor: 255, fontStyle: 'bold', fontSize: 8 },
+          alternateRowStyles: { fillColor: [254, 242, 242] },
+          margin: { left: 6, right: 6, top: 41 },
+        });
+      }
+
+      // Footer
+      const pageCount = doc.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(7);
+        doc.setTextColor(120, 120, 120);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`${empresa}  •  ${tituloRel}`, 8, pageHeight - 6);
+        doc.text(`Página ${i} de ${pageCount}`, pageWidth - 8, pageHeight - 6, { align: 'right' });
+      }
+
+      const fileName = `dashboard_frota_${Date.now()}.pdf`;
+      doc.save(fileName);
+      toast({ title: '✅ Dashboard gerado', description: `${total} veículos analisados.` });
+    } catch (err: any) {
+      console.error('Erro ao gerar dashboard:', err);
+      toast({ title: 'Erro ao gerar PDF', description: err.message, variant: 'destructive' });
+    } finally {
+      setGenerating(null);
+    }
+  };
+
+
   const [columnsModalOpen, setColumnsModalOpen] = useState(false);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
   const [maintenancePreviewCount, setMaintenancePreviewCount] = useState<number | null>(null);
