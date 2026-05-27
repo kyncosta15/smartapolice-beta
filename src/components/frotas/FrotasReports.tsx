@@ -1100,7 +1100,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
       const empresa = rawEmpresa.replace(/^Cliente\s*-\s*/i, '').trim() || 'Empresa';
       const tituloRel = reportTitle && reportTitle !== 'Relatório de Frotas'
         ? reportTitle
-        : 'Dashboard da Frota';
+        : 'Relatório por Categorias';
 
       const drawHeader = async () => {
         doc.setFillColor(12, 21, 57);
@@ -1280,9 +1280,9 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
 
       const fileName = `dashboard_frota_${Date.now()}.pdf`;
       doc.save(fileName);
-      toast({ title: '✅ Dashboard gerado', description: `${total} veículos analisados.` });
+      toast({ title: '✅ Relatório gerado', description: `${total} veículos analisados.` });
     } catch (err: any) {
-      console.error('Erro ao gerar dashboard:', err);
+      console.error('Erro ao gerar relatório:', err);
       toast({ title: 'Erro ao gerar PDF', description: err.message, variant: 'destructive' });
     } finally {
       setGenerating(null);
@@ -1393,7 +1393,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
   const modeDescription =
     reportMode === 'geral' ? 'Configure filtros e colunas para exportar.' :
     reportMode === 'obra' ? 'Veículos agrupados por obra (canteiro) e por responsável.' :
-    reportMode === 'dashboard' ? 'Visão executiva: KPIs (total, segurados, sem seguro, próximos vencimentos) e distribuições por categoria, marca e modelo.' :
+    reportMode === 'dashboard' ? 'Relatório por categorias: KPIs e distribuições por categoria, marca e modelo.' :
     'Lista revisões e manutenções por veículo com data, tipo, KM, custo e observações.';
 
   const canExport = !isGenerating && filteredVeiculos.length > 0;
@@ -1465,7 +1465,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
               >
                 {([
                   { key: 'geral', label: 'Lista de veículos' },
-                  { key: 'dashboard', label: 'Dashboard' },
+                  { key: 'dashboard', label: 'Categorias' },
                   { key: 'obra', label: 'Por Obra' },
                   { key: 'revisoes', label: 'Revisões / Manutenções' },
                 ] as const).map(({ key, label }) => {
