@@ -1393,7 +1393,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
   const modeDescription =
     reportMode === 'geral' ? 'Configure filtros e colunas para exportar.' :
     reportMode === 'obra' ? 'Veículos agrupados por obra (canteiro) e por responsável.' :
-    reportMode === 'dashboard' ? 'Visão executiva: KPIs (total, segurados, sem seguro, próximos vencimentos) e distribuições por categoria, marca e modelo.' :
+    reportMode === 'dashboard' ? 'Relatório por categorias: KPIs e distribuições por categoria, marca e modelo.' :
     'Lista revisões e manutenções por veículo com data, tipo, KM, custo e observações.';
 
   const canExport = !isGenerating && filteredVeiculos.length > 0;
