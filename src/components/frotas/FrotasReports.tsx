@@ -1100,7 +1100,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
       const empresa = rawEmpresa.replace(/^Cliente\s*-\s*/i, '').trim() || 'Empresa';
       const tituloRel = reportTitle && reportTitle !== 'Relatório de Frotas'
         ? reportTitle
-        : 'Dashboard da Frota';
+        : 'Relatório por Categorias';
 
       const drawHeader = async () => {
         doc.setFillColor(12, 21, 57);
