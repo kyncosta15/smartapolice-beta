@@ -1280,7 +1280,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
 
       const fileName = `dashboard_frota_${Date.now()}.pdf`;
       doc.save(fileName);
-      toast({ title: '✅ Dashboard gerado', description: `${total} veículos analisados.` });
+      toast({ title: '✅ Relatório gerado', description: `${total} veículos analisados.` });
     } catch (err: any) {
       console.error('Erro ao gerar dashboard:', err);
       toast({ title: 'Erro ao gerar PDF', description: err.message, variant: 'destructive' });
