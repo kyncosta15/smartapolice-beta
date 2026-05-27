@@ -65,7 +65,7 @@ export function FrotasKPICards({
     <div className="mb-4 md:mb-6">
       <div className="flex items-center justify-between mb-3">
         <div className="text-[10px] font-semibold tracking-[0.18em] text-muted-foreground/70 uppercase">
-          Dashboard de Frotas
+          Categorias de Frotas
         </div>
       </div>
 
