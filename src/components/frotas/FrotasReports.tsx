@@ -1931,7 +1931,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
                 {ctas.pdf.loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                 PDF
               </Button>
-              <Button size="sm" onClick={ctas.xlsx.onClick} disabled={!canExport} className="gap-2">
+              <Button size="sm" onClick={ctas.xlsx.onClick} disabled={!canExport || (ctas.xlsx as any).disabled} className="gap-2">
                 {ctas.xlsx.loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                 Gerar Excel
               </Button>
