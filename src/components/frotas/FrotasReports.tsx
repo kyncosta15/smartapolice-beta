@@ -1378,6 +1378,12 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
         xlsx: { onClick: handleExportXLSXRevisoes, loading: generating === 'xlsx-rev' },
       };
     }
+    if (reportMode === 'dashboard') {
+      return {
+        pdf: { onClick: handleExportPDFDashboard, loading: generating === 'pdf-dash' },
+        xlsx: { onClick: handleExportPDFDashboard, loading: false, disabled: true },
+      };
+    }
     return {
       pdf: { onClick: handleExportPDF, loading: generating === 'pdf' },
       xlsx: { onClick: handleExportXLSX, loading: generating === 'xlsx' },
@@ -1387,6 +1393,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
   const modeDescription =
     reportMode === 'geral' ? 'Configure filtros e colunas para exportar.' :
     reportMode === 'obra' ? 'Veículos agrupados por obra (canteiro) e por responsável.' :
+    reportMode === 'dashboard' ? 'Visão executiva: KPIs (total, segurados, sem seguro, próximos vencimentos) e distribuições por categoria, marca e modelo.' :
     'Lista revisões e manutenções por veículo com data, tipo, KM, custo e observações.';
 
   const canExport = !isGenerating && filteredVeiculos.length > 0;
