@@ -1465,7 +1465,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
               >
                 {([
                   { key: 'geral', label: 'Lista de veículos' },
-                  { key: 'dashboard', label: 'Dashboard' },
+                  { key: 'dashboard', label: 'Categorias' },
                   { key: 'obra', label: 'Por Obra' },
                   { key: 'revisoes', label: 'Revisões / Manutenções' },
                 ] as const).map(({ key, label }) => {
