@@ -1282,7 +1282,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
       doc.save(fileName);
       toast({ title: '✅ Relatório gerado', description: `${total} veículos analisados.` });
     } catch (err: any) {
-      console.error('Erro ao gerar dashboard:', err);
+      console.error('Erro ao gerar relatório:', err);
       toast({ title: 'Erro ao gerar PDF', description: err.message, variant: 'destructive' });
     } finally {
       setGenerating(null);
