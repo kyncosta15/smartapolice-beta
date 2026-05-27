@@ -1464,7 +1464,7 @@ export function FrotasReports({ veiculos, loading }: FrotasReportsProps) {
                 className="mt-2 inline-flex p-1 rounded-xl bg-surface-2/60 border border-border"
               >
                 {([
-                  { key: 'geral', label: 'Visão Geral' },
+                  { key: 'geral', label: 'Lista de veículos' },
                   { key: 'dashboard', label: 'Dashboard' },
                   { key: 'obra', label: 'Por Obra' },
                   { key: 'revisoes', label: 'Revisões / Manutenções' },
