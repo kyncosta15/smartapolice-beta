@@ -119,9 +119,9 @@ const App = () => {
         attribute="class"
         enableSystem
         disableTransitionOnChange
+      >
         <TooltipProvider>
           <PointerEventsGuard />
-          <AuthProvider>
           <AuthProvider>
             <TenantProvider>
               <SessionTimeoutGuard>
