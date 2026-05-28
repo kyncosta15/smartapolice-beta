@@ -10,6 +10,7 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { TenantProvider } from '@/contexts/TenantContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import SessionTimeoutGuard from '@/components/SessionTimeoutGuard';
+import PointerEventsGuard from '@/components/PointerEventsGuard';
 
 const LandingPage = lazy(() => import('@/components/LandingPage').then((module) => ({ default: module.LandingPage })));
 const SystemSelection = lazy(() => import('@/components/SystemSelection'));
