@@ -16,7 +16,7 @@ async function extractViaSmartFallback(file: File, userId?: string | null): Prom
   console.log(`🧠 [Fallback nativo] Processando ${file.name} via smart-apolice-extract`);
   const base64 = await fileToBase64(file);
   const { data, error } = await supabase.functions.invoke('smart-apolice-extract', {
-    body: { filename: file.name, base64, save: true },
+    body: { filename: file.name, base64, save: false },
   });
   if (error) {
     console.error('❌ smart-apolice-extract erro:', error);
