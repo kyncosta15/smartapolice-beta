@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -15,7 +16,6 @@ export interface InsuranceApprovalRequest {
   decision_note?: string;
   created_at: string;
   decided_at?: string;
-  // Relations
   frota_veiculos?: {
     placa: string;
     marca: string;
@@ -29,37 +29,65 @@ export interface InsuranceApprovalRequest {
   };
 }
 
+const QUERY_KEY = ['insurance-approval-requests'] as const;
+
+async function fetchApprovalRequests(): Promise<InsuranceApprovalRequest[]> {
+  const { data, error } = await supabase
+    .from('insurance_approval_requests')
+    .select(`
+      *,
+      frota_veiculos(placa, marca, modelo),
+      empresas(nome)
+    `)
+    .order('created_at', { ascending: false })
+    .limit(500);
+
+  if (error) {
+    console.warn('Solicitações query:', error.message);
+    return [];
+  }
+  return (data || []) as InsuranceApprovalRequest[];
+}
+
+// Module-level flag so we only subscribe to realtime once across the whole app,
+// no matter how many components consume this hook (e.g. one badge per row).
+let realtimeSubscribed = false;
+
 export function useInsuranceApprovals() {
-  const [requests, setRequests] = useState<InsuranceApprovalRequest[]>([]);
-  const [loading, setLoading] = useState(true);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: requests = [], isLoading: loading, refetch } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchApprovalRequests,
+    staleTime: 60_000,
+    gcTime: 5 * 60_000,
+    refetchOnWindowFocus: false,
+  });
+
+  useEffect(() => {
+    if (realtimeSubscribed) return;
+    realtimeSubscribed = true;
+
+    const channel = supabase
+      .channel('insurance-approvals')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'insurance_approval_requests' },
+        () => {
+          queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+      realtimeSubscribed = false;
+    };
+  }, [queryClient]);
 
   const loadRequests = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from('insurance_approval_requests')
-        .select(`
-          *,
-          frota_veiculos(placa, marca, modelo),
-          empresas(nome)
-        `)
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        // Silently handle permission/RLS errors - just set empty
-        console.warn('Solicitações query:', error.message);
-        setRequests([]);
-        return;
-      }
-      
-      setRequests((data || []) as InsuranceApprovalRequest[]);
-    } catch (error) {
-      console.warn('Erro ao carregar solicitações:', error);
-      setRequests([]);
-    } finally {
-      setLoading(false);
-    }
+    await refetch();
   };
 
   const createRequest = async (params: {
@@ -94,7 +122,7 @@ export function useInsuranceApprovals() {
         });
       }
 
-      await loadRequests();
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEY });
       return true;
     } catch (error) {
       console.error('Erro ao criar solicitação:', error);
@@ -123,7 +151,7 @@ export function useInsuranceApprovals() {
         description: 'O status do veículo foi atualizado com sucesso.',
       });
 
-      await loadRequests();
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEY });
       return true;
     } catch (error) {
       console.error('Erro ao aprovar solicitação:', error);
@@ -150,7 +178,7 @@ export function useInsuranceApprovals() {
         description: 'A solicitação foi rejeitada.',
       });
 
-      await loadRequests();
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEY });
       return true;
     } catch (error) {
       console.error('Erro ao rejeitar solicitação:', error);
@@ -162,30 +190,6 @@ export function useInsuranceApprovals() {
       return false;
     }
   };
-
-  useEffect(() => {
-    loadRequests();
-
-    // Subscribe to changes
-    const channel = supabase
-      .channel('insurance-approvals')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'insurance_approval_requests',
-        },
-        () => {
-          loadRequests();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
 
   return {
     requests,
