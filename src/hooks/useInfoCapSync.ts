@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -90,44 +90,6 @@ export function useInfoCapSync() {
       setIsSyncing(false);
     }
   };
-
-  // Sincronizar automaticamente quando houver um usuário (desativado para permitir sincronização manual)
-  useEffect(() => {
-    const checkAndSync = async () => {
-      try {
-        // Verificar se há uma sessão ativa
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) {
-          console.log('⚠️ Nenhuma sessão ativa - pulando sincronização automática');
-          return;
-        }
-
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) {
-          console.log('⚠️ Usuário não encontrado - pulando sincronização automática');
-          return;
-        }
-
-        // Buscar documento do usuário na tabela users (pode ser null)
-        const { data: userData } = await supabase
-          .from('users')
-          .select('documento')
-          .eq('id', user.id)
-          .maybeSingle();
-
-        console.log('🔍 Documento principal:', userData?.documento || '(nenhum)');
-        console.log('ℹ️ Sincronização automática no login - sem toast');
-        
-        // Sincronizar automaticamente - mesmo sem documento principal
-        // A edge function buscará os CPFs vinculados automaticamente
-        await syncPolicies(userData?.documento || null, false);
-      } catch (error) {
-        console.error('❌ Erro ao verificar sessão:', error);
-      }
-    };
-
-    checkAndSync();
-  }, []);
 
   return {
     isSyncing,
