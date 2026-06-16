@@ -208,6 +208,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     console.log('🔐 AuthProvider: Configurando autenticação');
     let mounted = true;
     let bootstrapCancelled = false;
+    let initialSessionHandled = false;
     let loadRequestId = 0;
 
     const loadUser = async (sessionUser: User) => {
@@ -224,6 +225,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!mounted) return;
 
         if (event === 'INITIAL_SESSION') {
+          if (session?.user) {
+            initialSessionHandled = true;
+            setSession(session);
+            setTimeout(() => {
+              if (!mounted) return;
+              loadUser(session.user).finally(() => {
+                if (mounted) setLoading(false);
+              });
+            }, 0);
+          }
           return;
         }
 
@@ -259,7 +270,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       5000,
       { data: { session: null }, error: null } as any,
     ).then(({ data: { session } }) => {
-      if (!mounted || bootstrapCancelled) return;
+      if (!mounted || bootstrapCancelled || initialSessionHandled) return;
 
       setSession(session);
 
