@@ -72,6 +72,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const fetchUserAndProfile = async (sessionUserOrId: User | string) => {
     const userId = typeof sessionUserOrId === 'string' ? sessionUserOrId : sessionUserOrId.id;
     const authEmail = typeof sessionUserOrId === 'string' ? '' : sessionUserOrId.email || '';
+    const authMeta = typeof sessionUserOrId === 'string' ? {} : (sessionUserOrId.user_metadata || {}) as any;
+    const metaName =
+      authMeta.full_name ||
+      authMeta.name ||
+      authMeta.display_name ||
+      authMeta.user_name ||
+      '';
+
+    const buildFallbackName = (extra?: string | null) =>
+      extra || metaName || (authEmail ? authEmail.split('@')[0] : '') || 'Usuário';
 
     try {
       console.log('🔍 Buscando dados do usuário e perfil:', userId);
@@ -100,9 +110,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const userProfile: UserProfile = {
           id: userId,
           email: authEmail,
-          full_name: profileRow?.display_name || authEmail?.split('@')[0] || 'Usuário',
+          full_name: buildFallbackName(profileRow?.display_name),
           role: 'cliente',
-          avatar_url: profileRow?.photo_url || profileRow?.avatar_url || '',
+          avatar_url: profileRow?.photo_url || profileRow?.avatar_url || authMeta.avatar_url || '',
           is_active: true,
           is_admin: profileRow?.is_admin || false,
         };
@@ -113,11 +123,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const userProfile: UserProfile = {
         id: userData.id,
         email: userData.email,
-        full_name: userData.name || profileRow?.display_name || userData.email,
+        full_name: userData.name || profileRow?.display_name || metaName || userData.email,
         role: (userData.role || 'cliente') as UserProfile['role'],
         company: userData.company,
         phone: userData.phone,
-        avatar_url: profileRow?.photo_url || profileRow?.avatar_url || userData.avatar_url,
+        avatar_url: profileRow?.photo_url || profileRow?.avatar_url || userData.avatar_url || authMeta.avatar_url,
         is_active: userData.status === 'active',
         is_admin: profileRow?.is_admin || false,
       };
@@ -129,8 +139,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ? {
             id: userId,
             email: authEmail,
-            full_name: authEmail.split('@')[0] || 'Usuário',
+            full_name: buildFallbackName(),
             role: 'cliente',
+            avatar_url: authMeta.avatar_url || '',
             is_active: true,
             is_admin: false,
           }
@@ -138,6 +149,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { userData: null, profile: fallbackProfile };
     }
   };
+
 
   // Backwards-compat wrappers
   const fetchProfile = async (userId: string) => (await fetchUserAndProfile(userId)).profile;
