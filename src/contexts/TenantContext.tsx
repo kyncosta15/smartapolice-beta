@@ -10,7 +10,15 @@ interface TenantContextType {
   loading: boolean;
 }
 
-export const TenantContext = createContext<TenantContextType | undefined>(undefined);
+const defaultTenantContext: TenantContextType = {
+  activeEmpresaId: null,
+  activeEmpresaName: null,
+  setActiveEmpresa: () => {},
+  memberships: [],
+  loading: true,
+};
+
+export const TenantContext = createContext<TenantContextType>(defaultTenantContext);
 
 export function TenantProvider({ children }: { children: React.ReactNode }) {
   const { user, isLoading: authLoading } = useAuth();
@@ -66,8 +74,5 @@ function AuthenticatedTenantProvider({ children }: { children: React.ReactNode }
 
 export function useTenant() {
   const context = useContext(TenantContext);
-  if (context === undefined) {
-    throw new Error('useTenant must be used within a TenantProvider');
-  }
   return context;
 }
