@@ -3,31 +3,27 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 
-// Auto-recover from stale chunk hashes after a new deploy.
-// When the bundler ships new hashed assets, old tabs try to import
-// files that no longer exist and throw "Failed to fetch dynamically imported module".
-// We force a single reload to pick up the fresh asset manifest.
-const handleChunkLoadError = (message: string | undefined) => {
+// Antes recarregávamos automaticamente a página quando um chunk lazy falhava
+// ("Failed to fetch dynamically imported module"). Porém isso causava reloads
+// inesperados após um período ocioso (a rede falha ao buscar um chunk sob
+// demanda e a tela "recarregava sozinha"). Agora apenas registramos no console
+// — o usuário continua na tela atual e pode navegar normalmente.
+const logChunkLoadError = (message: string | undefined) => {
   if (!message) return;
   const isChunkError =
     message.includes('Failed to fetch dynamically imported module') ||
     message.includes('Importing a module script failed') ||
-    message.includes("error loading dynamically imported module");
+    message.includes('error loading dynamically imported module');
   if (!isChunkError) return;
-  const RELOAD_KEY = '__chunk_reload_at';
-  const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
-  // Only auto-reload once per minute to avoid loops
-  if (Date.now() - last < 60_000) return;
-  sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-  window.location.reload();
+  console.warn('[chunk] falha ao carregar módulo lazy:', message);
 };
 
 window.addEventListener('error', (event) => {
-  handleChunkLoadError(event?.message);
+  logChunkLoadError(event?.message);
 });
 window.addEventListener('unhandledrejection', (event) => {
   const reason: any = event?.reason;
-  handleChunkLoadError(typeof reason === 'string' ? reason : reason?.message);
+  logChunkLoadError(typeof reason === 'string' ? reason : reason?.message);
 });
 
 const rootElement = document.getElementById("root");
