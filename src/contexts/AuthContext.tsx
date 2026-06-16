@@ -69,12 +69,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Fetch user data + profile in parallel (single source for both)
   // Uses timeout to prevent slow/hung DB queries from blocking auth
-  const fetchUserAndProfile = async (userId: string) => {
+  const fetchUserAndProfile = async (sessionUserOrId: User | string) => {
+    const userId = typeof sessionUserOrId === 'string' ? sessionUserOrId : sessionUserOrId.id;
+    const authEmail = typeof sessionUserOrId === 'string' ? '' : sessionUserOrId.email || '';
+
     try {
       console.log('🔍 Buscando dados do usuário e perfil:', userId);
 
       const userPromise = supabase.from('users').select('*').eq('id', userId).maybeSingle();
-      const profilePromise = supabase.from('user_profiles').select('is_admin').eq('id', userId).maybeSingle();
+      const profilePromise = supabase
+        .from('user_profiles')
+        .select('is_admin, display_name, avatar_url, photo_url')
+        .eq('id', userId)
+        .maybeSingle();
 
       // 4s timeout per query — if DB/network is slow we still complete auth
       const [userResult, profileResult] = await Promise.all([
@@ -90,16 +97,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (!userData) {
-        return { userData: null, profile: null };
+        const userProfile: UserProfile = {
+          id: userId,
+          email: authEmail,
+          full_name: profileRow?.display_name || authEmail?.split('@')[0] || 'Usuário',
+          role: 'cliente',
+          avatar_url: profileRow?.photo_url || profileRow?.avatar_url || '',
+          is_active: true,
+          is_admin: profileRow?.is_admin || false,
+        };
+
+        return { userData: null, profile: userProfile };
       }
 
       const userProfile: UserProfile = {
         id: userData.id,
         email: userData.email,
-        full_name: userData.name || userData.email,
+        full_name: userData.name || profileRow?.display_name || userData.email,
         role: (userData.role || 'cliente') as UserProfile['role'],
         company: userData.company,
         phone: userData.phone,
+        avatar_url: profileRow?.photo_url || profileRow?.avatar_url || userData.avatar_url,
         is_active: userData.status === 'active',
         is_admin: profileRow?.is_admin || false,
       };
@@ -107,7 +125,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { userData, profile: userProfile };
     } catch (error) {
       console.error('💥 Erro ao buscar usuário/perfil:', error);
-      return { userData: null, profile: null };
+      const fallbackProfile: UserProfile | null = authEmail
+        ? {
+            id: userId,
+            email: authEmail,
+            full_name: authEmail.split('@')[0] || 'Usuário',
+            role: 'cliente',
+            is_active: true,
+            is_admin: false,
+          }
+        : null;
+      return { userData: null, profile: fallbackProfile };
     }
   };
 
@@ -169,7 +197,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const loadUser = async (sessionUser: User) => {
       if (lastFetchedUserId === sessionUser.id) return;
       lastFetchedUserId = sessionUser.id;
-      const { userData, profile: profileData } = await fetchUserAndProfile(sessionUser.id);
+      const { userData, profile: profileData } = await fetchUserAndProfile(sessionUser);
       if (!mounted) return;
       applyUserAndProfile(sessionUser, userData, profileData);
     };
