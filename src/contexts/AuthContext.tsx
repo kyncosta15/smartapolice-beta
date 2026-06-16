@@ -74,7 +74,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.log('🔍 Buscando dados do usuário e perfil:', userId);
 
       const userPromise = supabase.from('users').select('*').eq('id', userId).maybeSingle();
-      const profilePromise = supabase.from('user_profiles').select('is_admin').eq('id', userId).maybeSingle();
+      const profilePromise = supabase
+        .from('user_profiles')
+        .select('is_admin, display_name, avatar_url, photo_url')
+        .eq('id', userId)
+        .maybeSingle();
 
       // 4s timeout per query — if DB/network is slow we still complete auth
       const [userResult, profileResult] = await Promise.all([
@@ -89,17 +93,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.error('Error fetching user:', userResult.error);
       }
 
+      const fallbackEmail = supabase.auth.getUser().then(({ data }) => data.user?.email || '');
+      const authEmail = await withTimeout(fallbackEmail, 1000, '');
+
       if (!userData) {
-        return { userData: null, profile: null };
+        const userProfile: UserProfile = {
+          id: userId,
+          email: authEmail,
+          full_name: profileRow?.display_name || authEmail?.split('@')[0] || 'Usuário',
+          role: 'cliente',
+          avatar_url: profileRow?.photo_url || profileRow?.avatar_url || '',
+          is_active: true,
+          is_admin: profileRow?.is_admin || false,
+        };
+
+        return { userData: null, profile: userProfile };
       }
 
       const userProfile: UserProfile = {
         id: userData.id,
         email: userData.email,
-        full_name: userData.name || userData.email,
+        full_name: userData.name || profileRow?.display_name || userData.email,
         role: (userData.role || 'cliente') as UserProfile['role'],
         company: userData.company,
         phone: userData.phone,
+        avatar_url: profileRow?.photo_url || profileRow?.avatar_url || userData.avatar_url,
         is_active: userData.status === 'active',
         is_admin: profileRow?.is_admin || false,
       };
