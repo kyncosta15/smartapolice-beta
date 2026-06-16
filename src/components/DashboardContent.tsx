@@ -389,12 +389,15 @@ export function DashboardContent() {
     installments: policy.installments
   }));
 
-  console.log(`🔍 DashboardContent: Total de apólices (incluindo persistidas): ${allPolicies.length}`);
-  console.log(`📊 Apólices persistidas: ${persistedPolicies.length}, Extraídas: ${extractedPolicies.length}`);
-  console.log(`🔍 Status dos hooks - Persisted loading:`, hasPersistedData);
-  console.log(`🔍 Dashboard Stats:`, enhancedDashboardStats);
-  console.log(`🔍 Normalized Policies (primeiras 3):`, normalizedPolicies.slice(0, 3));
-  console.log(`🔍 Usuário atual:`, { id: user?.id, email: user?.email, role: user?.role });
+  useEffect(() => {
+    console.debug('DashboardContent data ready', {
+      totalPolicies: allPolicies.length,
+      persistedPolicies: persistedPolicies.length,
+      extractedPolicies: extractedPolicies.length,
+      hasPersistedData,
+      userId: user?.id,
+    });
+  }, [allPolicies.length, persistedPolicies.length, extractedPolicies.length, hasPersistedData, user?.id]);
   
   // Auto-refresh quando voltar para o dashboard
   useEffect(() => {
@@ -467,14 +470,6 @@ export function DashboardContent() {
     });
   }
   
-  // DEBUG: Verificar se as apólices têm documento_tipo - SAFE LOGGING
-  console.log('🔍 DEBUG DOCUMENTO_TIPO:', normalizedPolicies.map(p => ({
-    id: p.id,
-    name: p.name && typeof p.name === 'string' ? p.name : 'N/A',
-    documento_tipo: p.documento_tipo && typeof p.documento_tipo === 'string' ? p.documento_tipo : 'N/A',
-    documento: p.documento && typeof p.documento === 'string' ? p.documento : 'N/A'
-  })));
-
   return (
     <SidebarProvider defaultOpen={true}>
       <div className="min-h-screen flex w-full bg-background">
