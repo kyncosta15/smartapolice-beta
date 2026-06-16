@@ -399,23 +399,6 @@ export function DashboardContent() {
     });
   }, [allPolicies.length, persistedPolicies.length, extractedPolicies.length, hasPersistedData, user?.id]);
   
-  // Auto-refresh quando voltar para o dashboard
-  useEffect(() => {
-    if (activeSection === 'dashboard') {
-      console.log('🔄 Dashboard ativo - verificando se precisa atualizar dados');
-      const timeSinceLastRefresh = Date.now() - lastRefresh;
-      
-      // Se passou mais de 2 segundos desde o último refresh, recarregar
-      if (timeSinceLastRefresh > 2000) {
-        console.log('🔄 Recarregando dados do banco...');
-        refreshPolicies().then(() => {
-          console.log('✅ Dados atualizados');
-          setLastRefresh(Date.now());
-        });
-      }
-    }
-  }, [activeSection]);
-
   // Listener: abrir PolicyDetailsModal a partir de qualquer lugar (ex.: NewPolicyModal do dashboard)
   useEffect(() => {
     const handleOpenDetails = (e: Event) => {

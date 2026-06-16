@@ -3,7 +3,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -13,7 +12,7 @@ import {
 import { Clock, UserCheck } from 'lucide-react';
 
 // Tempo de ociosidade antes de aparecer o modal (30 minutos)
-const INACTIVITY_WARNING_MS = 10 * 60 * 1000;
+const INACTIVITY_WARNING_MS = 30 * 60 * 1000;
 const CONFIRM_WINDOW_SECONDS = 10;
 const INACTIVITY_LIMIT_MS = INACTIVITY_WARNING_MS + CONFIRM_WINDOW_SECONDS * 1000;
 
