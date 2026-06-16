@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import { useUserProfile } from '@/hooks/useUserProfile';
 
 interface TenantContextType {
@@ -12,6 +13,28 @@ interface TenantContextType {
 export const TenantContext = createContext<TenantContextType | undefined>(undefined);
 
 export function TenantProvider({ children }: { children: React.ReactNode }) {
+  const { user, isLoading: authLoading } = useAuth();
+
+  if (authLoading || !user) {
+    return (
+      <TenantContext.Provider
+        value={{
+          activeEmpresaId: null,
+          activeEmpresaName: null,
+          setActiveEmpresa: async () => {},
+          memberships: [],
+          loading: authLoading,
+        }}
+      >
+        {children}
+      </TenantContext.Provider>
+    );
+  }
+
+  return <AuthenticatedTenantProvider>{children}</AuthenticatedTenantProvider>;
+}
+
+function AuthenticatedTenantProvider({ children }: { children: React.ReactNode }) {
   const { memberships, activeEmpresa, setDefaultEmpresa, loading } = useUserProfile();
   const [activeEmpresaName, setActiveEmpresaName] = useState<string | null>(null);
 
