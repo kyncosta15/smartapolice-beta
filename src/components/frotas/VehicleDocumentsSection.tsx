@@ -373,15 +373,23 @@ export function VehicleDocumentsSection({
     return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${sizes[i]}`;
   }, []);
 
-  const handleDownload = useCallback((doc: VehicleDocument) => {
-    const link = document.createElement('a');
-    link.href = doc.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.download = doc.nome_arquivo;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownload = useCallback(async (doc: VehicleDocument) => {
+    try {
+      // Bucket frotas_docs é privado — converter URL legada/path em signed URL.
+      const { getSignedDocumentUrl } = await import('@/lib/storageUrl');
+      const signedUrl = await getSignedDocumentUrl(doc.url, 'frotas_docs');
+      const link = document.createElement('a');
+      link.href = signedUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.download = doc.nome_arquivo;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (err) {
+      console.error('Erro ao gerar link de download:', err);
+      toast.error('Não foi possível baixar o arquivo');
+    }
   }, []);
 
   const handleDelete = useCallback(async (docId: string) => {
