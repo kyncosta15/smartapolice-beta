@@ -260,6 +260,23 @@ export function VehicleDocumentsSection({
       // Processar apenas arquivos que foram enviados com sucesso para o storage
       for (const fileItem of successfulFiles) {
         try {
+          // Dedup: verificar se já existe linha igual no DB (evita multiplicação
+          // após retries/uploads concorrentes).
+          const { data: existing } = await supabase
+            .from('frota_documentos')
+            .select('id')
+            .eq('veiculo_id', vehicleId)
+            .eq('nome_arquivo', fileItem.file.name)
+            .eq('tamanho_arquivo', fileItem.file.size)
+            .limit(1);
+
+          if (existing && existing.length > 0) {
+            console.log('⏭️ Documento já existe no DB, pulando insert:', fileItem.file.name);
+            processedFileIdsRef.current.add(fileItem.id);
+            savedCount++;
+            continue;
+          }
+
           const documentData = {
             veiculo_id: vehicleId,
             tipo: getDocumentType(fileItem.file.name),
@@ -270,17 +287,24 @@ export function VehicleDocumentsSection({
             origem: 'upload' as const,
           };
 
-          const { error } = await supabase
-            .from('frota_documentos')
-            .insert([documentData]);
+          // Retry no insert para resistir a "Failed to fetch" transitório
+          let insertError: any = null;
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            const { error } = await supabase
+              .from('frota_documentos')
+              .insert([documentData]);
+            if (!error) { insertError = null; break; }
+            insertError = error;
+            const msg = String(error?.message || '');
+            if (!/failed to fetch|network|timeout/i.test(msg)) break;
+            await new Promise((r) => setTimeout(r, 400 * attempt));
+          }
 
-          if (error) {
-            console.error('Erro ao salvar documento:', fileItem.file.name, error);
-            errors.push(`${fileItem.file.name}: ${error.message}`);
+          if (insertError) {
+            console.error('Erro ao salvar documento:', fileItem.file.name, insertError);
+            errors.push(`${fileItem.file.name}: ${insertError.message}`);
           } else {
             savedCount++;
-            // Marcar como processado para não tentar inserir novamente em
-            // notificações subsequentes do DragDropUpload.
             processedFileIdsRef.current.add(fileItem.id);
           }
         } catch (fileError: any) {
