@@ -168,13 +168,9 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
 
   const handleViewDocument = async (documento: any) => {
     try {
-      // Bucket privado: gerar signed URL antes do fetch
-      const { getSignedDocumentUrl } = await import('@/lib/storageUrl');
-      const signedUrl = await getSignedDocumentUrl(documento.url, 'frotas_docs');
-      const response = await fetch(signedUrl);
-      if (!response.ok) throw new Error('Falha ao carregar documento');
-      
-      const blob = await response.blob();
+      // Baixa direto pelo SDK do Supabase — evita depender de DNS público do bucket.
+      const { downloadDocumentBlob } = await import('@/lib/storageUrl');
+      const blob = await downloadDocumentBlob(documento.url, 'frotas_docs');
       const pdfBlob = new Blob([blob], { type: 'application/pdf' });
       const filename = documento.nome_arquivo;
       
@@ -221,12 +217,9 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
         variant: 'info'
       });
 
-      // Bucket privado: usa signed URL p/ baixar
-      const { getSignedDocumentUrl } = await import('@/lib/storageUrl');
-      const signedUrl = await getSignedDocumentUrl(documento.url, 'frotas_docs');
-      const response = await fetch(signedUrl);
-      if (!response.ok) throw new Error('Falha ao baixar arquivo');
-      const downloadData: Blob = await response.blob();
+      // Baixa direto pelo SDK do Supabase — evita problemas de DNS/proxy no domínio público.
+      const { downloadDocumentBlob } = await import('@/lib/storageUrl');
+      const downloadData: Blob = await downloadDocumentBlob(documento.url, 'frotas_docs');
 
       // Criar blob com MIME type explícito
       const pdfBlob = new Blob([downloadData], { type: 'application/pdf' });
