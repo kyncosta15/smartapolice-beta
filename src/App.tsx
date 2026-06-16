@@ -11,6 +11,7 @@ import { TenantProvider } from '@/contexts/TenantContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import SessionTimeoutGuard from '@/components/SessionTimeoutGuard';
 import PointerEventsGuard from '@/components/PointerEventsGuard';
+import AuthGuard from '@/components/AuthGuard';
 
 const LandingPage = lazy(() => import('@/components/LandingPage').then((module) => ({ default: module.LandingPage })));
 const SystemSelection = lazy(() => import('@/components/SystemSelection'));
@@ -18,7 +19,6 @@ const SmartApoliceAuth = lazy(() => import('@/components/SmartApoliceAuth'));
 const SmartBeneficiosAuthFunctional = lazy(() => import('@/components/SmartBeneficiosAuthFunctional'));
 const SmartBeneficiosGuard = lazy(() => import('@/components/SmartBeneficiosGuard'));
 const ColaboradorSolicitacao = lazy(() => import('@/components/ColaboradorSolicitacao'));
-const AuthGuard = lazy(() => import('@/components/AuthGuard'));
 const ColaboradorFormPage = lazy(() => import('./pages/ColaboradorFormPage'));
 const NewSolicitacaoPage = lazy(() => import('./pages/NewSolicitacaoPage'));
 const PublicFleetRequestPage = lazy(() => import('./pages/PublicFleetRequestPage'));

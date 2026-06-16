@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
 
 // Event emitter for profile changes
 class ProfileEventEmitter {
@@ -44,6 +45,7 @@ export interface UserMembership {
 }
 
 export function useUserProfile() {
+  const { user, isLoading: authLoading } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [memberships, setMemberships] = useState<UserMembership[]>([]);
   const [activeEmpresa, setActiveEmpresa] = useState<string | null>(null);
@@ -52,10 +54,11 @@ export function useUserProfile() {
 
   const load = useCallback(async () => {
     try {
+      if (authLoading) return;
+
       setLoading(true);
       setError(null);
 
-      const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
         setProfile(null);
         setMemberships([]);
@@ -187,23 +190,9 @@ export function useUserProfile() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [authLoading, user]);
 
   useEffect(() => {
-    // Set up auth state listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-          load();
-        } else if (event === 'SIGNED_OUT') {
-          setProfile(null);
-          setMemberships([]);
-          setActiveEmpresa(null);
-          setLoading(false);
-        }
-      }
-    );
-
     // Set up profile events listener
     const unsubscribeEvents = profileEvents.subscribe(() => {
       load();
@@ -215,7 +204,6 @@ export function useUserProfile() {
     load();
 
     return () => {
-      subscription.unsubscribe();
       unsubscribeEvents();
     };
   }, [load]);
