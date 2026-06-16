@@ -255,6 +255,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setSession(session);
 
+        // Supabase renova o token em background quando o usuário fica ocioso
+        // ou volta para a aba. Isso não deve recarregar perfil/tenant/dashboard.
+        if (event === 'TOKEN_REFRESHED') {
+          return;
+        }
+
         if (!session) {
           loadRequestId++;
           setUser(null);

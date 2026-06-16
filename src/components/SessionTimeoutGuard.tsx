@@ -3,17 +3,16 @@ import { useAuth } from '@/contexts/AuthContext';
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Clock, LogOut, UserCheck } from 'lucide-react';
+import { Clock, UserCheck } from 'lucide-react';
 
-// Tempo de ociosidade antes de aparecer o modal (10 minutos)
-const INACTIVITY_WARNING_MS = 10 * 60 * 1000;
+// Tempo de ociosidade antes de aparecer o modal (30 minutos)
+const INACTIVITY_WARNING_MS = 30 * 60 * 1000;
 const CONFIRM_WINDOW_SECONDS = 10;
 const INACTIVITY_LIMIT_MS = INACTIVITY_WARNING_MS + CONFIRM_WINDOW_SECONDS * 1000;
 
@@ -22,7 +21,7 @@ interface SessionTimeoutGuardProps {
 }
 
 export const SessionTimeoutGuard: React.FC<SessionTimeoutGuardProps> = ({ children }) => {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
 
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(CONFIRM_WINDOW_SECONDS);
@@ -56,16 +55,12 @@ export const SessionTimeoutGuard: React.FC<SessionTimeoutGuardProps> = ({ childr
     }
   }, []);
 
-  const handleLogout = useCallback(async () => {
+  const handleIdleLimit = useCallback(() => {
     showModalRef.current = false;
     clearTimers();
     setShowModal(false);
-    try {
-      await signOut();
-    } catch {
-      // noop
-    }
-  }, [clearTimers, signOut]);
+    setCountdown(CONFIRM_WINDOW_SECONDS);
+  }, [clearTimers]);
 
   const startWarningModal = useCallback(() => {
     // Se já abriu, não reiniciar (evita resetar o contador)
@@ -99,9 +94,9 @@ export const SessionTimeoutGuard: React.FC<SessionTimeoutGuardProps> = ({ childr
     }, INACTIVITY_WARNING_MS);
 
     logoutTimeoutRef.current = setTimeout(() => {
-      handleLogout();
+      handleIdleLimit();
     }, INACTIVITY_LIMIT_MS);
-  }, [user, clearTimers, startWarningModal, handleLogout]);
+  }, [user, clearTimers, startWarningModal, handleIdleLimit]);
 
   const handleStayLoggedIn = useCallback(() => {
     showModalRef.current = false;
@@ -226,13 +221,6 @@ export const SessionTimeoutGuard: React.FC<SessionTimeoutGuardProps> = ({ childr
           </AlertDialogHeader>
 
           <AlertDialogFooter className="mt-4 flex flex-row gap-3 sm:flex-row">
-            <AlertDialogCancel
-              onClick={handleLogout}
-              className="flex-1 h-11 gap-2 border-2 border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground font-medium transition-colors"
-            >
-              <LogOut className="h-4 w-4" />
-              Não, sair
-            </AlertDialogCancel>
             <AlertDialogAction 
               onClick={handleStayLoggedIn} 
               className="flex-1 h-11 gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-medium"
