@@ -69,7 +69,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Fetch user data + profile in parallel (single source for both)
   // Uses timeout to prevent slow/hung DB queries from blocking auth
-  const fetchUserAndProfile = async (userId: string) => {
+  const fetchUserAndProfile = async (sessionUserOrId: User | string) => {
+    const userId = typeof sessionUserOrId === 'string' ? sessionUserOrId : sessionUserOrId.id;
+    const authEmail = typeof sessionUserOrId === 'string' ? '' : sessionUserOrId.email || '';
+
     try {
       console.log('🔍 Buscando dados do usuário e perfil:', userId);
 
@@ -92,9 +95,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (userResult.error && userResult.error.code !== 'PGRST116') {
         console.error('Error fetching user:', userResult.error);
       }
-
-      const fallbackEmail = supabase.auth.getUser().then(({ data }) => data.user?.email || '');
-      const authEmail = await withTimeout(fallbackEmail, 1000, '');
 
       if (!userData) {
         const userProfile: UserProfile = {
@@ -125,7 +125,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { userData, profile: userProfile };
     } catch (error) {
       console.error('💥 Erro ao buscar usuário/perfil:', error);
-      return { userData: null, profile: null };
+      const fallbackProfile: UserProfile | null = authEmail
+        ? {
+            id: userId,
+            email: authEmail,
+            full_name: authEmail.split('@')[0] || 'Usuário',
+            role: 'cliente',
+            is_active: true,
+            is_admin: false,
+          }
+        : null;
+      return { userData: null, profile: fallbackProfile };
     }
   };
 
@@ -187,7 +197,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const loadUser = async (sessionUser: User) => {
       if (lastFetchedUserId === sessionUser.id) return;
       lastFetchedUserId = sessionUser.id;
-      const { userData, profile: profileData } = await fetchUserAndProfile(sessionUser.id);
+      const { userData, profile: profileData } = await fetchUserAndProfile(sessionUser);
       if (!mounted) return;
       applyUserAndProfile(sessionUser, userData, profileData);
     };
