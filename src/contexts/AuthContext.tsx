@@ -200,27 +200,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Enhanced auth state management with better error handling
+  // Enhanced auth state management with deterministic bootstrap.
+  // Initial session is loaded once via getSession(); the auth listener handles
+  // only subsequent changes. This avoids a transient `loading=false/user=null`
+  // state that was bouncing users between /dashboard and /auth/smartapolice.
   useEffect(() => {
     console.log('🔐 AuthProvider: Configurando autenticação');
     let mounted = true;
-    let lastFetchedUserId: string | null = null;
+    let bootstrapCancelled = false;
+    let initialSessionHandled = false;
+    let loadRequestId = 0;
 
     const loadUser = async (sessionUser: User) => {
-      if (lastFetchedUserId === sessionUser.id) return;
-      lastFetchedUserId = sessionUser.id;
+      const requestId = ++loadRequestId;
       const { userData, profile: profileData } = await fetchUserAndProfile(sessionUser);
-      if (!mounted) return;
+      if (!mounted || requestId !== loadRequestId) return;
       applyUserAndProfile(sessionUser, userData, profileData);
     };
-
-    // Safety net: ensure loading never stays stuck
-    const safetyTimer = setTimeout(() => {
-      if (mounted) {
-        console.warn('⚠️ Auth loading safety timeout reached, forcing loading=false');
-        setLoading(false);
-      }
-    }, 5000);
 
     // Set up auth state listener FIRST (synchronous handler)
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -228,14 +224,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.log('🔄 Auth state change:', event);
         if (!mounted) return;
 
+        if (event === 'INITIAL_SESSION') {
+          if (session?.user) {
+            initialSessionHandled = true;
+            setSession(session);
+            setTimeout(() => {
+              if (!mounted) return;
+              loadUser(session.user).finally(() => {
+                if (mounted) setLoading(false);
+              });
+            }, 0);
+          }
+          return;
+        }
+
+        bootstrapCancelled = true;
+
         setSession(session);
 
         if (!session) {
-          lastFetchedUserId = null;
+          loadRequestId++;
           setUser(null);
           setProfile(null);
           setLoading(false);
           return;
+        }
+
+        if (event === 'SIGNED_IN') {
+          setLoading(true);
         }
 
         // Defer the DB fetch to avoid blocking the auth callback
@@ -249,21 +265,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     );
 
     // THEN check for existing session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!mounted) return;
+    withTimeout(
+      supabase.auth.getSession(),
+      5000,
+      { data: { session: null }, error: null } as any,
+    ).then(({ data: { session } }) => {
+      if (!mounted || bootstrapCancelled || initialSessionHandled) return;
+
       setSession(session);
-      if (session?.user) {
-        loadUser(session.user).finally(() => {
-          if (mounted) setLoading(false);
-        });
-      } else {
+
+      if (!session?.user) {
+        loadRequestId++;
+        setUser(null);
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+
+      loadUser(session.user).finally(() => {
+        if (mounted && !bootstrapCancelled) setLoading(false);
+      });
+    }).catch((error) => {
+      console.error('❌ Erro ao carregar sessão inicial:', error);
+      if (mounted && !bootstrapCancelled) {
+        loadRequestId++;
+        setSession(null);
+        setUser(null);
+        setProfile(null);
         setLoading(false);
       }
     });
 
     return () => {
       mounted = false;
-      clearTimeout(safetyTimer);
       subscription.unsubscribe();
     };
   }, []);
