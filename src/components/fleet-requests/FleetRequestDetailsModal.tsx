@@ -305,16 +305,12 @@ export function FleetRequestDetailsModal({
                           variant="ghost"
                           size="sm"
                           onClick={async () => {
-                            const { getSignedDocumentUrl } = await import('@/lib/storageUrl');
-                            const signedUrl = await getSignedDocumentUrl(doc.file_url, 'fleet-documents');
-                            const link = document.createElement('a');
-                            link.href = signedUrl;
-                            link.target = '_blank';
-                            link.rel = 'noopener noreferrer';
-                            link.download = doc.file_name;
-                            document.body.appendChild(link);
-                            link.click();
-                            document.body.removeChild(link);
+                            try {
+                              const { downloadDocumentFile } = await import('@/lib/storageUrl');
+                              await downloadDocumentFile(doc.file_url, doc.file_name, 'fleet-documents');
+                            } catch (err) {
+                              console.error('Erro ao baixar documento da solicitação:', err);
+                            }
                           }}
                           className="gap-1 flex-shrink-0"
                         >

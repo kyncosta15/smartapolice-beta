@@ -375,19 +375,12 @@ export function VehicleDocumentsSection({
 
   const handleDownload = useCallback(async (doc: VehicleDocument) => {
     try {
-      // Bucket frotas_docs é privado — converter URL legada/path em signed URL.
-      const { getSignedDocumentUrl } = await import('@/lib/storageUrl');
-      const signedUrl = await getSignedDocumentUrl(doc.url, 'frotas_docs');
-      const link = document.createElement('a');
-      link.href = signedUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.download = doc.nome_arquivo;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Buckets da frota são privados: baixar via SDK evita abrir supabase.co no navegador.
+      const { downloadDocumentFile } = await import('@/lib/storageUrl');
+      const bucket = doc.origem === 'external' ? 'fleet-documents' : 'frotas_docs';
+      await downloadDocumentFile(doc.url, doc.nome_arquivo, bucket);
     } catch (err) {
-      console.error('Erro ao gerar link de download:', err);
+      console.error('Erro ao baixar documento da frota:', err);
       toast.error('Não foi possível baixar o arquivo');
     }
   }, []);
