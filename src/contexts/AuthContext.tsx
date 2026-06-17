@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -66,6 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const activeUserIdRef = useRef<string | null>(null);
 
   // Fetch user data + profile in parallel (single source for both)
   // Uses timeout to prevent slow/hung DB queries from blocking auth
@@ -160,6 +161,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     userData: any,
     profileData: UserProfile | null,
   ) => {
+    activeUserIdRef.current = sessionUser.id;
     setProfile(profileData);
     if (userData) {
       setUser({
@@ -223,12 +225,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     ).then(({ data: { session } }) => {
       if (!mounted) return;
 
+      const clearAuthState = () => {
+        activeUserIdRef.current = null;
+        setSession(null);
+        setUser(null);
+        setProfile(null);
+      };
+
       setSession(session);
 
       if (!session?.user) {
         loadRequestId++;
-        setUser(null);
-        setProfile(null);
+        clearAuthState();
         setLoading(false);
         return;
       }
@@ -253,16 +261,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           return;
         }
 
-        setSession(session);
-
         // Supabase renova o token em background quando o usuário fica ocioso
         // ou volta para a aba. Isso não deve recarregar perfil/tenant/dashboard.
         if (event === 'TOKEN_REFRESHED') {
           return;
         }
 
+        // O Supabase também pode emitir SIGNED_IN novamente ao revalidar a sessão.
+        // Se é o mesmo usuário já carregado, não mexe no estado para evitar "refresh" visual.
+        if (event === 'SIGNED_IN' && session?.user?.id === activeUserIdRef.current) {
+          return;
+        }
+
+        setSession(session);
+
         if (!session) {
           loadRequestId++;
+          activeUserIdRef.current = null;
           setUser(null);
           setProfile(null);
           setLoading(false);
