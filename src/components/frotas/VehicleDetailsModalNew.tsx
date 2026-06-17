@@ -12,7 +12,6 @@ import {
   Car, 
   User, 
   FileText, 
-  Shield, 
   DollarSign, 
   AlertTriangle,
   Landmark,
