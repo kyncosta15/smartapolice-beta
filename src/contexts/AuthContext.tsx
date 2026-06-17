@@ -561,10 +561,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const defaultAuthContext: AuthContextType = {
+  user: null,
+  session: null,
+  profile: null,
+  loading: true,
+  isLoading: true,
+  signIn: async () => ({ error: new Error('AuthProvider not mounted') }),
+  signUp: async () => ({ error: new Error('AuthProvider not mounted') }),
+  signOut: async () => {},
+  refreshSession: async () => {},
+  refreshProfile: async () => {},
+  login: async () => ({ success: false, error: 'AuthProvider not mounted' }),
+  register: async () => ({ success: false, error: 'AuthProvider not mounted' }),
+  logout: async () => {},
+};
+
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    if (typeof window !== 'undefined') {
+      console.warn('⚠️ useAuth called outside AuthProvider — using safe default');
+    }
+    return defaultAuthContext;
   }
   return context;
 }
