@@ -51,7 +51,7 @@ import { ManageCPFVinculosModal } from './ManageCPFVinculosModal';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { supabase } from '@/integrations/supabase/client';
 import { usePolicyAttachedDocs } from '@/hooks/usePolicyAttachedDocs';
-import { isPolicyCurrentlyVigente } from '@/utils/policyStatusHelpers';
+import { hasActivePolicyStatus, isPolicyCurrentlyVigente } from '@/utils/policyStatusHelpers';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -718,7 +718,7 @@ export function MyPolicies({
         return policy.status === 'pendente_analise' || policy.status === 'aguardando_emissao';
       }
       if (detailedStatusFilter === 'vencida') {
-        return policy.status === 'vencida' || policy.status === 'nao_renovada' || !isPolicyVigente(policy);
+        return policy.status === 'vencida' || policy.status === 'nao_renovada' || (hasActivePolicyStatus(policy.status) && !isPolicyVigente(policy));
       }
     }
     
