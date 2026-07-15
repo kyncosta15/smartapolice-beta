@@ -756,11 +756,7 @@ export function MyPolicies({
 
   // KPIs da carteira
   const kpiData = React.useMemo(() => {
-    const isActive = (s?: string) => {
-      const x = s?.toLowerCase();
-      return x === 'vigente' || x === 'ativa' || x === 'vencendo';
-    };
-    const vigentesArr = policiesWithStatus.filter((p) => isActive(p.status));
+    const vigentesArr = policiesWithStatus.filter((p) => isPolicyVigente(p));
     const premioMensalTotal = vigentesArr.reduce((sum, p) => sum + (p.monthlyAmount || 0), 0);
 
     const todayISO = (() => {
@@ -779,7 +775,8 @@ export function MyPolicies({
       premioMensalTotal,
       proximoVencimento: upcoming || null,
     };
-  }, [policiesWithStatus]);
+  }, [policiesWithStatus, isPolicyVigente]);
+
 
   // Paginação
   const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
