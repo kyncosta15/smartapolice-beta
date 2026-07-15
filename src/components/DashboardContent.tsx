@@ -24,6 +24,7 @@ import {
   createExtendedInstallments,
   filterOverdueInstallments
 } from '@/utils/installmentUtils';
+import { addDaysToISODate, getPolicyExpirationDate, getTodayISODate, isPolicyCurrentlyVigente } from '@/utils/policyStatusHelpers';
 import { 
   Home,
   FileText, 
@@ -102,33 +103,18 @@ export function DashboardContent() {
   const overdueInstallments = filterOverdueInstallments(allInstallments);
   
   // Calcular apólices vigentes que vencem em 30/60 dias
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  
-  const in30Days = new Date(today);
-  in30Days.setDate(in30Days.getDate() + 30);
-  
-  const in60Days = new Date(today);
-  in60Days.setDate(in60Days.getDate() + 60);
+  const todayISO = getTodayISODate();
+  const in30DaysISO = addDaysToISODate(todayISO, 30);
+  const in60DaysISO = addDaysToISODate(todayISO, 60);
   
   const policiesExpiring30Days = allPolicies.filter(policy => {
-    // Apenas apólices vigentes
-    const status = policy.status?.toLowerCase();
-    if (status !== 'vigente' && status !== 'ativa' && status !== 'vencendo') return false;
-    
-    const expirationDate = new Date(policy.expirationDate || policy.endDate);
-    expirationDate.setHours(0, 0, 0, 0);
-    return expirationDate >= today && expirationDate <= in30Days;
+    const expirationDate = getPolicyExpirationDate(policy);
+    return isPolicyCurrentlyVigente(policy, todayISO) && !!expirationDate && expirationDate <= in30DaysISO;
   }).length;
   
   const policiesExpiring60Days = allPolicies.filter(policy => {
-    // Apenas apólices vigentes
-    const status = policy.status?.toLowerCase();
-    if (status !== 'vigente' && status !== 'ativa' && status !== 'vencendo') return false;
-    
-    const expirationDate = new Date(policy.expirationDate || policy.endDate);
-    expirationDate.setHours(0, 0, 0, 0);
-    return expirationDate >= today && expirationDate <= in60Days;
+    const expirationDate = getPolicyExpirationDate(policy);
+    return isPolicyCurrentlyVigente(policy, todayISO) && !!expirationDate && expirationDate <= in60DaysISO;
   }).length;
 
   // Próxima apólice a vencer (entre as vigentes, futura mais próxima)
@@ -136,15 +122,10 @@ export function DashboardContent() {
   const nextExpirationDate: string | undefined = (() => {
     const futureDates = allPolicies
       .filter(p => {
-        const s = p.status?.toLowerCase();
-        if (s !== 'vigente' && s !== 'ativa' && s !== 'vencendo') return false;
-        const raw = p.expirationDate || p.endDate;
-        if (!raw) return false;
-        const d = new Date(raw);
-        d.setHours(0, 0, 0, 0);
-        return d >= today;
+        const expirationDate = getPolicyExpirationDate(p);
+        return isPolicyCurrentlyVigente(p, todayISO) && !!expirationDate && expirationDate >= todayISO;
       })
-      .map(p => String(p.expirationDate || p.endDate).slice(0, 10))
+      .map(p => getPolicyExpirationDate(p))
       .filter(Boolean)
       .sort();
     return futureDates[0];

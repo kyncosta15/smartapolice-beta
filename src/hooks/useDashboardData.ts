@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { ParsedPolicyData } from '@/utils/policyDataParser';
 import { normalizePolicy } from '@/lib/policies';
+import { isPolicyCurrentlyVigente, isPolicyExpiringWithinDays } from '@/utils/policyStatusHelpers';
 
 interface DashboardMetrics {
   totalPolicies: number;
@@ -56,17 +57,10 @@ export function useDashboardData(policies: ParsedPolicyData[]) {
     // Normalize all policies first to ensure safe data handling
     const normalizedPolicies = policies.map(normalizePolicy);
 
-    // Contar apenas apólices vigentes no total
-    const totalPolicies = normalizedPolicies.filter(p => {
-      const status = p.status?.toLowerCase();
-      return status === 'vigente' || status === 'ativa' || status === 'vencendo';
-    }).length;
+    const totalPolicies = normalizedPolicies.length;
     
-    // Filtrar apenas apólices vigentes para cálculos financeiros
-    const activePolicies = normalizedPolicies.filter(p => {
-      const status = p.status?.toLowerCase();
-      return status === 'vigente' || status === 'ativa' || status === 'vencendo';
-    });
+    // Filtrar apenas apólices realmente vigentes: status ativo + vencimento não expirado
+    const activePolicies = normalizedPolicies.filter(p => isPolicyCurrentlyVigente(p));
     
     console.log(`📊 [useDashboardData] Total: ${totalPolicies} apólices, Vigentes: ${activePolicies.length} apólices`);
     
@@ -86,15 +80,8 @@ export function useDashboardData(policies: ParsedPolicyData[]) {
     
     const totalInsuredValue = activePolicies.reduce((sum, p) => sum + (p.totalCoverage || p.premium || 0), 0);
     
-    // Calcular apólices vencendo nos próximos 30 dias
-    const thirtyDaysFromNow = new Date();
-    thirtyDaysFromNow.setDate(thirtyDaysFromNow.getDate() + 30);
-    
-    const expiringPolicies = normalizedPolicies.filter(p => {
-      if (!p.endDate) return false;
-      const endDate = new Date(p.endDate);
-      return endDate <= thirtyDaysFromNow && endDate >= new Date();
-    }).length;
+    // Calcular apólices realmente vigentes vencendo nos próximos 30 dias
+    const expiringPolicies = normalizedPolicies.filter(p => isPolicyExpiringWithinDays(p, 30)).length;
 
     // Calcular total de parcelas - corrigindo o erro TypeScript
     const totalInstallments = normalizedPolicies.reduce((sum, p) => {
@@ -211,17 +198,15 @@ export function useDashboardData(policies: ParsedPolicyData[]) {
       total: personTypeDistribution.pessoaFisica + personTypeDistribution.pessoaJuridica
     });
 
-    // Distribuição por status (vigentes vs antigas) - BASEADO NO STATUS
-    console.log('🔄 Iniciando análise de status (vigentes vs antigas)...');
+    // Distribuição por status (vigentes vs antigas) - baseada em status + data de vencimento
+    console.log('🔄 Iniciando análise de status e vencimento (vigentes vs antigas)...');
     
     const renewalDistribution = normalizedPolicies.reduce((acc, policy: any) => {
-      const status = policy.status?.toLowerCase();
+      const vigente = isPolicyCurrentlyVigente(policy);
       
-      console.log(`📋 "${policy.name}": status = ${status}`);
+      console.log(`📋 "${policy.name}": status = ${policy.status}, vencimento = ${policy.expirationDate || policy.endDate}, vigente = ${vigente}`);
 
-      // Vigentes: status vigente, ativa ou vencendo
-      // Antigas: todas as demais (não renovadas, vencidas, canceladas, etc.)
-      if (status === 'vigente' || status === 'ativa' || status === 'vencendo') {
+      if (vigente) {
         acc.renovadas++;
         console.log('✅ VIGENTE');
       } else {
@@ -235,7 +220,7 @@ export function useDashboardData(policies: ParsedPolicyData[]) {
     console.log('🔄 Distribuição FINAL (Vigentes/Antigas):', renewalDistribution);
 
     // Evolução mensal - PROJEÇÃO DINÂMICA DE 12 MESES A PARTIR DO MÊS ATUAL
-    const monthlyEvolution = generateMonthlyEvolution(normalizedPolicies);
+    const monthlyEvolution = generateMonthlyEvolution(activePolicies);
 
     // Insights
     const insights = generateBasicInsights(normalizedPolicies);
