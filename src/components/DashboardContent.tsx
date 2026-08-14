@@ -22,10 +22,6 @@ import { usePersistedUsers } from '@/hooks/usePersistedUsers';
 import { supabase } from '@/integrations/supabase/client';
 import { ParsedPolicyData } from '@/utils/policyDataParser';
 import { extractFieldValue } from '@/utils/extractFieldValue';
-import { 
-  createExtendedInstallments,
-  filterOverdueInstallments
-} from '@/utils/installmentUtils';
 import { addDaysToISODate, getPolicyExpirationDate, getTodayISODate, isPolicyCurrentlyVigente } from '@/utils/policyStatusHelpers';
 import { 
   Home,
