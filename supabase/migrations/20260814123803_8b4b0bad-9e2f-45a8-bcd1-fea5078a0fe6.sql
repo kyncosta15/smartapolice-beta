@@ -1,0 +1,1 @@
+ALTER TABLE public.frota_veiculos ADD COLUMN IF NOT EXISTS observacoes_operacao text;
