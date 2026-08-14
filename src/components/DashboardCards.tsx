@@ -98,6 +98,15 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
     </Card>
   );
 
+  // Insights executivos (derivados, apenas apresentação)
+  const vigentes = dashboardStats.renovadas ?? 0;
+  const antigas = dashboardStats.naoRenovadas ?? 0;
+  const pctVigentes = dashboardStats.totalPolicies > 0
+    ? Math.round((vigentes / dashboardStats.totalPolicies) * 100)
+    : 0;
+  const premioMedioPorApolice = vigentes > 0 ? (valorMensalReal || 0) / vigentes : 0;
+  const mediaMensalAnual = (valorAnualReal || 0) / 12;
+
   // First row cards - white background
   const firstRowCards = [
     {
@@ -105,6 +114,7 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       title: 'Total de Apólices',
       value: dashboardStats.totalPolicies.toString(),
       subtitle: 'Apólices gerenciadas',
+      insight: `${vigentes} vigentes (${pctVigentes}%) · ${antigas} antigas`,
       icon: FileText,
       badgeColor: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300',
       iconColor: 'text-blue-600',
@@ -119,6 +129,7 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       title: `Prêmio ${mesAtual.charAt(0).toUpperCase() + mesAtual.slice(1)}`,
       value: formatCurrency(valorMensalReal || 0),
       subtitle: isLoadingInstallments ? 'Calculando…' : 'Prêmio do mês corrente',
+      insight: `Média por apólice vigente: ${formatCurrency(premioMedioPorApolice)}`,
       icon: DollarSign,
       badgeColor: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
       iconColor: 'text-emerald-600',
@@ -132,6 +143,7 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       title: 'Custo anual',
       value: formatCurrency(valorAnualReal || 0),
       subtitle: 'Projeção 12 meses',
+      insight: `Equivale a ${formatCurrency(mediaMensalAnual)} por mês`,
       icon: Shield,
       badgeColor: 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300',
       iconColor: 'text-purple-600',
@@ -140,6 +152,7 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       sparklineInvertColor: false,
     }
   ];
+
 
   // Second row cards - gradient background
   const secondRowCards = [
@@ -243,6 +256,13 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
                             />
                           )}
                         </div>
+
+                        {card.insight && (
+                          <div className="mt-3 pt-2 border-t border-gray-100 dark:border-border/60 text-[11px] font-medium text-gray-600 dark:text-muted-foreground">
+                            {card.insight}
+                          </div>
+                        )}
+
                       </CardContent>
                     </Card>
                   </TooltipTrigger>
@@ -313,6 +333,13 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
                       />
                     )}
                   </div>
+
+                  {card.insight && (
+                    <div className="mt-3 pt-2 border-t border-gray-100 dark:border-border/60 text-[11px] font-medium text-gray-600 dark:text-muted-foreground">
+                      {card.insight}
+                    </div>
+                  )}
+
                 </CardContent>
               </Card>
             );
