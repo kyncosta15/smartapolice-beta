@@ -14,8 +14,6 @@ import { PolicyDetailsModal } from '@/components/PolicyDetailsModal';
 import { useToast } from '@/hooks/use-toast';
 import { useProgressToast } from '@/hooks/use-progress-toast';
 import { useDashboardData } from '@/hooks/useDashboardData';
-import { useDashboardKpiHistory } from '@/hooks/useDashboardKpiHistory';
-import { ExecutiveSummary } from '@/components/dashboard/ExecutiveSummary';
 import { CriticalAlerts } from '@/components/dashboard/CriticalAlerts';
 import { ComparisonTable } from '@/components/dashboard/ComparisonTable';
 import { useRealDashboardData } from '@/hooks/useRealDashboardData';
@@ -24,10 +22,6 @@ import { usePersistedUsers } from '@/hooks/usePersistedUsers';
 import { supabase } from '@/integrations/supabase/client';
 import { ParsedPolicyData } from '@/utils/policyDataParser';
 import { extractFieldValue } from '@/utils/extractFieldValue';
-import { 
-  createExtendedInstallments,
-  filterOverdueInstallments
-} from '@/utils/installmentUtils';
 import { addDaysToISODate, getPolicyExpirationDate, getTodayISODate, isPolicyCurrentlyVigente } from '@/utils/policyStatusHelpers';
 import { 
   Home,
@@ -102,12 +96,7 @@ export function DashboardContent() {
   // Usar o hook de dashboard data com todas as apólices
   const { dashboardData } = useDashboardData(allPolicies);
 
-  // Histórico de KPIs (para variação % no resumo executivo)
-  const { data: kpiHistory } = useDashboardKpiHistory(13);
-
-  // Calcular estatísticas de parcelas com TODAS as apólices (incluindo persistidas)
-  const allInstallments = createExtendedInstallments(allPolicies);
-  const overdueInstallments = filterOverdueInstallments(allInstallments);
+  // Parcelas: não acompanhamos parcelas em atraso no dashboard executivo
   
   // Calcular apólices vigentes que vencem em 30/60 dias
   const todayISO = getTodayISODate();
@@ -141,7 +130,6 @@ export function DashboardContent() {
   // Criar estatísticas atualizadas para o dashboard
   const enhancedDashboardStats = {
     ...dashboardData,
-    overdueInstallments: overdueInstallments.length,
     duingNext30Days: policiesExpiring30Days,
     duingNext60Days: policiesExpiring60Days,
     renovadas: dashboardData.renewalDistribution?.renovadas ?? 0,
@@ -474,23 +462,12 @@ export function DashboardContent() {
           {/* Complete Dashboard Content */}
           {activeSection === 'dashboard' && (
             <div className="space-y-4 sm:space-y-6">
-              <ExecutiveSummary
-                totalPolicies={enhancedDashboardStats.totalPolicies}
-                vigentes={enhancedDashboardStats.renovadas}
-                antigas={enhancedDashboardStats.naoRenovadas}
-                expiring30={enhancedDashboardStats.duingNext30Days}
-                monthlyPremium={enhancedDashboardStats.totalMonthlyCost || 0}
-                premiumDeltaPct={kpiHistory?.monthlyPremium?.deltaStatus === 'ok' ? kpiHistory.monthlyPremium.deltaPct : null}
-                nextExpirationDate={enhancedDashboardStats.nextExpirationDate}
-                overdueInstallments={enhancedDashboardStats.overdueInstallments}
-              />
-
               <CriticalAlerts
                 policies={normalizedPolicies}
-                overdueInstallments={enhancedDashboardStats.overdueInstallments}
                 antigas={enhancedDashboardStats.naoRenovadas}
                 onSectionChange={setActiveSection}
               />
+
 
               {/* Dashboard Cards */}
 

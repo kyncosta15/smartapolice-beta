@@ -1,4 +1,4 @@
-import { AlertTriangle, CalendarClock, Receipt, Archive, ArrowRight } from 'lucide-react';
+import { AlertTriangle, CalendarClock, Archive, ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/utils/currencyFormatter';
@@ -10,7 +10,6 @@ import {
 
 interface CriticalAlertsProps {
   policies: any[];
-  overdueInstallments: number;
   antigas: number;
   onSectionChange?: (section: string) => void;
 }
@@ -36,7 +35,7 @@ function daysBetweenISO(fromISO: string, toISO: string) {
  * Seção de alertas críticos — no máximo 4 itens, ordenados por urgência.
  * Só aparece quando existe algo que exige ação.
  */
-export function CriticalAlerts({ policies, overdueInstallments, antigas, onSectionChange }: CriticalAlertsProps) {
+export function CriticalAlerts({ policies, antigas, onSectionChange }: CriticalAlertsProps) {
   const today = getTodayISODate();
 
   const expiring = policies
@@ -67,17 +66,6 @@ export function CriticalAlerts({ policies, overdueInstallments, antigas, onSecti
       icon: CalendarClock,
       title: `Mais ${expiring.length - 2} apólice(s) vencendo em até 30 dias`,
       cta: 'Ver lista completa de apólices',
-      action: () => onSectionChange?.('policies'),
-    });
-  }
-
-  if (overdueInstallments > 0) {
-    alerts.push({
-      id: 'overdue',
-      severity: 'critical',
-      icon: Receipt,
-      title: `${overdueInstallments} parcela(s) em atraso`,
-      cta: 'Regularizar pagamentos para evitar suspensão',
       action: () => onSectionChange?.('policies'),
     });
   }
