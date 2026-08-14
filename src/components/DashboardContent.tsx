@@ -518,6 +518,8 @@ export function DashboardContent() {
                   onSectionChange={setActiveSection}
                 />
               </div>
+
+              <ComparisonTable />
             </div>
           )}
           
