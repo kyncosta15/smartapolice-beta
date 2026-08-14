@@ -141,18 +141,22 @@ export function Sparkline({
           opacity={isFlat ? 0.5 : 1}
         />
       </svg>
-      <span
-        className={cn(
-          'inline-flex items-center gap-0.5 text-[11px] font-semibold',
-          colorClass
-        )}
-        title={`${sign}${rounded}% ${suffix}`}
-        aria-label={`Variação ${sign}${rounded} por cento ${suffix}`}
-      >
-        <Icon className="size-3" aria-hidden />
-        {sign}
-        {Math.abs(rounded).toFixed(rounded % 1 === 0 ? 0 : 1)}%
+      <span className="inline-flex flex-col leading-tight">
+        <span
+          className={cn(
+            'inline-flex items-center gap-0.5 text-[11px] font-semibold',
+            colorClass
+          )}
+          title={`${sign}${rounded}% ${suffix}`}
+          aria-label={`Variação ${sign}${rounded} por cento ${suffix}`}
+        >
+          <Icon className="size-3" aria-hidden />
+          {sign}
+          {Math.abs(rounded).toFixed(rounded % 1 === 0 ? 0 : 1)}%
+        </span>
+        <span className="text-[10px] text-muted-foreground whitespace-nowrap">{suffix}</span>
       </span>
     </div>
+
   );
 }
