@@ -326,6 +326,13 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
                       />
                     )}
                   </div>
+
+                  {card.insight && (
+                    <div className="mt-3 pt-2 border-t border-gray-100 dark:border-border/60 text-[11px] font-medium text-gray-600 dark:text-muted-foreground">
+                      {card.insight}
+                    </div>
+                  )}
+
                 </CardContent>
               </Card>
             );
