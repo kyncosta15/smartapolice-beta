@@ -100,12 +100,7 @@ export function DashboardContent() {
   // Usar o hook de dashboard data com todas as apólices
   const { dashboardData } = useDashboardData(allPolicies);
 
-  // Histórico de KPIs (para variação % no resumo executivo)
-  const { data: kpiHistory } = useDashboardKpiHistory(13);
-
-  // Calcular estatísticas de parcelas com TODAS as apólices (incluindo persistidas)
-  const allInstallments = createExtendedInstallments(allPolicies);
-  const overdueInstallments = filterOverdueInstallments(allInstallments);
+  // Parcelas: não acompanhamos parcelas em atraso no dashboard executivo
   
   // Calcular apólices vigentes que vencem em 30/60 dias
   const todayISO = getTodayISODate();
