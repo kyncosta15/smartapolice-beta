@@ -130,6 +130,26 @@ export function ClassificationCharts({
     color: INSURER_COLORS[item.name] || item.color || '#6b7280'
   }));
 
+  // Resumos executivos dos gráficos (dados reais, sem texto genérico)
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+  const typeTotal = typeDistributionWithColors.reduce((acc, i) => acc + (i.value || 0), 0);
+  const topType = [...typeDistributionWithColors].sort((a, b) => b.value - a.value)[0];
+  const typeSummary = topType
+    ? `${brl(typeTotal)} em ${typeDistributionWithColors.length} tipo(s) · maior concentração em ${topType.name} (${
+        typeTotal > 0 ? Math.round((topType.value / typeTotal) * 100) : 0
+      }%)`
+    : null;
+
+  const insurerTotal = insurerDistributionWithColors.reduce((acc, i) => acc + (i.value || 0), 0);
+  const topInsurer = [...insurerDistributionWithColors].sort((a, b) => b.value - a.value)[0];
+  const insurerSummary = topInsurer
+    ? `${insurerDistributionWithColors.length} seguradora(s) · ${topInsurer.name} representa ${
+        insurerTotal > 0 ? Math.round((topInsurer.value / insurerTotal) * 100) : 0
+      }% da carteira`
+    : null;
+
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
@@ -170,6 +190,9 @@ export function ClassificationCharts({
             <CardTitle className={`${isMobile ? 'text-sm' : 'text-lg'} font-semibold text-foreground`}>
               Distribuição por Tipo
             </CardTitle>
+            {typeSummary && (
+              <p className="text-xs text-muted-foreground mt-1">{typeSummary}</p>
+            )}
           </CardHeader>
           <CardContent className={`${isMobile ? 'p-3 pt-1' : 'p-6 pt-2'}`}>
             {typeDistributionWithColors.length > 0 ? (
@@ -185,12 +208,8 @@ export function ClassificationCharts({
                     dataKey="value"
                     nameKey="name"
                     label={({ value }: any) => {
-                      return value.toLocaleString('pt-BR', { 
-                        style: 'currency', 
-                        currency: 'BRL',
-                        minimumFractionDigits: 0,
-                        maximumFractionDigits: 0 
-                      });
+                      const pct = typeTotal > 0 ? Math.round((value / typeTotal) * 100) : 0;
+                      return `${brl(value)} · ${pct}%`;
                     }}
                     strokeWidth={2}
                     stroke="hsl(var(--card))"
@@ -206,6 +225,24 @@ export function ClassificationCharts({
                 <p className="text-sm">Nenhum dado disponível</p>
               </div>
             )}
+
+            {typeDistributionWithColors.length > 0 && (
+              <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                {[...typeDistributionWithColors]
+                  .sort((a, b) => b.value - a.value)
+                  .map((item) => (
+                    <li key={item.name} className="flex items-center justify-between gap-2 text-xs">
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                        <span className="truncate text-muted-foreground">{item.name}</span>
+                      </span>
+                      <span className="shrink-0 font-medium text-foreground">
+                        {brl(item.value)} · {typeTotal > 0 ? Math.round((item.value / typeTotal) * 100) : 0}%
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
 
@@ -215,6 +252,9 @@ export function ClassificationCharts({
             <CardTitle className={`${isMobile ? 'text-sm' : 'text-lg'} font-semibold text-foreground`}>
               Distribuição por Seguradora
             </CardTitle>
+            {insurerSummary && (
+              <p className="text-xs text-muted-foreground mt-1">{insurerSummary}</p>
+            )}
           </CardHeader>
           <CardContent className={`${isMobile ? 'p-3 pt-1' : 'p-6 pt-2'}`}>
             {insurerDistributionWithColors.length > 0 ? (
