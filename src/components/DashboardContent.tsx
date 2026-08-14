@@ -14,8 +14,6 @@ import { PolicyDetailsModal } from '@/components/PolicyDetailsModal';
 import { useToast } from '@/hooks/use-toast';
 import { useProgressToast } from '@/hooks/use-progress-toast';
 import { useDashboardData } from '@/hooks/useDashboardData';
-import { useDashboardKpiHistory } from '@/hooks/useDashboardKpiHistory';
-import { ExecutiveSummary } from '@/components/dashboard/ExecutiveSummary';
 import { CriticalAlerts } from '@/components/dashboard/CriticalAlerts';
 import { ComparisonTable } from '@/components/dashboard/ComparisonTable';
 import { useRealDashboardData } from '@/hooks/useRealDashboardData';
@@ -474,23 +472,12 @@ export function DashboardContent() {
           {/* Complete Dashboard Content */}
           {activeSection === 'dashboard' && (
             <div className="space-y-4 sm:space-y-6">
-              <ExecutiveSummary
-                totalPolicies={enhancedDashboardStats.totalPolicies}
-                vigentes={enhancedDashboardStats.renovadas}
-                antigas={enhancedDashboardStats.naoRenovadas}
-                expiring30={enhancedDashboardStats.duingNext30Days}
-                monthlyPremium={enhancedDashboardStats.totalMonthlyCost || 0}
-                premiumDeltaPct={kpiHistory?.monthlyPremium?.deltaStatus === 'ok' ? kpiHistory.monthlyPremium.deltaPct : null}
-                nextExpirationDate={enhancedDashboardStats.nextExpirationDate}
-                overdueInstallments={enhancedDashboardStats.overdueInstallments}
-              />
-
               <CriticalAlerts
                 policies={normalizedPolicies}
-                overdueInstallments={enhancedDashboardStats.overdueInstallments}
                 antigas={enhancedDashboardStats.naoRenovadas}
                 onSectionChange={setActiveSection}
               />
+
 
               {/* Dashboard Cards */}
 
