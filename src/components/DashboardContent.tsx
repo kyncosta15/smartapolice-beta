@@ -134,7 +134,6 @@ export function DashboardContent() {
   // Criar estatísticas atualizadas para o dashboard
   const enhancedDashboardStats = {
     ...dashboardData,
-    overdueInstallments: overdueInstallments.length,
     duingNext30Days: policiesExpiring30Days,
     duingNext60Days: policiesExpiring60Days,
     renovadas: dashboardData.renewalDistribution?.renovadas ?? 0,
