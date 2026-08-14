@@ -1817,6 +1817,7 @@ export type Database = {
           modalidade_compra: string | null
           modelo: string | null
           observacoes: string | null
+          observacoes_operacao: string | null
           origem_planilha: string | null
           percentual_tabela: number | null
           placa: string | null
@@ -1866,6 +1867,7 @@ export type Database = {
           modalidade_compra?: string | null
           modelo?: string | null
           observacoes?: string | null
+          observacoes_operacao?: string | null
           origem_planilha?: string | null
           percentual_tabela?: number | null
           placa?: string | null
@@ -1915,6 +1917,7 @@ export type Database = {
           modalidade_compra?: string | null
           modelo?: string | null
           observacoes?: string | null
+          observacoes_operacao?: string | null
           origem_planilha?: string | null
           percentual_tabela?: number | null
           placa?: string | null
