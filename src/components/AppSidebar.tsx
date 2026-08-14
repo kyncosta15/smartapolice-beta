@@ -210,10 +210,14 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
   const cleanCompanyName = (activeEmpresaName || '')
     .replace(/^\s*cliente\s*[-–—:]\s*/i, '')
     .trim();
-  const rawUserName = profile?.full_name || (user as any)?.email?.split('@')[0] || 'Usuário';
+  const isEmailLike = (v: string) => /\S+@\S+\.\S+/.test(v);
+  const currentEmail = (user as any)?.email || '';
+  // Nome de empresa que na verdade é um email antigo não deve ser exibido
+  const companyName = cleanCompanyName && !isEmailLike(cleanCompanyName) ? cleanCompanyName : '';
+  const rawUserName = profile?.full_name || currentEmail.split('@')[0] || 'Usuário';
   // Prioriza nome real do cliente (perfil/empresa); evita usar email como label
   const displayName = (profile?.full_name && profile.full_name.trim())
-    || cleanCompanyName
+    || companyName
     || rawUserName;
   const accountLabel = displayName;
   const userName = displayName;
@@ -224,10 +228,10 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
     .map((w) => w[0])
     .join('')
     .toUpperCase() || 'US';
-  const companyLabel = (cleanCompanyName || '').toUpperCase();
+  const companyLabel = (companyName || '').toUpperCase();
   const secondaryLabel = companyLabel && companyLabel !== displayName.toUpperCase()
     ? companyLabel
-    : null;
+    : (currentEmail || null);
 
   return (
     <Sidebar collapsible="icon" className="hidden lg:flex border-r border-sidebar-border">
