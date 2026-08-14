@@ -118,14 +118,11 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       id: 'premium',
       title: `Prêmio ${mesAtual.charAt(0).toUpperCase() + mesAtual.slice(1)}`,
       value: formatCurrency(valorMensalReal || 0),
-      subtitle: currentMonthData.parcelas.length > 0 
-        ? `${currentMonthData.parcelas.length} parcela${currentMonthData.parcelas.length > 1 ? 's' : ''} no mês`
-        : (isLoadingInstallments ? 'Carregando parcelas…' : 'Nenhuma parcela no mês'),
+      subtitle: isLoadingInstallments ? 'Calculando…' : 'Prêmio do mês corrente',
       icon: DollarSign,
       badgeColor: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
       iconColor: 'text-emerald-600',
-      tooltipData: currentMonthData.parcelas.length > 0 ? currentMonthData.parcelas : null,
-      infoTooltip: 'Soma das parcelas com vencimento no mês corrente. Passe o mouse sobre o card para ver o detalhe das parcelas.',
+      infoTooltip: 'Prêmio total com vencimento no mês corrente.',
       sparkline: kpiHistory?.monthlyPremium,
       // Prêmio subindo = mais custo para o cliente; conservadoramente neutro (não inverter)
       sparklineInvertColor: false,
@@ -134,11 +131,11 @@ export function DashboardCards({ dashboardStats, isLoading = false, onSectionCha
       id: 'coverage',
       title: 'Custo anual',
       value: formatCurrency(valorAnualReal || 0),
-      subtitle: 'Soma das parcelas',
+      subtitle: 'Projeção 12 meses',
       icon: Shield,
       badgeColor: 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300',
       iconColor: 'text-purple-600',
-      infoTooltip: 'Soma de todas as parcelas das apólices ativas projetadas para os próximos 12 meses.',
+      infoTooltip: 'Custo total das apólices ativas projetado para os próximos 12 meses.',
       sparkline: kpiHistory?.annualCost,
       sparklineInvertColor: false,
     }
