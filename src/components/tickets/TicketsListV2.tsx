@@ -773,8 +773,8 @@ export function TicketsListV2({
       </div>
 
       {/* Table */}
-      <div className="w-full overflow-x-auto">
       <div className="w-full max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/60 bg-background/40 [scrollbar-gutter:stable]">
+
         <TableRCorp
           columns={columns}
           items={sortedItems}
