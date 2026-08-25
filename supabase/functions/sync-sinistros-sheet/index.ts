@@ -243,7 +243,9 @@ Deno.serve(async (req) => {
         success: true,
         registros_encontrados: dataRows.length,
         registros_novos,
+        registros_atualizados,
         registros_existentes,
+
         erros,
         detalhes,
       }),
