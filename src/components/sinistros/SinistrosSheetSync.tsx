@@ -399,6 +399,8 @@ export function SinistrosSheetSync() {
                     <div key={i} className="flex items-center gap-2 text-xs py-1">
                       {d.status === 'importado' ? (
                         <CheckCircle2 className="h-3 w-3 text-green-600 shrink-0" />
+                      ) : d.status === 'atualizado' ? (
+                        <RefreshCw className="h-3 w-3 text-blue-600 shrink-0" />
                       ) : d.status?.startsWith('existente') ? (
                         <Clock className="h-3 w-3 text-blue-600 shrink-0" />
                       ) : (
@@ -409,7 +411,8 @@ export function SinistrosSheetSync() {
                         <Badge variant="outline" className="text-[10px]">{d.numero_sinistro}</Badge>
                       )}
                       <span className="text-muted-foreground ml-auto">
-                        {d.status === 'importado' ? 'Importado' : 
+                        {d.status === 'importado' ? 'Importado' :
+                         d.status === 'atualizado' ? 'Atualizado' :
                          d.status?.startsWith('existente') ? 'Já existia' :
                          d.error || 'Erro'}
                       </span>
