@@ -162,7 +162,66 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     return { total, pendentes, indenizados, negados, avisado, pago };
   }, [filteredFuneral]);
 
+  // ---- Dados dos gráficos ----
+  const statusChartData = useMemo(
+    () => [
+      { name: 'Pendentes', value: stats.sinistros.abertos + funeralStats.pendentes, color: '#f59e0b' },
+      { name: 'Indenizados', value: stats.sinistros.indenizados + funeralStats.indenizados, color: '#10b981' },
+      { name: 'Negados', value: stats.sinistros.negados + funeralStats.negados, color: '#ef4444' },
+    ].filter((d) => d.value > 0),
+    [stats, funeralStats]
+  );
+
+  const origemChartData = useMemo(
+    () => [
+      { name: 'Sinistros', value: filteredClaims.length, color: '#0C1539' },
+      { name: 'Assist. Funeral', value: funeralStats.total, color: '#8b5cf6' },
+    ].filter((d) => d.value > 0),
+    [filteredClaims.length, funeralStats.total]
+  );
+
+  const monthlyChartData = useMemo(() => {
+    const map = new Map<string, { mes: string; sinistros: number; funeral: number }>();
+    const add = (dateStr: string | undefined, key: 'sinistros' | 'funeral') => {
+      const raw = (dateStr || '').slice(0, 7);
+      if (!raw || raw.length !== 7) return;
+      const [y, m] = raw.split('-');
+      const label = `${m}/${y.slice(2)}`;
+      const entry = map.get(raw) || { mes: label, sinistros: 0, funeral: 0 };
+      entry[key] += 1;
+      map.set(raw, entry);
+    };
+    filteredClaims.forEach((c) => add(c.data_evento || c.created_at, 'sinistros'));
+    filteredFuneral.forEach((a) => add(a.data_evento || a.created_at, 'funeral'));
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-12)
+      .map(([, v]) => v);
+  }, [filteredClaims, filteredFuneral]);
+
+  const valoresChartData = useMemo(
+    () => [
+      { name: 'Sinistros', Avisado: filteredClaims.reduce((s, c) => s + (Number(c.valor_estimado) || 0), 0), Pago: filteredClaims.reduce((s, c) => s + (Number(c.valor_pago) || 0), 0) },
+      { name: 'Assist. Funeral', Avisado: funeralStats.avisado, Pago: funeralStats.pago },
+    ],
+    [filteredClaims, funeralStats]
+  );
+
+  const chartsRef = useRef<HTMLDivElement>(null);
+
+  const captureCharts = async (): Promise<string | null> => {
+    const el = chartsRef.current;
+    if (!el) return null;
+    try {
+      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, logging: false, useCORS: true });
+      return canvas.toDataURL('image/png', 1.0);
+    } catch {
+      return null;
+    }
+  };
+
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
+
 
   const loadLogo = (): Promise<string | null> =>
     new Promise((resolve) => {
