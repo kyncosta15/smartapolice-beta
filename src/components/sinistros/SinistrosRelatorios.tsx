@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,7 +14,21 @@ import { useToast } from '@/hooks/use-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
+import html2canvas from 'html2canvas';
 import logoSmartControl from '@/assets/smartcontrol-logo-shield.png';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip as RTooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
 import {
   FileText,
   Download,
@@ -26,7 +40,9 @@ import {
   DollarSign,
   RefreshCw,
   HeartHandshake,
+  BarChart3,
 } from 'lucide-react';
+
 
 interface SinistrosRelatoriosProps {
   sinistros?: any[];
@@ -146,7 +162,66 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     return { total, pendentes, indenizados, negados, avisado, pago };
   }, [filteredFuneral]);
 
+  // ---- Dados dos gráficos ----
+  const statusChartData = useMemo(
+    () => [
+      { name: 'Pendentes', value: stats.sinistros.abertos + funeralStats.pendentes, color: '#f59e0b' },
+      { name: 'Indenizados', value: stats.sinistros.indenizados + funeralStats.indenizados, color: '#10b981' },
+      { name: 'Negados', value: stats.sinistros.negados + funeralStats.negados, color: '#ef4444' },
+    ].filter((d) => d.value > 0),
+    [stats, funeralStats]
+  );
+
+  const origemChartData = useMemo(
+    () => [
+      { name: 'Sinistros', value: filteredClaims.length, color: '#0C1539' },
+      { name: 'Assist. Funeral', value: funeralStats.total, color: '#8b5cf6' },
+    ].filter((d) => d.value > 0),
+    [filteredClaims.length, funeralStats.total]
+  );
+
+  const monthlyChartData = useMemo(() => {
+    const map = new Map<string, { mes: string; sinistros: number; funeral: number }>();
+    const add = (dateStr: string | undefined, key: 'sinistros' | 'funeral') => {
+      const raw = (dateStr || '').slice(0, 7);
+      if (!raw || raw.length !== 7) return;
+      const [y, m] = raw.split('-');
+      const label = `${m}/${y.slice(2)}`;
+      const entry = map.get(raw) || { mes: label, sinistros: 0, funeral: 0 };
+      entry[key] += 1;
+      map.set(raw, entry);
+    };
+    filteredClaims.forEach((c) => add(c.data_evento || c.created_at, 'sinistros'));
+    filteredFuneral.forEach((a) => add(a.data_evento || a.created_at, 'funeral'));
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-12)
+      .map(([, v]) => v);
+  }, [filteredClaims, filteredFuneral]);
+
+  const valoresChartData = useMemo(
+    () => [
+      { name: 'Sinistros', Avisado: filteredClaims.reduce((s, c) => s + (Number(c.valor_estimado) || 0), 0), Pago: filteredClaims.reduce((s, c) => s + (Number(c.valor_pago) || 0), 0) },
+      { name: 'Assist. Funeral', Avisado: funeralStats.avisado, Pago: funeralStats.pago },
+    ],
+    [filteredClaims, funeralStats]
+  );
+
+  const chartsRef = useRef<HTMLDivElement>(null);
+
+  const captureCharts = async (): Promise<string | null> => {
+    const el = chartsRef.current;
+    if (!el) return null;
+    try {
+      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, logging: false, useCORS: true });
+      return canvas.toDataURL('image/png', 1.0);
+    } catch {
+      return null;
+    }
+  };
+
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
+
 
   const loadLogo = (): Promise<string | null> =>
     new Promise((resolve) => {
@@ -273,6 +348,26 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         6: { cellWidth: 62, halign: 'right' },
       },
     });
+
+    // Página de gráficos
+    const chartsImg = await captureCharts();
+    if (chartsImg) {
+      doc.addPage();
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(ink);
+      doc.text('Indicadores visuais', M, 70);
+      doc.setDrawColor(225);
+      doc.line(M, 80, pageWidth - M, 80);
+
+      const props = doc.getImageProperties(chartsImg);
+      const maxW = pageWidth - M * 2;
+      const maxH = pageHeight - 160;
+      const ratio = Math.min(maxW / props.width, maxH / props.height);
+      doc.addImage(chartsImg, 'PNG', M, 96, props.width * ratio, props.height * ratio);
+    }
+
+
 
     // Rodapé em todas as páginas
     const pages = doc.getNumberOfPages();
@@ -413,6 +508,96 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
           </Card>
         ))}
       </div>
+
+      {/* Gráficos */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <BarChart3 className="h-5 w-5" />
+            Gráficos do período
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div ref={chartsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-background p-2">
+            {/* Classificação */}
+            <div className="h-64">
+              <p className="text-sm font-medium mb-2">Classificação dos tickets</p>
+              {statusChartData.length ? (
+                <ResponsiveContainer width="100%" height="90%">
+                  <PieChart>
+                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label>
+                      {statusChartData.map((d) => (
+                        <Cell key={d.name} fill={d.color} />
+                      ))}
+                    </Pie>
+                    <RTooltip />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+              )}
+            </div>
+
+            {/* Origem */}
+            <div className="h-64">
+              <p className="text-sm font-medium mb-2">Sinistros x Assistência funeral</p>
+              {origemChartData.length ? (
+                <ResponsiveContainer width="100%" height="90%">
+                  <PieChart>
+                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label>
+                      {origemChartData.map((d) => (
+                        <Cell key={d.name} fill={d.color} />
+                      ))}
+                    </Pie>
+                    <RTooltip />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+              )}
+            </div>
+
+            {/* Evolução mensal */}
+            <div className="h-64">
+              <p className="text-sm font-medium mb-2">Evolução mensal (quantidade)</p>
+              {monthlyChartData.length ? (
+                <ResponsiveContainer width="100%" height="90%">
+                  <BarChart data={monthlyChartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <XAxis dataKey="mes" fontSize={11} />
+                    <YAxis allowDecimals={false} fontSize={11} />
+                    <RTooltip />
+                    <Legend />
+                    <Bar dataKey="sinistros" name="Sinistros" fill="#0C1539" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="funeral" name="Assist. Funeral" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+              )}
+            </div>
+
+            {/* Valores */}
+            <div className="h-64">
+              <p className="text-sm font-medium mb-2">Valores avisados x pagos</p>
+              <ResponsiveContainer width="100%" height="90%">
+                <BarChart data={valoresChartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="name" fontSize={11} />
+                  <YAxis fontSize={11} tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
+                  <RTooltip formatter={(v) => formatCurrency(Number(v))} />
+                  <Legend />
+                  <Bar dataKey="Avisado" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Pago" fill="#10b981" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
 
       {/* Lista */}
       <Card>
