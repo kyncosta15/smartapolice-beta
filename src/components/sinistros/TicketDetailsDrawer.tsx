@@ -444,7 +444,9 @@ export function TicketDetailsDrawer({
                           Tipo de Sinistro
                         </div>
                         <Badge variant="secondary" className="text-base font-semibold capitalize">
-                          {ticket.subtipo.replace(/_/g, ' ')}
+                          {String(ticket.subtipo).toLowerCase() === 'funeral'
+                            ? 'Assistência Funeral'
+                            : ticket.subtipo.replace(/_/g, ' ')}
                         </Badge>
                       </div>
                     )}
