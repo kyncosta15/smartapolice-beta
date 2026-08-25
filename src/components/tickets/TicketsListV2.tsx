@@ -102,7 +102,9 @@ const columns: TableColumn[] = [
     key: 'created_at',
     name: 'Data',
     width: 104,
+    allowsSorting: true,
   },
+
 ];
 
 
