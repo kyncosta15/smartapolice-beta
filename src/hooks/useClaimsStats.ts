@@ -84,16 +84,18 @@ export function useClaimsStats(
     const sinistrosIndenizados = claims.filter(claim => isIndenizado(claim.status, claim.status_indenizacao)).length;
     const sinistrosNegados = claims.filter(claim => isNegado(claim.status, claim.status_indenizacao)).length;
 
-    // Calcular estatísticas das assistências  
-    const assistenciasTotal = assistances.length;
-    const assistenciasAbertas = assistances.filter(assistance => isOpen(assistance.status, (assistance as any).status_indenizacao)).length;
-    const assistenciasFinalizadas = assistances.filter(assistance => isClosed(assistance.status, (assistance as any).status_indenizacao)).length;
-
     // Assistência funeral (subtipo específico)
     const funerais = assistances.filter(a => ((a as any).subtipo || '').toLowerCase() === 'funeral');
     const funeralTotal = funerais.length;
     const funeralAbertos = funerais.filter(a => isOpen(a.status, (a as any).status_indenizacao)).length;
     const funeralFinalizados = funerais.filter(a => isClosed(a.status, (a as any).status_indenizacao)).length;
+
+    // Assistências gerais (excluindo funeral, que tem quadro próprio)
+    const assistenciasGerais = assistances.filter(a => ((a as any).subtipo || '').toLowerCase() !== 'funeral');
+    const assistenciasTotal = assistenciasGerais.length;
+    const assistenciasAbertas = assistenciasGerais.filter(assistance => isOpen(assistance.status, (assistance as any).status_indenizacao)).length;
+    const assistenciasFinalizadas = assistenciasGerais.filter(assistance => isClosed(assistance.status, (assistance as any).status_indenizacao)).length;
+
 
     // Calcular totais gerais
     const totalTickets = sinistrosTotal + assistenciasTotal;
