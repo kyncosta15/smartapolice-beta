@@ -453,7 +453,15 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                   <tr key={`${r.ticket}-${i}`} className="border-t">
                     <td className="px-4 py-2 font-medium">{r.ticket}</td>
                     <td className="px-4 py-2">{r.beneficiario}</td>
-                    <td className="px-4 py-2">{r.tipo}</td>
+                    <td className="px-4 py-2">
+                      {r.origem === 'Assistência Funeral' ? (
+                        <Badge variant="outline" className="border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300">
+                          Assistência Funeral
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline">{r.tipo}</Badge>
+                      )}
+                    </td>
                     <td className="px-4 py-2 whitespace-nowrap">{r.data}</td>
                     <td className="px-4 py-2">
                       <Badge variant="outline">{r.statusLabel}</Badge>

@@ -536,13 +536,18 @@ export function TicketsListV2({
         if (!subtipo) {
           return <span className="text-xs text-muted-foreground italic">—</span>;
         }
-        const label = subtipo
-          .replace(/_/g, ' ')
-          .replace(/\b\w/g, (c) => c.toUpperCase());
+        const isFuneral = subtipo.toLowerCase() === 'funeral';
+        const label = isFuneral
+          ? 'Assistência Funeral'
+          : subtipo.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
         return (
           <Badge
             variant="outline"
-            className="font-medium text-xs border-primary/30 bg-primary/5 text-foreground"
+            className={
+              isFuneral
+                ? 'font-medium text-xs border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300'
+                : 'font-medium text-xs border-primary/30 bg-primary/5 text-foreground'
+            }
           >
             {label}
           </Badge>
