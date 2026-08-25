@@ -21,12 +21,12 @@ export interface ClaimsStats {
 const OPEN_STATUSES = ['aberto', 'em_analise', 'em_andamento', 'open'];
 const CLOSED_STATUSES = ['finalizado', 'encerrado', 'pago', 'closed', 'indenizado', 'negado'];
 
-function isOpen(status: string, statusIndenizacao?: string): boolean {
+export function isOpen(status: string, statusIndenizacao?: string): boolean {
   if (statusIndenizacao && CLOSED_STATUSES.includes(statusIndenizacao.toLowerCase())) return false;
   return OPEN_STATUSES.includes(status?.toLowerCase());
 }
 
-function isClosed(status: string, statusIndenizacao?: string): boolean {
+export function isClosed(status: string, statusIndenizacao?: string): boolean {
   if (statusIndenizacao && CLOSED_STATUSES.includes(statusIndenizacao.toLowerCase())) return true;
   return CLOSED_STATUSES.includes(status?.toLowerCase());
 }
