@@ -1,509 +1,344 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ParsedPolicyData } from '@/utils/policyDataParser';
-import { 
-  FileText, 
-  Download, 
-  BarChart3, 
-  PieChart, 
-  TrendingUp,
-  Calendar,
-  DollarSign,
+import { ClaimsService } from '@/services/claims';
+import { Claim, Assistance } from '@/types/claims';
+import { useClaimsStats, isPendente, isIndenizado, isNegado } from '@/hooks/useClaimsStats';
+import { formatCurrency } from '@/utils/currencyFormatter';
+import { useToast } from '@/hooks/use-toast';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import * as XLSX from 'xlsx';
+import {
+  FileText,
+  Download,
+  FileSpreadsheet,
   Activity,
-  AlertTriangle,
+  Clock,
   CheckCircle,
-  Clock
+  XCircle,
+  DollarSign,
+  RefreshCw,
 } from 'lucide-react';
 
 interface SinistrosRelatoriosProps {
-  sinistros: any[];
-  vehicles: any[];
-  policies: ParsedPolicyData[];
+  sinistros?: any[];
+  vehicles?: any[];
+  policies?: ParsedPolicyData[];
 }
 
-export function SinistrosRelatorios({ sinistros, vehicles, policies }: SinistrosRelatoriosProps) {
-  const [filters, setFilters] = useState({
-    dataInicio: '',
-    dataFim: '',
-    seguradora: '',
-    status: '',
-    tipoEvento: '',
-    gravidade: '',
-    categoriaVeiculo: '',
-    contratoObra: '',
-    incluirFinanceiro: true,
-    incluirSLA: true,
-    incluirDocumentos: true,
-    incluirTimeline: false
-  });
+type StatusFilter = 'todos' | 'pendentes' | 'indenizados' | 'negados';
 
-  const [reportPreview, setReportPreview] = useState<any>(null);
+const formatDate = (value?: string | null) => {
+  if (!value) return '-';
+  const raw = String(value).slice(0, 10);
+  const [y, m, d] = raw.split('-');
+  return y && m && d ? `${d}/${m}/${y}` : raw;
+};
 
-  const handleFilterChange = (field: string, value: any) => {
-    setFilters(prev => ({ ...prev, [field]: value }));
+const classify = (claim: Claim): { key: StatusFilter; label: string } => {
+  if (isIndenizado(claim.status, claim.status_indenizacao)) return { key: 'indenizados', label: 'Indenizado' };
+  if (isNegado(claim.status, claim.status_indenizacao)) return { key: 'negados', label: 'Negado' };
+  if (isPendente(claim.status, claim.status_indenizacao)) return { key: 'pendentes', label: 'Pendente' };
+  return { key: 'todos', label: claim.status_indenizacao || claim.status || '-' };
+};
+
+export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
+  const { toast } = useToast();
+  const [claims, setClaims] = useState<Claim[]>([]);
+  const [assistances, setAssistances] = useState<Assistance[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dataInicio, setDataInicio] = useState('');
+  const [dataFim, setDataFim] = useState('');
+  const [status, setStatus] = useState<StatusFilter>('todos');
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      const [c, a] = await Promise.all([
+        ClaimsService.getClaims({}),
+        ClaimsService.getAssistances({}),
+      ]);
+      setClaims(c.data || []);
+      setAssistances(a.data || []);
+    } catch (e) {
+      toast({ title: 'Erro ao carregar dados', description: 'Tente novamente.', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const generatePreview = () => {
-    // Mock report data calculation
-    const preview = {
-      periodo: `${filters.dataInicio || '2025-01-01'} a ${filters.dataFim || '2025-12-31'}`,
-      totalEventos: sinistros.length,
-      valorReservado: sinistros.reduce((acc, s) => acc + (s.financeiro?.reserva_tecnica || 0), 0),
-      indenizacaoPaga: sinistros.reduce((acc, s) => acc + (s.financeiro?.indenizacao_paga || 0), 0),
-      gastosReparo: sinistros.reduce((acc, s) => acc + (s.financeiro?.gastos_reparo_pagos || 0), 0),
-      slaMedia: 12.5,
-      percentualNoPrazo: 85,
-      distribuicaoStatus: {
-        'ABERTO': 2,
-        'EM_ANALISE': 3,
-        'EM_REGULACAO': 1,
-        'ENCERRADO': 4
-      },
-      distribuicaoTipo: {
-        'COLISAO': 6,
-        'ROUBO': 2,
-        'FURTO': 1,
-        'VIDRO': 1
-      },
-      porSeguradora: {
-        'Porto Seguro': { eventos: 5, valor: 750000 },
-        'Bradesco Seguros': { eventos: 3, valor: 450000 },
-        'Suhai Seguradora': { eventos: 2, valor: 300000 }
-      },
-      porCategoria: {
-        'PASSEIO': 7,
-        'UTILITARIO': 2,
-        'CAMINHAO': 1
-      }
-    };
-    
-    setReportPreview(preview);
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const filteredClaims = useMemo(() => {
+    return claims.filter((c) => {
+      const ref = (c.data_evento || c.created_at || '').slice(0, 10);
+      if (dataInicio && ref && ref < dataInicio) return false;
+      if (dataFim && ref && ref > dataFim) return false;
+      if (status !== 'todos' && classify(c).key !== status) return false;
+      return true;
+    });
+  }, [claims, dataInicio, dataFim, status]);
+
+  const stats = useClaimsStats(filteredClaims, assistances);
+
+  const totals = useMemo(() => {
+    const avisado = filteredClaims.reduce((s, c) => s + (Number(c.valor_estimado) || 0), 0);
+    const pago = filteredClaims.reduce((s, c) => s + (Number(c.valor_pago) || 0), 0);
+    return { avisado, pago, pendente: Math.max(avisado - pago, 0) };
+  }, [filteredClaims]);
+
+  const rows = useMemo(
+    () =>
+      filteredClaims.map((c) => ({
+        ticket: c.numero_sinistro || c.ticket || '-',
+        beneficiario: c.beneficiario_nome || c.segurado_nome || '-',
+        tipo: c.subtipo || '-',
+        data: formatDate(c.data_evento || c.created_at),
+        statusLabel: classify(c).label,
+        avisado: Number(c.valor_estimado) || 0,
+        pago: Number(c.valor_pago) || 0,
+      })),
+    [filteredClaims]
+  );
+
+  const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
+
+  const exportPDF = () => {
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+    doc.setFontSize(16);
+    doc.text('Relatório de Sinistros', 40, 40);
+    doc.setFontSize(10);
+    doc.text(`Período: ${periodoLabel}`, 40, 58);
+    doc.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, 40, 72);
+
+    autoTable(doc, {
+      startY: 90,
+      head: [['Total de tickets', 'Pendentes', 'Indenizados', 'Negados', 'Valor avisado', 'Valor pago', 'Em aberto (R$)']],
+      body: [[
+        String(filteredClaims.length),
+        String(stats.sinistros.abertos),
+        String(stats.sinistros.indenizados),
+        String(stats.sinistros.negados),
+        formatCurrency(totals.avisado),
+        formatCurrency(totals.pago),
+        formatCurrency(totals.pendente),
+      ]],
+      styles: { fontSize: 9 },
+      headStyles: { fillColor: [12, 21, 57] },
+    });
+
+    autoTable(doc, {
+      startY: (doc as any).lastAutoTable.finalY + 20,
+      head: [['Nº / Ticket', 'Beneficiário', 'Tipo', 'Data', 'Status', 'Valor avisado', 'Valor pago']],
+      body: rows.map((r) => [
+        r.ticket,
+        r.beneficiario,
+        r.tipo,
+        r.data,
+        r.statusLabel,
+        formatCurrency(r.avisado),
+        formatCurrency(r.pago),
+      ]),
+      styles: { fontSize: 8, cellPadding: 4 },
+      headStyles: { fillColor: [12, 21, 57] },
+      foot: [[
+        'TOTAL',
+        `${rows.length} sinistro(s)`,
+        '',
+        '',
+        '',
+        formatCurrency(totals.avisado),
+        formatCurrency(totals.pago),
+      ]],
+      footStyles: { fillColor: [147, 143, 111] },
+    });
+
+    doc.save(`relatorio-sinistros-${new Date().toISOString().slice(0, 10)}.pdf`);
+    toast({ title: 'Relatório gerado', description: 'O download do PDF foi iniciado.' });
   };
 
-  const exportToPDF = () => {
-    // Mock PDF generation
-    const reportData = {
-      ...filters,
-      ...reportPreview,
-      sinistros: sinistros.slice(0, 10), // Limited for demo
-      vehicles,
-      dataGeracao: new Date().toISOString()
-    };
-    
-    console.log('Generating PDF with data:', reportData);
-    alert('Relatório PDF gerado com sucesso!\n\nEm um sistema real, o download iniciaria automaticamente.');
+  const exportExcel = () => {
+    const sheet = XLSX.utils.json_to_sheet(
+      rows.map((r) => ({
+        'Nº / Ticket': r.ticket,
+        Beneficiário: r.beneficiario,
+        Tipo: r.tipo,
+        Data: r.data,
+        Status: r.statusLabel,
+        'Valor avisado': r.avisado,
+        'Valor pago': r.pago,
+      }))
+    );
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, sheet, 'Sinistros');
+    XLSX.writeFile(wb, `relatorio-sinistros-${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    }).format(value / 100);
-  };
+  const summaryCards = [
+    { label: 'Total de Tickets', value: filteredClaims.length, icon: Activity, color: 'text-blue-600' },
+    { label: 'Pendentes', value: stats.sinistros.abertos, icon: Clock, color: 'text-orange-500' },
+    { label: 'Indenizados', value: stats.sinistros.indenizados, icon: CheckCircle, color: 'text-emerald-600' },
+    { label: 'Negados', value: stats.sinistros.negados, icon: XCircle, color: 'text-red-600' },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h2 className="text-xl font-semibold mb-2">Relatórios de Sinistros</h2>
-        <p className="text-muted-foreground">
-          Configure filtros e gere relatórios detalhados em PDF
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold mb-1">Relatório de Sinistros</h2>
+          <p className="text-muted-foreground text-sm">
+            Total de tickets, classificação (pendentes, indenizados, negados) e valores avisados/pagos.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={loadData} disabled={loading}>
+            <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+            Atualizar
+          </Button>
+          <Button variant="outline" onClick={exportExcel} disabled={!rows.length}>
+            <FileSpreadsheet className="h-4 w-4 mr-2" />
+            Excel
+          </Button>
+          <Button onClick={exportPDF} disabled={!rows.length}>
+            <Download className="h-4 w-4 mr-2" />
+            Exportar PDF
+          </Button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Filters Panel */}
-        <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="h-5 w-5" />
-                Filtros do Relatório
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Date Range */}
-              <div className="space-y-2">
-                <Label>Período</Label>
-                <div className="grid grid-cols-1 gap-2">
-                  <Input
-                    type="date"
-                    value={filters.dataInicio}
-                    onChange={(e) => handleFilterChange('dataInicio', e.target.value)}
-                    placeholder="Data início"
-                  />
-                  <Input
-                    type="date"
-                    value={filters.dataFim}
-                    onChange={(e) => handleFilterChange('dataFim', e.target.value)}
-                    placeholder="Data fim"
-                  />
-                </div>
+      {/* Filtros */}
+      <Card>
+        <CardContent className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-6">
+          <div className="space-y-1">
+            <Label>Data início</Label>
+            <Input type="date" value={dataInicio} onChange={(e) => setDataInicio(e.target.value)} />
+          </div>
+          <div className="space-y-1">
+            <Label>Data fim</Label>
+            <Input type="date" value={dataFim} onChange={(e) => setDataFim(e.target.value)} />
+          </div>
+          <div className="space-y-1">
+            <Label>Classificação</Label>
+            <Select value={status} onValueChange={(v) => setStatus(v as StatusFilter)}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="todos">Todos</SelectItem>
+                <SelectItem value="pendentes">Pendentes</SelectItem>
+                <SelectItem value="indenizados">Indenizados</SelectItem>
+                <SelectItem value="negados">Negados</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label>Período</Label>
+            <p className="text-sm text-muted-foreground pt-2">{periodoLabel}</p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Resumo */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {summaryCards.map(({ label, value, icon: Icon, color }) => (
+          <Card key={label}>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <Icon className={`h-4 w-4 ${color}`} />
+                <span className="text-sm font-medium text-muted-foreground">{label}</span>
               </div>
-
-              {/* Seguradora */}
-              <div>
-                <Label>Seguradora</Label>
-                <Select value={filters.seguradora} onValueChange={(value) => handleFilterChange('seguradora', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Todas as seguradoras" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Todas</SelectItem>
-                    <SelectItem value="Porto Seguro">Porto Seguro</SelectItem>
-                    <SelectItem value="Bradesco Seguros">Bradesco Seguros</SelectItem>
-                    <SelectItem value="Suhai Seguradora">Suhai Seguradora</SelectItem>
-                    <SelectItem value="Allianz">Allianz</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Status */}
-              <div>
-                <Label>Status</Label>
-                <Select value={filters.status} onValueChange={(value) => handleFilterChange('status', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Todos os status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Todos</SelectItem>
-                    <SelectItem value="ABERTO">Aberto</SelectItem>
-                    <SelectItem value="EM_ANALISE">Em Análise</SelectItem>
-                    <SelectItem value="EM_REGULACAO">Em Regulação</SelectItem>
-                    <SelectItem value="ENCERRADO">Encerrado</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Tipo de Evento */}
-              <div>
-                <Label>Tipo de Evento</Label>
-                <Select value={filters.tipoEvento} onValueChange={(value) => handleFilterChange('tipoEvento', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Todos os tipos" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Todos</SelectItem>
-                    <SelectItem value="COLISAO">Colisão</SelectItem>
-                    <SelectItem value="ROUBO">Roubo</SelectItem>
-                    <SelectItem value="FURTO">Furto</SelectItem>
-                    <SelectItem value="ALAGAMENTO">Alagamento</SelectItem>
-                    <SelectItem value="VIDRO">Vidro</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Categoria do Veículo */}
-              <div>
-                <Label>Categoria do Veículo</Label>
-                <Select value={filters.categoriaVeiculo} onValueChange={(value) => handleFilterChange('categoriaVeiculo', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Todas as categorias" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Todas</SelectItem>
-                    <SelectItem value="PASSEIO">Passeio</SelectItem>
-                    <SelectItem value="UTILITARIO">Utilitário</SelectItem>
-                    <SelectItem value="CAMINHAO">Caminhão</SelectItem>
-                    <SelectItem value="MOTO">Moto</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Contrato/Obra */}
-              <div>
-                <Label>Contrato/Obra</Label>
-                <Input
-                  value={filters.contratoObra}
-                  onChange={(e) => handleFilterChange('contratoObra', e.target.value)}
-                  placeholder="OBRA-778, CONTRATO-123..."
-                />
-              </div>
-
-              {/* Include Options */}
-              <div className="space-y-3">
-                <Label>Incluir no Relatório</Label>
-                
-                <div className="space-y-2">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="incluirFinanceiro"
-                      checked={filters.incluirFinanceiro}
-                      onCheckedChange={(checked) => handleFilterChange('incluirFinanceiro', checked)}
-                    />
-                    <Label htmlFor="incluirFinanceiro" className="text-sm">Dados Financeiros</Label>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="incluirSLA"
-                      checked={filters.incluirSLA}
-                      onCheckedChange={(checked) => handleFilterChange('incluirSLA', checked)}
-                    />
-                    <Label htmlFor="incluirSLA" className="text-sm">Métricas de SLA</Label>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="incluirDocumentos"
-                      checked={filters.incluirDocumentos}
-                      onCheckedChange={(checked) => handleFilterChange('incluirDocumentos', checked)}
-                    />
-                    <Label htmlFor="incluirDocumentos" className="text-sm">Status dos Documentos</Label>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="incluirTimeline"
-                      checked={filters.incluirTimeline}
-                      onCheckedChange={(checked) => handleFilterChange('incluirTimeline', checked)}
-                    />
-                    <Label htmlFor="incluirTimeline" className="text-sm">Timeline Detalhada</Label>
-                  </div>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="space-y-2 pt-4">
-                <Button onClick={generatePreview} className="w-full" variant="outline">
-                  <PieChart className="h-4 w-4 mr-2" />
-                  Gerar Preview
-                </Button>
-                
-                <Button 
-                  onClick={exportToPDF} 
-                  className="w-full" 
-                  disabled={!reportPreview}
-                >
-                  <Download className="h-4 w-4 mr-2" />
-                  Exportar PDF
-                </Button>
-              </div>
+              <p className="text-2xl font-bold mt-2">{loading ? '...' : value}</p>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Preview Panel */}
-        <div className="lg:col-span-2">
-          {reportPreview ? (
-            <div className="space-y-6">
-              {/* Summary Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-2">
-                      <Activity className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">Total Eventos</span>
-                    </div>
-                    <p className="text-2xl font-bold mt-2">{reportPreview.totalEventos}</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">Valor Reservado</span>
-                    </div>
-                    <p className="text-2xl font-bold mt-2">{formatCurrency(reportPreview.valorReservado)}</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">SLA Médio</span>
-                    </div>
-                    <p className="text-2xl font-bold mt-2">{reportPreview.slaMedia}d</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">% No Prazo</span>
-                    </div>
-                    <p className="text-2xl font-bold mt-2">{reportPreview.percentualNoPrazo}%</p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Distribution Charts Preview */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm">Distribuição por Status</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {Object.entries(reportPreview.distribuicaoStatus).map(([status, count]) => (
-                        <div key={status} className="flex items-center justify-between">
-                          <span className="text-sm">{status}</span>
-                          <Badge variant="outline">{count as number}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm">Distribuição por Tipo</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {Object.entries(reportPreview.distribuicaoTipo).map(([tipo, count]) => (
-                        <div key={tipo} className="flex items-center justify-between">
-                          <span className="text-sm">{tipo}</span>
-                          <Badge variant="outline">{count as number}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm">Por Seguradora</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {Object.entries(reportPreview.porSeguradora).map(([seguradora, data]) => {
-                        const segData = data as {eventos: number, valor: number};
-                        return (
-                        <div key={seguradora} className="space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium">{seguradora}</span>
-                            <Badge variant="outline">{segData.eventos} eventos</Badge>
-                          </div>
-                          <p className="text-xs text-muted-foreground">
-                            {formatCurrency(segData.valor)}
-                          </p>
-                        </div>
-                      )})}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm">Por Categoria</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {Object.entries(reportPreview.porCategoria).map(([categoria, count]) => (
-                        <div key={categoria} className="flex items-center justify-between">
-                          <span className="text-sm">{categoria}</span>
-                          <Badge variant="outline">{count as number}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Report Info */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <FileText className="h-5 w-5" />
-                    Informações do Relatório
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-sm font-medium">Período</p>
-                      <p className="text-sm text-muted-foreground">{reportPreview.periodo}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium">Filtros Aplicados</p>
-                      <div className="flex flex-wrap gap-1 mt-1">
-                        {filters.seguradora && (
-                          <Badge variant="outline" className="text-xs">
-                            Seguradora: {filters.seguradora}
-                          </Badge>
-                        )}
-                        {filters.status && (
-                          <Badge variant="outline" className="text-xs">
-                            Status: {filters.status}
-                          </Badge>
-                        )}
-                        {filters.tipoEvento && (
-                          <Badge variant="outline" className="text-xs">
-                            Tipo: {filters.tipoEvento}
-                          </Badge>
-                        )}
-                        {filters.contratoObra && (
-                          <Badge variant="outline" className="text-xs">
-                            Obra: {filters.contratoObra}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          ) : (
-            <Card className="h-96 flex items-center justify-center">
-              <div className="text-center text-muted-foreground">
-                <BarChart3 className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                <p>Configure os filtros e clique em "Gerar Preview"</p>
-                <p className="text-sm">para visualizar o relatório</p>
-              </div>
-            </Card>
-          )}
-        </div>
+        ))}
       </div>
 
-      {/* Report Templates */}
+      {/* Valores */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          { label: 'Valor avisado', value: totals.avisado, color: 'text-blue-600' },
+          { label: 'Valor indenizado (pago)', value: totals.pago, color: 'text-emerald-600' },
+          { label: 'Pendente de pagamento', value: totals.pendente, color: 'text-amber-600' },
+        ].map((item) => (
+          <Card key={item.label}>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium text-muted-foreground">{item.label}</span>
+              </div>
+              <p className={`text-2xl font-bold mt-2 ${item.color}`}>{formatCurrency(item.value)}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Lista */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
-            Modelos de Relatório Disponíveis
+          <CardTitle className="flex items-center gap-2 text-base">
+            <FileText className="h-5 w-5" />
+            Lista de sinistros ({rows.length})
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">Executivo</h4>
-              <p className="text-sm text-muted-foreground mb-3">
-                Resumo com KPIs principais, gráficos de tendência e performance de SLA
-              </p>
-              <Button variant="outline" size="sm" className="w-full">
-                Usar Template
-              </Button>
-            </div>
-
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">Operacional</h4>
-              <p className="text-sm text-muted-foreground mb-3">
-                Detalhes de cada caso, timeline, documentos e status atual
-              </p>
-              <Button variant="outline" size="sm" className="w-full">
-                Usar Template
-              </Button>
-            </div>
-
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">Financeiro</h4>
-              <p className="text-sm text-muted-foreground mb-3">
-                Foco em valores, reservas, indenizações e custos por seguradora
-              </p>
-              <Button variant="outline" size="sm" className="w-full">
-                Usar Template
-              </Button>
-            </div>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50">
+                <tr className="text-left">
+                  <th className="px-4 py-2 font-medium">Nº / Ticket</th>
+                  <th className="px-4 py-2 font-medium">Beneficiário</th>
+                  <th className="px-4 py-2 font-medium">Tipo</th>
+                  <th className="px-4 py-2 font-medium">Data</th>
+                  <th className="px-4 py-2 font-medium">Status</th>
+                  <th className="px-4 py-2 font-medium text-right">Avisado</th>
+                  <th className="px-4 py-2 font-medium text-right">Pago</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading && (
+                  <tr>
+                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">Carregando...</td>
+                  </tr>
+                )}
+                {!loading && !rows.length && (
+                  <tr>
+                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
+                      Nenhum sinistro no período/classificação selecionados.
+                    </td>
+                  </tr>
+                )}
+                {rows.map((r, i) => (
+                  <tr key={`${r.ticket}-${i}`} className="border-t">
+                    <td className="px-4 py-2 font-medium">{r.ticket}</td>
+                    <td className="px-4 py-2">{r.beneficiario}</td>
+                    <td className="px-4 py-2">{r.tipo}</td>
+                    <td className="px-4 py-2 whitespace-nowrap">{r.data}</td>
+                    <td className="px-4 py-2">
+                      <Badge variant="outline">{r.statusLabel}</Badge>
+                    </td>
+                    <td className="px-4 py-2 text-right whitespace-nowrap">{formatCurrency(r.avisado)}</td>
+                    <td className="px-4 py-2 text-right whitespace-nowrap">{formatCurrency(r.pago)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              {!!rows.length && (
+                <tfoot className="bg-muted/40 font-semibold">
+                  <tr>
+                    <td className="px-4 py-2" colSpan={5}>Total ({rows.length})</td>
+                    <td className="px-4 py-2 text-right">{formatCurrency(totals.avisado)}</td>
+                    <td className="px-4 py-2 text-right">{formatCurrency(totals.pago)}</td>
+                  </tr>
+                </tfoot>
+              )}
+            </table>
           </div>
         </CardContent>
       </Card>
