@@ -257,7 +257,7 @@ export function SinistrosDashboard({
                   <div className="flex items-center gap-1">
                     <Clock className="h-4 w-4 text-orange-500" />
                     <span className="text-gray-600 dark:text-gray-400">
-                      {stats.sinistros.abertos + stats.assistencias.abertos} em aberto
+                      {stats.sinistros.abertos + stats.assistencias.abertos} pendente(s)
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
@@ -323,7 +323,7 @@ export function SinistrosDashboard({
               <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-2">
                 {loading ? '...' : formatCurrency(stats.financeiro.pendente)}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.abertos} em aberto</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.abertos} pendente(s)</p>
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
@@ -363,12 +363,12 @@ export function SinistrosDashboard({
               isLoading={loading}
             />
             <MetricCard
-              title="Em Aberto"
+              title="Pendentes"
               value={stats.sinistros.abertos}
               variant="aberto"
               icon={Clock}
-              onClick={() => openModal('sinistro', 'abertos')}
-              ariaLabel="Ver sinistros em aberto"
+              onClick={() => openModal('sinistro', 'pendentes')}
+              ariaLabel="Ver sinistros pendentes"
               isLoading={loading}
               pulse={stats.sinistros.abertos > 0}
             />
@@ -410,12 +410,12 @@ export function SinistrosDashboard({
               isLoading={loading}
             />
             <MetricCard
-              title="Em Aberto"
+              title="Pendentes"
               value={stats.assistencias.abertos}
               variant="aberto"
               icon={Clock}
-              onClick={() => openModal('assistencia', 'abertos')}
-              ariaLabel="Ver assistências em aberto"
+              onClick={() => openModal('assistencia', 'pendentes')}
+              ariaLabel="Ver assistências pendentes"
               isLoading={loading}
               pulse={stats.assistencias.abertos > 0}
             />

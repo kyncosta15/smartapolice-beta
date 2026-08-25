@@ -32,12 +32,21 @@ const OPEN_STATUSES = ['aberto', 'em_analise', 'em_andamento', 'open'];
 const CLOSED_STATUSES = ['finalizado', 'encerrado', 'pago', 'closed', 'indenizado', 'negado'];
 
 export function isOpen(status: string, statusIndenizacao?: string): boolean {
-  if (statusIndenizacao && CLOSED_STATUSES.includes(statusIndenizacao.toLowerCase())) return false;
+  const si = (statusIndenizacao || '').toLowerCase();
+  if (si && CLOSED_STATUSES.includes(si)) return false;
+  if (si === 'pendente' || si === 'em_analise' || si === 'aberto') return true;
   return OPEN_STATUSES.includes(status?.toLowerCase());
 }
 
+// Pendente = ainda sem desfecho (nem indenizado, nem negado)
+export function isPendente(status: string, statusIndenizacao?: string): boolean {
+  return isOpen(status, statusIndenizacao);
+}
+
 export function isClosed(status: string, statusIndenizacao?: string): boolean {
-  if (statusIndenizacao && CLOSED_STATUSES.includes(statusIndenizacao.toLowerCase())) return true;
+  const si = (statusIndenizacao || '').toLowerCase();
+  if (si === 'pendente') return false;
+  if (si && CLOSED_STATUSES.includes(si)) return true;
   return CLOSED_STATUSES.includes(status?.toLowerCase());
 }
 

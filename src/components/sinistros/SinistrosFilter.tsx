@@ -6,7 +6,7 @@ import { useUIVersion } from '@/hooks/useUIVersion';
 import { Claim, Assistance } from '@/types/claims';
 import { isOpen, isClosed, isIndenizado, isNegado } from '@/hooks/useClaimsStats';
 
-export type StatusScope = 'todos' | 'abertos' | 'finalizados' | 'indenizados' | 'negados';
+export type StatusScope = 'todos' | 'pendentes' | 'abertos' | 'finalizados' | 'indenizados' | 'negados';
 
 interface SinistrosFilterProps {
   claims: Claim[];
@@ -37,7 +37,7 @@ export function SinistrosFilter({
 
   // Filtrar dados RIGOROSAMENTE baseado no tipo selecionado
   const matchesScope = (status: string, statusIndenizacao?: string) => {
-    if (statusScope === 'abertos') return isOpen(status, statusIndenizacao);
+    if (statusScope === 'pendentes' || statusScope === 'abertos') return isOpen(status, statusIndenizacao);
     if (statusScope === 'finalizados') return isClosed(status, statusIndenizacao);
     if (statusScope === 'indenizados') return isIndenizado(status, statusIndenizacao);
     if (statusScope === 'negados') return isNegado(status, statusIndenizacao);
@@ -52,8 +52,8 @@ export function SinistrosFilter({
   );
 
   const scopeLabel =
-    statusScope === 'abertos'
-      ? ' em aberto'
+    statusScope === 'pendentes' || statusScope === 'abertos'
+      ? ' pendentes'
       : statusScope === 'finalizados'
       ? ' finalizados'
       : statusScope === 'indenizados'
