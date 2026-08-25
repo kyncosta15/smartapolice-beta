@@ -376,23 +376,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       },
     });
 
-    // Página de gráficos
-    const chartsImg = await captureCharts();
-    if (chartsImg) {
-      doc.addPage();
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(ink);
-      doc.text('Indicadores visuais', M, 70);
-      doc.setDrawColor(225);
-      doc.line(M, 80, pageWidth - M, 80);
-
-      const props = doc.getImageProperties(chartsImg);
-      const maxW = pageWidth - M * 2;
-      const maxH = pageHeight - 160;
-      const ratio = Math.min(maxW / props.width, maxH / props.height);
-      doc.addImage(chartsImg, 'PNG', M, 96, props.width * ratio, props.height * ratio);
-    }
 
 
 
