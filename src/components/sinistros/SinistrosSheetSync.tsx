@@ -36,7 +36,9 @@ interface SyncResult {
   success: boolean;
   registros_encontrados: number;
   registros_novos: number;
+  registros_atualizados?: number;
   registros_existentes: number;
+
   erros: number;
   detalhes: Array<{
     nome?: string;
@@ -162,18 +164,19 @@ export function SinistrosSheetSync() {
       setSyncResult(data);
       loadData();
 
-      if (data.registros_novos > 0) {
+      if (data.registros_novos > 0 || (data.registros_atualizados || 0) > 0) {
         toast({
           title: 'Sincronização concluída!',
-          description: `${data.registros_novos} novo(s) sinistro(s) importado(s)`,
+          description: `${data.registros_novos} novo(s) e ${data.registros_atualizados || 0} atualizado(s)`,
         });
       } else {
         toast({
           title: 'Sincronização concluída',
-          description: 'Nenhum sinistro novo encontrado',
+          description: 'Nenhuma alteração encontrada',
         });
       }
     } catch (error: any) {
+
       toast({ title: 'Erro na sincronização', description: error.message, variant: 'destructive' });
     } finally {
       setSyncing(null);
@@ -378,9 +381,10 @@ export function SinistrosSheetSync() {
                 <p className="text-xs text-muted-foreground">Novos</p>
               </div>
               <div className="text-center p-3 rounded-lg bg-blue-500/10">
-                <p className="text-2xl font-bold text-blue-600">{syncResult.registros_existentes}</p>
-                <p className="text-xs text-muted-foreground">Já existentes</p>
+                <p className="text-2xl font-bold text-blue-600">{syncResult.registros_atualizados ?? 0}</p>
+                <p className="text-xs text-muted-foreground">Atualizados</p>
               </div>
+
               <div className="text-center p-3 rounded-lg bg-red-500/10">
                 <p className="text-2xl font-bold text-red-600">{syncResult.erros}</p>
                 <p className="text-xs text-muted-foreground">Erros</p>

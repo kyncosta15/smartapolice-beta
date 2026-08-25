@@ -16,8 +16,11 @@ import {
   Wrench,
   XCircle,
   AlertTriangle,
-  BarChart3
+  BarChart3,
+  DollarSign
 } from 'lucide-react';
+import { formatCurrency } from '@/utils/currencyFormatter';
+
 import { Claim, Assistance } from '@/types/claims';
 import {
   AlertDialog,
@@ -291,6 +294,57 @@ export function SinistrosDashboard({
             </div>
           </div>
         </section>
+
+        {/* Financeiro */}
+        <section aria-labelledby="financeiro" className="space-y-4">
+          <h2 id="financeiro" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+            <DollarSign className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            Financeiro
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Valor Avisado</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
+                {loading ? '...' : formatCurrency(stats.financeiro.avisado)}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.total} sinistro(s)</p>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-emerald-200 dark:border-emerald-900/50 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Valor Indenizado</p>
+              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">
+                {loading ? '...' : formatCurrency(stats.financeiro.pago)}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.indenizados} indenizado(s)</p>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-amber-200 dark:border-amber-900/50 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">A Receber / Pendente</p>
+              <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-2">
+                {loading ? '...' : formatCurrency(stats.financeiro.pendente)}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.abertos} em aberto</p>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Taxa de Pagamento</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">
+                {loading ? '...' : `${stats.financeiro.taxaPagamento.toFixed(1)}%`}
+              </p>
+              <div className="mt-3 h-2 w-full rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-500"
+                  style={{ width: `${Math.min(stats.financeiro.taxaPagamento, 100)}%` }}
+                />
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                Médio por indenização: {formatCurrency(stats.financeiro.ticketMedio)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+
 
         {/* Cards detalhados - Sinistros */}
         <section aria-labelledby="sinistros" className="space-y-4">

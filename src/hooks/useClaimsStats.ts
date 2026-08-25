@@ -18,7 +18,15 @@ export interface ClaimsStats {
     abertos: number; 
     finalizados: number; 
   };
+  financeiro: {
+    avisado: number;
+    pago: number;
+    pendente: number;
+    taxaPagamento: number;
+    ticketMedio: number;
+  };
 }
+
 
 const OPEN_STATUSES = ['aberto', 'em_analise', 'em_andamento', 'open'];
 const CLOSED_STATUSES = ['finalizado', 'encerrado', 'pago', 'closed', 'indenizado', 'negado'];
@@ -74,6 +82,13 @@ export function useClaimsStats(
       ...assistances.filter(assistance => isLast60Days(assistance.created_at))
     ].length;
 
+    // Financeiro
+    const avisado = claims.reduce((sum, c) => sum + (Number(c.valor_estimado) || 0), 0);
+    const pago = claims.reduce((sum, c) => sum + (Number(c.valor_pago) || 0), 0);
+    const pendente = Math.max(avisado - pago, 0);
+    const taxaPagamento = avisado > 0 ? (pago / avisado) * 100 : 0;
+    const ticketMedio = sinistrosIndenizados > 0 ? pago / sinistrosIndenizados : 0;
+
     return {
       totais: {
         tickets: totalTickets,
@@ -90,7 +105,15 @@ export function useClaimsStats(
         total: assistenciasTotal,
         abertos: assistenciasAbertas,
         finalizados: assistenciasFinalizadas
+      },
+      financeiro: {
+        avisado,
+        pago,
+        pendente,
+        taxaPagamento,
+        ticketMedio
       }
     };
+
   }, [claims, assistances]);
 }
