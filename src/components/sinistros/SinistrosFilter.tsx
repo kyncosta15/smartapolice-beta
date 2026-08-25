@@ -4,12 +4,16 @@ import { TicketsListV2 } from '@/components/tickets/TicketsListV2';
 import { Badge } from '@/components/ui/badge';
 import { useUIVersion } from '@/hooks/useUIVersion';
 import { Claim, Assistance } from '@/types/claims';
+import { isOpen, isClosed } from '@/hooks/useClaimsStats';
+
+export type StatusScope = 'todos' | 'abertos' | 'finalizados';
 
 interface SinistrosFilterProps {
   claims: Claim[];
   assistances: Assistance[];
   loading: boolean;
   filter?: 'sinistro' | 'assistencia' | 'todos';
+  statusScope?: StatusScope;
   onViewClaim?: (id: string) => void;
   onEditClaim?: (id: string) => void;
   // Mantido para compatibilidade, mas a exclusão agora é controlada internamente pelo TicketsListV2
@@ -23,6 +27,7 @@ export function SinistrosFilter({
   assistances, 
   loading, 
   filter = 'todos',
+  statusScope = 'todos',
   onViewClaim,
   onEditClaim,
   onDeleteClaim,
@@ -31,17 +36,30 @@ export function SinistrosFilter({
   const uiVersion = useUIVersion('sinistros');
 
   // Filtrar dados RIGOROSAMENTE baseado no tipo selecionado
-  const filteredClaims = filter === 'assistencia' ? [] : claims;
-  const filteredAssistances = filter === 'sinistro' ? [] : assistances;
+  const matchesScope = (status: string, statusIndenizacao?: string) => {
+    if (statusScope === 'abertos') return isOpen(status, statusIndenizacao);
+    if (statusScope === 'finalizados') return isClosed(status, statusIndenizacao);
+    return true;
+  };
+
+  const filteredClaims = (filter === 'assistencia' ? [] : claims).filter(c =>
+    matchesScope(c.status, (c as any).status_indenizacao)
+  );
+  const filteredAssistances = (filter === 'sinistro' ? [] : assistances).filter(a =>
+    matchesScope(a.status, (a as any).status_indenizacao)
+  );
+
+  const scopeLabel =
+    statusScope === 'abertos' ? ' em aberto' : statusScope === 'finalizados' ? ' finalizados' : '';
 
   const getFilterDescription = () => {
     switch (filter) {
       case 'sinistro':
-        return `Mostrando apenas sinistros (${filteredClaims.length} encontrados)`;
+        return `Mostrando sinistros${scopeLabel} (${filteredClaims.length} encontrados)`;
       case 'assistencia':
-        return `Mostrando apenas assistências (${filteredAssistances.length} encontradas)`;
+        return `Mostrando assistências${scopeLabel} (${filteredAssistances.length} encontradas)`;
       default:
-        return `Mostrando todos os tickets (${claims.length + assistances.length} encontrados)`;
+        return `Mostrando tickets${scopeLabel} (${filteredClaims.length + filteredAssistances.length} encontrados)`;
     }
   };
 
