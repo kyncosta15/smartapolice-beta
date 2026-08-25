@@ -5,7 +5,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { SinistrosFilter } from './SinistrosFilter';
+import { SinistrosFilter, type StatusScope } from './SinistrosFilter';
+import { isOpen, isClosed } from '@/hooks/useClaimsStats';
 import { TicketDetailsDrawer } from './TicketDetailsDrawer';
 import { Claim, Assistance } from '@/types/claims';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +16,7 @@ interface SinistrosDetailsModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   filter: 'sinistro' | 'assistencia' | 'todos';
+  statusScope?: StatusScope;
   claims: Claim[];
   assistances: Assistance[];
   loading: boolean;
@@ -27,6 +29,7 @@ export function SinistrosDetailsModal({
   open,
   onOpenChange,
   filter,
+  statusScope = 'todos',
   claims,
   assistances,
   loading,
@@ -49,15 +52,24 @@ export function SinistrosDetailsModal({
     }
   };
 
+  const scopeSuffix =
+    statusScope === 'abertos' ? ' em aberto' : statusScope === 'finalizados' ? ' finalizados' : '';
+
   const getModalTitle = () => {
     switch (filter) {
       case 'sinistro':
-        return 'Sinistros';
+        return `Sinistros${scopeSuffix}`;
       case 'assistencia':
-        return 'Assistências';
+        return `Assistências${scopeSuffix}`;
       default:
-        return 'Todos os Registros';
+        return `Todos os Registros${scopeSuffix}`;
     }
+  };
+
+  const inScope = (status: string, statusIndenizacao?: string) => {
+    if (statusScope === 'abertos') return isOpen(status, statusIndenizacao);
+    if (statusScope === 'finalizados') return isClosed(status, statusIndenizacao);
+    return true;
   };
 
   const getModalIcon = () => {
@@ -72,21 +84,23 @@ export function SinistrosDetailsModal({
   };
 
   const getCount = () => {
+    const c = claims.filter(x => inScope(x.status, (x as any).status_indenizacao)).length;
+    const a = assistances.filter(x => inScope(x.status, (x as any).status_indenizacao)).length;
     switch (filter) {
       case 'sinistro':
-        return claims.length;
+        return c;
       case 'assistencia':
-        return assistances.length;
+        return a;
       default:
-        return claims.length + assistances.length;
+        return c + a;
     }
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-3 text-xl md:text-2xl">
+      <DialogContent className="w-[96vw] max-w-[1400px] max-h-[92vh] p-4 sm:p-6 flex flex-col overflow-hidden">
+        <DialogHeader className="shrink-0">
+          <DialogTitle className="flex flex-wrap items-center gap-3 text-lg md:text-2xl">
             {getModalIcon()}
             <span>{getModalTitle()}</span>
             <Badge variant="secondary" className="ml-auto">
@@ -95,8 +109,9 @@ export function SinistrosDetailsModal({
           </DialogTitle>
         </DialogHeader>
         
-        <div className="mt-4">
+        <div className="mt-4 flex-1 min-h-0 overflow-y-auto overflow-x-auto pr-1">
           <SinistrosFilter
+            statusScope={statusScope}
             claims={claims}
             assistances={assistances}
             loading={loading}
