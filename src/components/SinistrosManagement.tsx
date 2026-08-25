@@ -11,7 +11,7 @@ import { SinistrosCRLV } from './sinistros/SinistrosCRLV';
 import { SinistrosRelatorios } from './sinistros/SinistrosRelatorios';
 import { SinistrosConfiguracoes } from './sinistros/SinistrosConfiguracoes';
 import { SinistrosSheetSync } from './sinistros/SinistrosSheetSync';
-import { HamburgerMenu } from './sinistros/HamburgerMenu';
+import { SinistrosNav } from './sinistros/SinistrosNav';
 import { ParsedPolicyData } from '@/utils/policyDataParser';
 import { normalizePolicy } from '@/lib/policies';
 
@@ -77,17 +77,18 @@ export function SinistrosManagement({
   return (
     <div className="space-y-6">
       {/* Header with hamburger menu */}
-      <div className="flex items-center gap-4">
-        <HamburgerMenu 
-          activeTab={activeTab} 
-          onTabChange={setActiveTab}
-        />
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Gestão de Sinistros</h1>
           <p className="text-muted-foreground">
             Abertura, acompanhamento e relatórios de sinistros
           </p>
         </div>
+        <SinistrosNav
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          className="self-start md:self-auto"
+        />
       </div>
 
       {/* Content based on active tab - no visible tabs */}
