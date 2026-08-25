@@ -113,12 +113,12 @@ Deno.serve(async (req) => {
       colMap.nome = 1;
     }
 
-    // Get existing sinistros for this empresa to match & update
+    // Get existing sinistros and assistências for this empresa to match & update
     const { data: existingTickets } = await supabase
       .from("tickets")
       .select("id, numero_sinistro, beneficiario_nome, payload")
       .eq("empresa_id", empresa_id)
-      .eq("tipo", "sinistro");
+      .in("tipo", ["sinistro", "assistencia"]);
 
     const byNum = new Map<string, any>();
     const byName = new Map<string, any>();
@@ -150,11 +150,16 @@ Deno.serve(async (req) => {
         const valorAvisadoText = getCell(row, colMap.valor_avisado);
         const valorPagoText = getCell(row, colMap.valor_pago);
 
-        if (!nome) continue;
+        // Assistance rows in the standard report intentionally have no beneficiary name.
+        // The claim number is enough to identify and synchronize them.
+        if (!nome && !numSinistro) continue;
+
+        const isAssistencia = normalizeName(cid).includes("ASSISTENCIA") || !nome;
+        const displayName = nome || `Assistência ${numSinistro}`;
 
         const normalizedNum = numSinistro ? normalizeNumSinistro(numSinistro) : null;
         const existing =
-          (normalizedNum && byNum.get(normalizedNum)) || byName.get(normalizeName(nome)) || null;
+          (normalizedNum && byNum.get(normalizedNum)) || (nome ? byName.get(normalizeName(nome)) : null) || null;
 
         const parsedDate = parseDate(dataAbertura);
         const valorPago = parseValor(valorPagoText);
@@ -162,11 +167,11 @@ Deno.serve(async (req) => {
         const { ticketStatus, statusIndenizacao } = mapStatus(statusText, valorPagoText);
 
         const record: Record<string, any> = {
-          tipo: "sinistro",
+          tipo: isAssistencia ? "assistencia" : "sinistro",
           status: ticketStatus,
           empresa_id: empresa_id,
           origem: "importacao",
-          beneficiario_nome: nome,
+          beneficiario_nome: displayName,
           numero_sinistro: numSinistro || null,
           subsidiaria: subsidiaria || null,
           data_evento: parsedDate,
@@ -201,11 +206,11 @@ Deno.serve(async (req) => {
 
           if (updateError) {
             erros++;
-            detalhes.push({ nome, error: updateError.message });
+            detalhes.push({ nome: displayName, error: updateError.message });
           } else {
             registros_atualizados++;
             registros_existentes++;
-            detalhes.push({ nome, numero_sinistro: numSinistro, status: "atualizado" });
+            detalhes.push({ nome: displayName, numero_sinistro: numSinistro, status: "atualizado" });
           }
           continue;
         }
@@ -218,12 +223,12 @@ Deno.serve(async (req) => {
 
         if (insertError) {
           erros++;
-          detalhes.push({ nome, error: insertError.message });
+          detalhes.push({ nome: displayName, error: insertError.message });
         } else {
           registros_novos++;
           if (normalizedNum) byNum.set(normalizedNum, inserted);
-          byName.set(normalizeName(nome), inserted);
-          detalhes.push({ nome, numero_sinistro: numSinistro, status: "importado" });
+          if (nome) byName.set(normalizeName(nome), inserted);
+          detalhes.push({ nome: displayName, numero_sinistro: numSinistro, status: "importado" });
         }
       } catch (rowError) {
         erros++;
