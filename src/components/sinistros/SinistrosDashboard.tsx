@@ -49,6 +49,7 @@ export function SinistrosDashboard({
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [modalFilter, setModalFilter] = useState<'sinistro' | 'assistencia' | 'todos'>('todos');
+  const [modalStatusScope, setModalStatusScope] = useState<'todos' | 'abertos' | 'finalizados'>('todos');
   
   // Delete confirmation state
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -133,8 +134,12 @@ export function SinistrosDashboard({
   };
 
   // Open modal with filter
-  const openModal = (filter: 'sinistro' | 'assistencia' | 'todos') => {
+  const openModal = (
+    filter: 'sinistro' | 'assistencia' | 'todos',
+    scope: 'todos' | 'abertos' | 'finalizados' = 'todos'
+  ) => {
     setModalFilter(filter);
+    setModalStatusScope(scope);
     setModalOpen(true);
   };
 
@@ -179,6 +184,7 @@ export function SinistrosDashboard({
           open={modalOpen}
           onOpenChange={setModalOpen}
           filter={modalFilter}
+          statusScope={modalStatusScope}
           claims={claims}
           assistances={assistances}
           loading={loading}
@@ -305,7 +311,7 @@ export function SinistrosDashboard({
               value={stats.sinistros.abertos}
               variant="aberto"
               icon={Clock}
-              onClick={() => openModal('sinistro')}
+              onClick={() => openModal('sinistro', 'abertos')}
               ariaLabel="Ver sinistros em aberto"
               isLoading={loading}
               pulse={stats.sinistros.abertos > 0}
@@ -315,7 +321,7 @@ export function SinistrosDashboard({
               value={stats.sinistros.finalizados}
               variant="finalizado"
               icon={CheckCircle}
-              onClick={() => openModal('sinistro')}
+              onClick={() => openModal('sinistro', 'finalizados')}
               ariaLabel="Ver sinistros finalizados"
               isLoading={loading}
             />
@@ -343,7 +349,7 @@ export function SinistrosDashboard({
               value={stats.assistencias.abertos}
               variant="aberto"
               icon={Clock}
-              onClick={() => openModal('assistencia')}
+              onClick={() => openModal('assistencia', 'abertos')}
               ariaLabel="Ver assistências em aberto"
               isLoading={loading}
               pulse={stats.assistencias.abertos > 0}
@@ -353,7 +359,7 @@ export function SinistrosDashboard({
               value={stats.assistencias.finalizados}
               variant="finalizado"
               icon={CheckCircle}
-              onClick={() => openModal('assistencia')}
+              onClick={() => openModal('assistencia', 'finalizados')}
               ariaLabel="Ver assistências finalizadas"
               isLoading={loading}
             />
