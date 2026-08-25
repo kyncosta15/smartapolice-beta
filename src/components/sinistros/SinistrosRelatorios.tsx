@@ -111,59 +111,147 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
 
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
 
-  const exportPDF = () => {
-    const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-    doc.setFontSize(16);
-    doc.text('Relatório de Sinistros', 40, 40);
+  const loadLogo = (): Promise<string | null> =>
+    new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return resolve(null);
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = logoSmartControl;
+    });
+
+  const exportPDF = async () => {
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const M = 48; // margem
+    const ink = 26;
+    const muted = 130;
+
+    // Cabeçalho: logo à esquerda, identificação à direita
+    const logo = await loadLogo();
+    if (logo) {
+      doc.addImage(logo, 'PNG', M, 44, 34, 34);
+    }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(ink);
+    doc.text('SmartControl', M + (logo ? 44 : 0), 60);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(muted);
+    doc.text('Sinistros', M + (logo ? 44 : 0), 74);
+
+    doc.setTextColor(ink);
+    doc.setFontSize(9);
+    doc.text('Relatório de Sinistros', pageWidth - M, 58, { align: 'right' });
+    doc.setTextColor(muted);
+    doc.text(`Gerado em ${new Date().toLocaleDateString('pt-BR')}`, pageWidth - M, 72, { align: 'right' });
+
+    // Faixa de período
+    let y = 122;
+    doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text(`Período: ${periodoLabel}`, 40, 58);
-    doc.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, 40, 72);
+    doc.setTextColor(ink);
+    doc.text(periodoLabel.toUpperCase(), M, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(muted);
+    doc.text('VALORES EM R$', pageWidth - M, y, { align: 'right' });
+    doc.setDrawColor(225);
+    doc.line(M, y + 10, pageWidth - M, y + 10);
 
-    autoTable(doc, {
-      startY: 90,
-      head: [['Total de tickets', 'Pendentes', 'Indenizados', 'Negados', 'Valor avisado', 'Valor pago', 'Em aberto (R$)']],
-      body: [[
-        String(filteredClaims.length),
-        String(stats.sinistros.abertos),
-        String(stats.sinistros.indenizados),
-        String(stats.sinistros.negados),
-        formatCurrency(totals.avisado),
-        formatCurrency(totals.pago),
-        formatCurrency(totals.pendente),
-      ]],
-      styles: { fontSize: 9 },
-      headStyles: { fillColor: [12, 21, 57] },
+    // Bloco destaque + resumo (estilo extrato)
+    y += 40;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(ink);
+    doc.text('Total de sinistros no período', M, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.text(String(filteredClaims.length), M, y + 26);
+
+    const summaryX = pageWidth / 2 - 20;
+    const summary: Array<[string, string, boolean?]> = [
+      ['Pendentes', String(stats.sinistros.abertos)],
+      ['Indenizados', String(stats.sinistros.indenizados)],
+      ['Negados', String(stats.sinistros.negados)],
+      ['Valor avisado', formatCurrency(totals.avisado)],
+      ['Valor indenizado', formatCurrency(totals.pago)],
+      ['Pendente de pagamento', formatCurrency(totals.pendente), true],
+    ];
+    let sy = y - 14;
+    summary.forEach(([label, value, strong]) => {
+      doc.setFont('helvetica', strong ? 'bold' : 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(ink);
+      doc.text(label, summaryX, sy);
+      doc.text(value, pageWidth - M, sy, { align: 'right' });
+      sy += 20;
     });
 
+    const tableStart = Math.max(sy + 18, y + 60);
+    doc.setDrawColor(225);
+    doc.line(M, tableStart - 16, pageWidth - M, tableStart - 16);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(ink);
+    doc.text('Movimentações', M, tableStart);
+
     autoTable(doc, {
-      startY: (doc as any).lastAutoTable.finalY + 20,
-      head: [['Nº / Ticket', 'Beneficiário', 'Tipo', 'Data', 'Status', 'Valor avisado', 'Valor pago']],
-      body: rows.map((r) => [
-        r.ticket,
-        r.beneficiario,
-        r.tipo,
-        r.data,
-        r.statusLabel,
-        formatCurrency(r.avisado),
-        formatCurrency(r.pago),
-      ]),
-      styles: { fontSize: 8, cellPadding: 4 },
-      headStyles: { fillColor: [12, 21, 57] },
-      foot: [[
-        'TOTAL',
-        `${rows.length} sinistro(s)`,
-        '',
-        '',
-        '',
-        formatCurrency(totals.avisado),
-        formatCurrency(totals.pago),
-      ]],
-      footStyles: { fillColor: [147, 143, 111] },
+      startY: tableStart + 12,
+      margin: { left: M, right: M, bottom: 70 },
+      head: [['Data', 'Nº / Ticket', 'Beneficiário', 'Tipo', 'Status', 'Avisado', 'Pago']],
+      body: rows.map((r) => [r.data, r.ticket, r.beneficiario, r.tipo, r.statusLabel, formatCurrency(r.avisado), formatCurrency(r.pago)]),
+      foot: [['', `Total (${rows.length})`, '', '', '', formatCurrency(totals.avisado), formatCurrency(totals.pago)]],
+      theme: 'plain',
+      styles: { fontSize: 8, cellPadding: { top: 6, bottom: 6, left: 2, right: 2 }, textColor: [60, 60, 60] },
+      headStyles: { fontStyle: 'bold', textColor: [26, 26, 26], fontSize: 8, lineWidth: { bottom: 0.5 }, lineColor: [225, 225, 225] },
+      footStyles: { fontStyle: 'bold', textColor: [26, 26, 26], lineWidth: { top: 0.5 }, lineColor: [225, 225, 225] },
+      bodyStyles: { lineWidth: { bottom: 0.3 }, lineColor: [240, 240, 240] },
+      columnStyles: {
+        0: { cellWidth: 62 },
+        1: { cellWidth: 74 },
+        3: { cellWidth: 70 },
+        4: { cellWidth: 62 },
+        5: { cellWidth: 62, halign: 'right' },
+        6: { cellWidth: 62, halign: 'right' },
+      },
     });
+
+    // Rodapé em todas as páginas
+    const pages = doc.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setDrawColor(235);
+      doc.line(M, pageHeight - 56, pageWidth - M, pageHeight - 56);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(muted);
+      doc.text('SmartControl · Sinistros — relatório gerado automaticamente pela plataforma.', M, pageHeight - 40);
+      doc.text(
+        `Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`,
+        M,
+        pageHeight - 28
+      );
+      doc.text(`${p} de ${pages}`, pageWidth - M, pageHeight - 28, { align: 'right' });
+    }
 
     doc.save(`relatorio-sinistros-${new Date().toISOString().slice(0, 10)}.pdf`);
     toast({ title: 'Relatório gerado', description: 'O download do PDF foi iniciado.' });
   };
+
 
   const exportExcel = () => {
     const sheet = XLSX.utils.json_to_sheet(
