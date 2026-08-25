@@ -18,6 +18,11 @@ export interface ClaimsStats {
     abertos: number; 
     finalizados: number; 
   };
+  funeral: {
+    total: number;
+    abertos: number;
+    finalizados: number;
+  };
   financeiro: {
     avisado: number;
     pago: number;
@@ -84,6 +89,12 @@ export function useClaimsStats(
     const assistenciasAbertas = assistances.filter(assistance => isOpen(assistance.status, (assistance as any).status_indenizacao)).length;
     const assistenciasFinalizadas = assistances.filter(assistance => isClosed(assistance.status, (assistance as any).status_indenizacao)).length;
 
+    // Assistência funeral (subtipo específico)
+    const funerais = assistances.filter(a => ((a as any).subtipo || '').toLowerCase() === 'funeral');
+    const funeralTotal = funerais.length;
+    const funeralAbertos = funerais.filter(a => isOpen(a.status, (a as any).status_indenizacao)).length;
+    const funeralFinalizados = funerais.filter(a => isClosed(a.status, (a as any).status_indenizacao)).length;
+
     // Calcular totais gerais
     const totalTickets = sinistrosTotal + assistenciasTotal;
     const totalUltimos60d = [
@@ -114,6 +125,11 @@ export function useClaimsStats(
         total: assistenciasTotal,
         abertos: assistenciasAbertas,
         finalizados: assistenciasFinalizadas
+      },
+      funeral: {
+        total: funeralTotal,
+        abertos: funeralAbertos,
+        finalizados: funeralFinalizados
       },
       financeiro: {
         avisado,

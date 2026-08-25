@@ -17,7 +17,8 @@ import {
   XCircle,
   AlertTriangle,
   BarChart3,
-  DollarSign
+  DollarSign,
+  HeartHandshake
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/currencyFormatter';
 
@@ -55,6 +56,7 @@ export function SinistrosDashboard({
   const [modalOpen, setModalOpen] = useState(false);
   const [modalFilter, setModalFilter] = useState<'sinistro' | 'assistencia' | 'todos'>('todos');
   const [modalStatusScope, setModalStatusScope] = useState<StatusScope>('todos');
+  const [modalSubtipo, setModalSubtipo] = useState<string | null>(null);
   
   // Delete confirmation state
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -141,12 +143,18 @@ export function SinistrosDashboard({
   // Open modal with filter
   const openModal = (
     filter: 'sinistro' | 'assistencia' | 'todos',
-    scope: StatusScope = 'todos'
+    scope: StatusScope = 'todos',
+    subtipo: string | null = null
   ) => {
     setModalFilter(filter);
     setModalStatusScope(scope);
+    setModalSubtipo(subtipo);
     setModalOpen(true);
   };
+
+  const modalAssistances = modalSubtipo
+    ? assistances.filter(a => ((a as any).subtipo || '').toLowerCase() === modalSubtipo)
+    : assistances;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
@@ -191,7 +199,7 @@ export function SinistrosDashboard({
           filter={modalFilter}
           statusScope={modalStatusScope}
           claims={claims}
-          assistances={assistances}
+          assistances={modalAssistances}
           loading={loading}
           onDeleteClaim={handleDeleteClaim}
           onDeleteAssistance={handleDeleteAssistance}
@@ -426,6 +434,44 @@ export function SinistrosDashboard({
               icon={CheckCircle}
               onClick={() => openModal('assistencia', 'finalizados')}
               ariaLabel="Ver assistências finalizadas"
+              isLoading={loading}
+            />
+          </div>
+        </section>
+
+        {/* Cards detalhados - Assistência Funeral */}
+        <section aria-labelledby="assistencia-funeral" className="space-y-4">
+          <h2 id="assistencia-funeral" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+            <HeartHandshake className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+            Assistência Funeral
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <MetricCard
+              title="Total de Assistências Funeral"
+              value={stats.funeral.total}
+              variant="assistencia"
+              icon={HeartHandshake}
+              onClick={() => openModal('assistencia', 'todos', 'funeral')}
+              ariaLabel="Ver todas as assistências funeral"
+              isLoading={loading}
+            />
+            <MetricCard
+              title="Pendentes"
+              value={stats.funeral.abertos}
+              variant="aberto"
+              icon={Clock}
+              onClick={() => openModal('assistencia', 'pendentes', 'funeral')}
+              ariaLabel="Ver assistências funeral pendentes"
+              isLoading={loading}
+              pulse={stats.funeral.abertos > 0}
+            />
+            <MetricCard
+              title="Finalizadas"
+              value={stats.funeral.finalizados}
+              variant="finalizado"
+              icon={CheckCircle}
+              onClick={() => openModal('assistencia', 'finalizados', 'funeral')}
+              ariaLabel="Ver assistências funeral finalizadas"
               isLoading={loading}
             />
           </div>
