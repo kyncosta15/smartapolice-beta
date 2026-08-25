@@ -18,7 +18,15 @@ export interface ClaimsStats {
     abertos: number; 
     finalizados: number; 
   };
+  financeiro: {
+    avisado: number;
+    pago: number;
+    pendente: number;
+    taxaPagamento: number;
+    ticketMedio: number;
+  };
 }
+
 
 const OPEN_STATUSES = ['aberto', 'em_analise', 'em_andamento', 'open'];
 const CLOSED_STATUSES = ['finalizado', 'encerrado', 'pago', 'closed', 'indenizado', 'negado'];
