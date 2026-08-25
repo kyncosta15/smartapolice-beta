@@ -771,6 +771,7 @@ export function TicketsListV2({
       </div>
 
       {/* Table */}
+      <div className="w-full overflow-x-auto">
       <TableRCorp
         columns={columns}
         items={sortedItems}
@@ -782,8 +783,9 @@ export function TicketsListV2({
         density="normal"
         getRowId={(item) => item.id}
         onAction={(key) => onViewClaim?.(String(key))}
-        className="border rounded-lg"
+        className="border rounded-lg min-w-[1100px]"
       />
+      </div>
 
       {/* Delete confirmation dialog */}
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
