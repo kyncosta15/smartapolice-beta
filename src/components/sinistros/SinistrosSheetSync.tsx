@@ -36,7 +36,9 @@ interface SyncResult {
   success: boolean;
   registros_encontrados: number;
   registros_novos: number;
+  registros_atualizados?: number;
   registros_existentes: number;
+
   erros: number;
   detalhes: Array<{
     nome?: string;
