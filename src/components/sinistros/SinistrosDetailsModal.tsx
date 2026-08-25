@@ -108,9 +108,9 @@ export function SinistrosDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[96vw] max-w-[1400px] max-h-[92vh] p-4 sm:p-6 flex flex-col overflow-hidden">
-        <DialogHeader className="shrink-0">
-          <DialogTitle className="flex flex-wrap items-center gap-3 text-lg md:text-2xl">
+      <DialogContent className="w-[97vw] max-w-[1500px] max-h-[93vh] p-0 gap-0 flex flex-col overflow-hidden">
+        <DialogHeader className="shrink-0 border-b border-border/60 bg-muted/30 px-5 py-4">
+          <DialogTitle className="flex flex-wrap items-center gap-3 text-base md:text-xl">
             {getModalIcon()}
             <span>{getModalTitle()}</span>
             <Badge variant="secondary" className="ml-auto">
@@ -118,8 +118,8 @@ export function SinistrosDetailsModal({
             </Badge>
           </DialogTitle>
         </DialogHeader>
-        
-        <div className="mt-4 flex-1 min-h-0 overflow-y-auto overflow-x-auto pr-1">
+
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4">
           <SinistrosFilter
             statusScope={statusScope}
             claims={claims}
@@ -133,6 +133,7 @@ export function SinistrosDetailsModal({
             onItemsDeleted={onRefresh}
           />
         </div>
+
       </DialogContent>
 
       {/* Modal de detalhes do ticket */}
