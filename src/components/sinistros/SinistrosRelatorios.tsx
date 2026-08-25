@@ -528,83 +528,88 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div ref={chartsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-background p-2">
+          <div
+            ref={chartsRef}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 rounded-md p-4"
+            style={{ backgroundColor: '#ffffff', color: '#1a1a1a' }}
+          >
             {/* Classificação */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Classificação dos tickets</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Classificação dos tickets</p>
               {statusChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label>
+                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label={{ fill: '#1a1a1a', fontSize: 11 }}>
                       {statusChartData.map((d) => (
-                        <Cell key={d.name} fill={d.color} />
+                        <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Origem */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Sinistros x Assistência funeral</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Sinistros x Assistência funeral</p>
               {origemChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label>
+                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label={{ fill: '#1a1a1a', fontSize: 11 }}>
                       {origemChartData.map((d) => (
-                        <Cell key={d.name} fill={d.color} />
+                        <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Evolução mensal */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Evolução mensal (quantidade)</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Evolução mensal (quantidade)</p>
               {monthlyChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <BarChart data={monthlyChartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="mes" fontSize={11} />
-                    <YAxis allowDecimals={false} fontSize={11} />
+                    <XAxis dataKey="mes" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                    <YAxis allowDecimals={false} fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                     <Bar dataKey="sinistros" name="Sinistros" fill="#0C1539" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="funeral" name="Assist. Funeral" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="funeral" name="Assist. Funeral" fill="#938F6F" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Valores */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Valores avisados x pagos</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Valores avisados x pagos</p>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={valoresChartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="name" fontSize={11} />
-                  <YAxis fontSize={11} tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
+                  <XAxis dataKey="name" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                  <YAxis fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
                   <RTooltip formatter={(v) => formatCurrency(Number(v))} />
-                  <Legend />
-                  <Bar dataKey="Avisado" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Pago" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                  <Bar dataKey="Avisado" fill="#0C1539" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Pago" fill="#938F6F" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
+
         </CardContent>
       </Card>
 
