@@ -175,7 +175,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
   const origemChartData = useMemo(
     () => [
       { name: 'Sinistros', value: filteredClaims.length, color: '#0C1539' },
-      { name: 'Assist. Funeral', value: funeralStats.total, color: '#8b5cf6' },
+      { name: 'Assist. Funeral', value: funeralStats.total, color: '#938F6F' },
     ].filter((d) => d.value > 0),
     [filteredClaims.length, funeralStats.total]
   );
