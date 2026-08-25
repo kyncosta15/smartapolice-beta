@@ -84,35 +84,38 @@ Deno.serve(async (req) => {
 
     // Map columns
     const colMap = {
-      nome: findCol(headers, ["controle de sinistros", "nome", "beneficiario", "segurado"]),
-      numero_sinistro: findCol(headers, ["nª do sinistro", "n do sinistro", "numero sinistro", "nº sinistro", "numero_sinistro"]),
+      nome: findCol(headers, ["controle de sinistros", "nome", "beneficiario", "beneficiário", "segurado"]),
+      numero_sinistro: findCol(headers, ["num_sinistro", "nª do sinistro", "n do sinistro", "numero sinistro", "nº sinistro", "numero_sinistro"]),
       subsidiaria: findCol(headers, ["sub", "subsidiaria", "subsidiária", "filial"]),
-      data_abertura: findCol(headers, ["data de abertura", "data abertura", "data_abertura", "abertura"]),
-      tipo: findCol(headers, ["tipo"]),
-      status: findCol(headers, ["status"]),
+      data_abertura: findCol(headers, ["data_ocorrencia", "data ocorrencia", "data de abertura", "data abertura", "data_abertura", "abertura"]),
+      data_aviso: findCol(headers, ["data_aviso", "data aviso"]),
+      tipo: findCol(headers, ["cobertura", "tipo"]),
+      cid: findCol(headers, ["cid"]),
+      status: findCol(headers, ["staus", "status"]),
       prazo: findCol(headers, ["prazo"]),
-      valor_pago: findCol(headers, ["v. pago", "valor pago", "valor_pago", "v.pago"]),
+      valor_avisado: findCol(headers, ["valor_avisado", "valor avisado", "v. avisado"]),
+      valor_pago: findCol(headers, ["valor_pago", "v. pago", "valor pago", "v.pago"]),
     };
 
-    // Get existing sinistros for this empresa to avoid duplicates
+    // Get existing sinistros for this empresa to match & update
     const { data: existingTickets } = await supabase
       .from("tickets")
       .select("id, numero_sinistro, beneficiario_nome, payload")
       .eq("empresa_id", empresa_id)
       .eq("tipo", "sinistro");
 
-    const existingNums = new Set(
-      (existingTickets || [])
-        .filter((t: any) => t.numero_sinistro)
-        .map((t: any) => normalizeNumSinistro(t.numero_sinistro))
-    );
-    const existingNames = new Set(
-      (existingTickets || [])
-        .filter((t: any) => t.beneficiario_nome)
-        .map((t: any) => t.beneficiario_nome.toUpperCase().trim())
-    );
+    const byNum = new Map<string, any>();
+    const byName = new Map<string, any>();
+    for (const t of existingTickets || []) {
+      if (t.numero_sinistro) byNum.set(normalizeNumSinistro(t.numero_sinistro), t);
+      if (t.beneficiario_nome) {
+        const key = normalizeName(t.beneficiario_nome);
+        if (!byName.has(key)) byName.set(key, t);
+      }
+    }
 
     let registros_novos = 0;
+    let registros_atualizados = 0;
     let registros_existentes = 0;
     let erros = 0;
     const detalhes: any[] = [];
@@ -123,65 +126,87 @@ Deno.serve(async (req) => {
         const numSinistro = getCell(row, colMap.numero_sinistro);
         const subsidiaria = getCell(row, colMap.subsidiaria);
         const dataAbertura = getCell(row, colMap.data_abertura);
+        const dataAviso = getCell(row, colMap.data_aviso);
         const tipo = getCell(row, colMap.tipo);
+        const cid = getCell(row, colMap.cid);
         const statusText = getCell(row, colMap.status);
         const prazo = getCell(row, colMap.prazo);
+        const valorAvisadoText = getCell(row, colMap.valor_avisado);
         const valorPagoText = getCell(row, colMap.valor_pago);
 
         if (!nome) continue;
 
-        // Check duplicates by numero_sinistro or nome
         const normalizedNum = numSinistro ? normalizeNumSinistro(numSinistro) : null;
-        if (normalizedNum && existingNums.has(normalizedNum)) {
-          registros_existentes++;
-          detalhes.push({ nome, numero_sinistro: numSinistro, status: "existente" });
-          continue;
-        }
-        if (!normalizedNum && existingNames.has(nome.toUpperCase().trim())) {
-          registros_existentes++;
-          detalhes.push({ nome, status: "existente_por_nome" });
-          continue;
-        }
+        const existing =
+          (normalizedNum && byNum.get(normalizedNum)) || byName.get(normalizeName(nome)) || null;
 
-        // Parse data_abertura (DD/MM/YYYY)
         const parsedDate = parseDate(dataAbertura);
-
-        // Parse valor_pago
         const valorPago = parseValor(valorPagoText);
-
-        // Map status
+        const valorAvisado = parseValor(valorAvisadoText);
         const { ticketStatus, statusIndenizacao } = mapStatus(statusText, valorPagoText);
 
-        // Insert ticket
-        const { error: insertError } = await supabase
+        const record: Record<string, any> = {
+          tipo: "sinistro",
+          status: ticketStatus,
+          empresa_id: empresa_id,
+          origem: "importacao",
+          beneficiario_nome: nome,
+          numero_sinistro: numSinistro || null,
+          subsidiaria: subsidiaria || null,
+          data_evento: parsedDate,
+          prazo: prazo ? parseDate(prazo) : null,
+          valor_pago: valorPago,
+          valor_estimado: valorAvisado,
+          status_indenizacao: statusIndenizacao,
+        };
+
+        const payload = {
+          ...(existing?.payload && typeof existing.payload === "object" ? existing.payload : {}),
+          tipo_evento: tipo || null,
+          cid: cid || null,
+          data_aviso: dataAviso ? parseDate(dataAviso) : null,
+          status_original: statusText || null,
+          importado_de: "google_sheets",
+          sheet_url: sheet_url,
+        };
+
+        if (existing) {
+          // Atualiza somente o que mudou / veio preenchido
+          const updates: Record<string, any> = { payload };
+          for (const [k, v] of Object.entries(record)) {
+            if (v === null || v === undefined || v === "") continue;
+            updates[k] = v;
+          }
+
+          const { error: updateError } = await supabase
+            .from("tickets")
+            .update(updates)
+            .eq("id", existing.id);
+
+          if (updateError) {
+            erros++;
+            detalhes.push({ nome, error: updateError.message });
+          } else {
+            registros_atualizados++;
+            registros_existentes++;
+            detalhes.push({ nome, numero_sinistro: numSinistro, status: "atualizado" });
+          }
+          continue;
+        }
+
+        const { data: inserted, error: insertError } = await supabase
           .from("tickets")
-          .insert({
-            tipo: "sinistro",
-            status: ticketStatus,
-            empresa_id: empresa_id,
-            origem: "importacao",
-            beneficiario_nome: nome,
-            numero_sinistro: numSinistro || null,
-            subsidiaria: subsidiaria || null,
-            data_evento: parsedDate,
-            prazo: prazo ? parseDate(prazo) : null,
-            valor_pago: valorPago,
-            status_indenizacao: statusIndenizacao,
-            payload: {
-              tipo_evento: tipo || null,
-              status_original: statusText || null,
-              importado_de: "google_sheets",
-              sheet_url: sheet_url,
-            },
-          });
+          .insert({ ...record, payload })
+          .select("id, numero_sinistro, beneficiario_nome, payload")
+          .single();
 
         if (insertError) {
           erros++;
           detalhes.push({ nome, error: insertError.message });
         } else {
           registros_novos++;
-          if (normalizedNum) existingNums.add(normalizedNum);
-          existingNames.add(nome.toUpperCase().trim());
+          if (normalizedNum) byNum.set(normalizedNum, inserted);
+          byName.set(normalizeName(nome), inserted);
           detalhes.push({ nome, numero_sinistro: numSinistro, status: "importado" });
         }
       } catch (rowError) {
@@ -189,6 +214,7 @@ Deno.serve(async (req) => {
         detalhes.push({ error: String(rowError) });
       }
     }
+
 
     // Log sync
     if (config_id) {
