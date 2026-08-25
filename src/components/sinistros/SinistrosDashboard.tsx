@@ -16,8 +16,11 @@ import {
   Wrench,
   XCircle,
   AlertTriangle,
-  BarChart3
+  BarChart3,
+  DollarSign
 } from 'lucide-react';
+import { formatCurrency } from '@/utils/currencyFormatter';
+
 import { Claim, Assistance } from '@/types/claims';
 import {
   AlertDialog,
