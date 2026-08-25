@@ -403,6 +403,11 @@ export class ClaimsService {
           localizacao,
           payload,
           created_at,
+          numero_sinistro,
+          beneficiario_nome,
+          valor_estimado,
+          valor_pago,
+          status_indenizacao,
           vehicle:frota_veiculos!tickets_vehicle_id_fkey (
             id,
             placa,
