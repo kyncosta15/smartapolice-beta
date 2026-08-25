@@ -155,7 +155,8 @@ Deno.serve(async (req) => {
         if (!nome && !numSinistro) continue;
 
         const isAssistencia = normalizeName(cid).includes("ASSISTENCIA") || !nome;
-        const displayName = nome || `Assistência ${numSinistro}`;
+        // As assistências deste relatório são sempre assistência funeral
+        const displayName = nome || `Assistência Funeral ${numSinistro}`;
 
         const normalizedNum = numSinistro ? normalizeNumSinistro(numSinistro) : null;
         const existing =
@@ -168,6 +169,7 @@ Deno.serve(async (req) => {
 
         const record: Record<string, any> = {
           tipo: isAssistencia ? "assistencia" : "sinistro",
+          subtipo: isAssistencia ? "funeral" : null,
           status: ticketStatus,
           empresa_id: empresa_id,
           origem: "importacao",
