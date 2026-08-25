@@ -25,6 +25,7 @@ import {
   XCircle,
   DollarSign,
   RefreshCw,
+  HeartHandshake,
 } from 'lucide-react';
 
 interface SinistrosRelatoriosProps {
@@ -78,37 +79,72 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     loadData();
   }, []);
 
-  const filteredClaims = useMemo(() => {
-    return claims.filter((c) => {
-      const ref = (c.data_evento || c.created_at || '').slice(0, 10);
-      if (dataInicio && ref && ref < dataInicio) return false;
-      if (dataFim && ref && ref > dataFim) return false;
-      if (status !== 'todos' && classify(c).key !== status) return false;
-      return true;
-    });
-  }, [claims, dataInicio, dataFim, status]);
+  const matchesFilters = (item: { data_evento?: string; created_at?: string; status: string; status_indenizacao?: string }) => {
+    const ref = (item.data_evento || item.created_at || '').slice(0, 10);
+    if (dataInicio && ref && ref < dataInicio) return false;
+    if (dataFim && ref && ref > dataFim) return false;
+    if (status !== 'todos' && classify(item as Claim).key !== status) return false;
+    return true;
+  };
+
+  const filteredClaims = useMemo(
+    () => claims.filter((c) => matchesFilters(c)),
+    [claims, dataInicio, dataFim, status]
+  );
+
+  const funeralAssistances = useMemo(
+    () => assistances.filter((a) => (a.subtipo || '').toLowerCase() === 'funeral'),
+    [assistances]
+  );
+
+  const filteredFuneral = useMemo(
+    () => funeralAssistances.filter((a) => matchesFilters(a as any)),
+    [funeralAssistances, dataInicio, dataFim, status]
+  );
 
   const stats = useClaimsStats(filteredClaims, assistances);
 
-  const totals = useMemo(() => {
-    const avisado = filteredClaims.reduce((s, c) => s + (Number(c.valor_estimado) || 0), 0);
-    const pago = filteredClaims.reduce((s, c) => s + (Number(c.valor_pago) || 0), 0);
-    return { avisado, pago, pendente: Math.max(avisado - pago, 0) };
-  }, [filteredClaims]);
-
   const rows = useMemo(
-    () =>
-      filteredClaims.map((c) => ({
+    () => [
+      ...filteredClaims.map((c) => ({
+        origem: 'Sinistro',
         ticket: c.numero_sinistro || c.ticket || '-',
         beneficiario: c.beneficiario_nome || c.segurado_nome || '-',
-        tipo: c.subtipo || '-',
+        tipo: c.subtipo || 'Sinistro',
         data: formatDate(c.data_evento || c.created_at),
         statusLabel: classify(c).label,
         avisado: Number(c.valor_estimado) || 0,
         pago: Number(c.valor_pago) || 0,
       })),
-    [filteredClaims]
+      ...filteredFuneral.map((a) => ({
+        origem: 'Assistência Funeral',
+        ticket: a.numero_sinistro || '-',
+        beneficiario: a.beneficiario_nome || a.segurado_nome || '-',
+        tipo: 'Assistência Funeral',
+        data: formatDate(a.data_evento || a.created_at),
+        statusLabel: classify(a as unknown as Claim).label,
+        avisado: Number(a.valor_estimado) || 0,
+        pago: Number(a.valor_pago) || 0,
+      })),
+    ],
+    [filteredClaims, filteredFuneral]
   );
+
+  const totals = useMemo(() => {
+    const avisado = rows.reduce((s, r) => s + r.avisado, 0);
+    const pago = rows.reduce((s, r) => s + r.pago, 0);
+    return { avisado, pago, pendente: Math.max(avisado - pago, 0) };
+  }, [rows]);
+
+  const funeralStats = useMemo(() => {
+    const total = filteredFuneral.length;
+    const pendentes = filteredFuneral.filter((a) => isPendente(a.status, a.status_indenizacao)).length;
+    const indenizados = filteredFuneral.filter((a) => isIndenizado(a.status, a.status_indenizacao)).length;
+    const negados = filteredFuneral.filter((a) => isNegado(a.status, a.status_indenizacao)).length;
+    const avisado = filteredFuneral.reduce((s, a) => s + (Number(a.valor_estimado) || 0), 0);
+    const pago = filteredFuneral.reduce((s, a) => s + (Number(a.valor_pago) || 0), 0);
+    return { total, pendentes, indenizados, negados, avisado, pago };
+  }, [filteredFuneral]);
 
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
 
@@ -178,16 +214,23 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.setTextColor(ink);
-    doc.text('Total de sinistros no período', M, y);
+    doc.text('Total de tickets no período', M, y);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(22);
-    doc.text(String(filteredClaims.length), M, y + 26);
+    doc.text(String(rows.length), M, y + 26);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(muted);
+    doc.text(`${filteredClaims.length} sinistros · ${funeralStats.total} assistência funeral`, M, y + 42);
+    doc.setTextColor(ink);
 
     const summaryX = pageWidth / 2 - 20;
     const summary: Array<[string, string, boolean?]> = [
       ['Pendentes', String(stats.sinistros.abertos)],
       ['Indenizados', String(stats.sinistros.indenizados)],
       ['Negados', String(stats.sinistros.negados)],
+      ['Assistência funeral', String(funeralStats.total)],
+      ['Funeral indenizadas', String(funeralStats.indenizados)],
       ['Valor avisado', formatCurrency(totals.avisado)],
       ['Valor indenizado', formatCurrency(totals.pago)],
       ['Pendente de pagamento', formatCurrency(totals.pendente), true],
@@ -257,6 +300,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
   const exportExcel = () => {
     const sheet = XLSX.utils.json_to_sheet(
       rows.map((r) => ({
+        Origem: r.origem,
         'Nº / Ticket': r.ticket,
         Beneficiário: r.beneficiario,
         Tipo: r.tipo,
@@ -276,6 +320,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     { label: 'Pendentes', value: stats.sinistros.abertos, icon: Clock, color: 'text-orange-500' },
     { label: 'Indenizados', value: stats.sinistros.indenizados, icon: CheckCircle, color: 'text-emerald-600' },
     { label: 'Negados', value: stats.sinistros.negados, icon: XCircle, color: 'text-red-600' },
+    { label: 'Assistência Funeral', value: funeralStats.total, icon: HeartHandshake, color: 'text-purple-600' },
   ];
 
   return (
@@ -284,7 +329,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         <div>
           <h2 className="text-xl font-semibold mb-1">Relatório de Sinistros</h2>
           <p className="text-muted-foreground text-sm">
-            Total de tickets, classificação (pendentes, indenizados, negados) e valores avisados/pagos.
+            Sinistros e assistência funeral, classificação (pendentes, indenizados, negados) e valores avisados/pagos.
           </p>
         </div>
         <div className="flex gap-2">
@@ -336,7 +381,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       </Card>
 
       {/* Resumo */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {summaryCards.map(({ label, value, icon: Icon, color }) => (
           <Card key={label}>
             <CardContent className="p-4">
@@ -374,7 +419,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <FileText className="h-5 w-5" />
-            Lista de sinistros ({rows.length})
+            Lista de sinistros e assistência funeral ({rows.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -400,7 +445,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                 {!loading && !rows.length && (
                   <tr>
                     <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
-                      Nenhum sinistro no período/classificação selecionados.
+                      Nenhum registro no período/classificação selecionados.
                     </td>
                   </tr>
                 )}

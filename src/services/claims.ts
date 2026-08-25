@@ -403,6 +403,11 @@ export class ClaimsService {
           localizacao,
           payload,
           created_at,
+          numero_sinistro,
+          beneficiario_nome,
+          valor_estimado,
+          valor_pago,
+          status_indenizacao,
           vehicle:frota_veiculos!tickets_vehicle_id_fkey (
             id,
             placa,
@@ -465,6 +470,12 @@ export class ClaimsService {
           localizacao: ticket.localizacao || undefined,
           descricao: payload?.descricao || undefined,
           segurado_nome: ticket.segurado?.nome || undefined,
+          numero_sinistro: (ticket as any).numero_sinistro || ticket.protocol_code || undefined,
+          beneficiario_nome: (ticket as any).beneficiario_nome || undefined,
+          data_evento: ticket.data_evento || undefined,
+          valor_estimado: (ticket as any).valor_estimado ? Number((ticket as any).valor_estimado) : undefined,
+          valor_pago: (ticket as any).valor_pago ? Number((ticket as any).valor_pago) : undefined,
+          status_indenizacao: (ticket as any).status_indenizacao || undefined,
           attachments: Array.isArray(ticket.ticket_attachments) ? ticket.ticket_attachments : [],
           created_at: ticket.created_at
         };
