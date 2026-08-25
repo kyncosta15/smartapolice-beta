@@ -407,75 +407,86 @@ export function SinistrosDashboard({
             <Wrench className="h-5 w-5 text-green-600 dark:text-green-400" />
             Assistências
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <MetricCard
-              title="Total de Assistências"
-              value={stats.assistencias.total}
-              variant="assistencia"
-              icon={Wrench}
-              onClick={() => openModal('assistencia')}
-              ariaLabel="Ver todas as assistências"
-              isLoading={loading}
-            />
-            <MetricCard
-              title="Pendentes"
-              value={stats.assistencias.abertos}
-              variant="aberto"
-              icon={Clock}
-              onClick={() => openModal('assistencia', 'pendentes')}
-              ariaLabel="Ver assistências pendentes"
-              isLoading={loading}
-              pulse={stats.assistencias.abertos > 0}
-            />
-            <MetricCard
-              title="Finalizadas"
-              value={stats.assistencias.finalizados}
-              variant="finalizado"
-              icon={CheckCircle}
-              onClick={() => openModal('assistencia', 'finalizados')}
-              ariaLabel="Ver assistências finalizadas"
-              isLoading={loading}
-            />
+
+          <div className="space-y-5">
+            {/* Assistência Funeral */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
+                <HeartHandshake className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                Assistência Funeral
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <MetricCard
+                  title="Total"
+                  value={stats.funeral.total}
+                  variant="assistencia"
+                  icon={HeartHandshake}
+                  onClick={() => openModal('assistencia', 'todos', 'funeral')}
+                  ariaLabel="Ver todas as assistências funeral"
+                  isLoading={loading}
+                />
+                <MetricCard
+                  title="Pendentes"
+                  value={stats.funeral.abertos}
+                  variant="aberto"
+                  icon={Clock}
+                  onClick={() => openModal('assistencia', 'pendentes', 'funeral')}
+                  ariaLabel="Ver assistências funeral pendentes"
+                  isLoading={loading}
+                  pulse={stats.funeral.abertos > 0}
+                />
+                <MetricCard
+                  title="Finalizadas"
+                  value={stats.funeral.finalizados}
+                  variant="finalizado"
+                  icon={CheckCircle}
+                  onClick={() => openModal('assistencia', 'finalizados', 'funeral')}
+                  ariaLabel="Ver assistências funeral finalizadas"
+                  isLoading={loading}
+                />
+              </div>
+            </div>
+
+            {/* Outras assistências */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
+                <Wrench className="h-4 w-4 text-green-600 dark:text-green-400" />
+                Outras assistências
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <MetricCard
+                  title="Total"
+                  value={stats.assistencias.total}
+                  variant="assistencia"
+                  icon={Wrench}
+                  onClick={() => openModal('assistencia')}
+                  ariaLabel="Ver todas as assistências"
+                  isLoading={loading}
+                />
+                <MetricCard
+                  title="Pendentes"
+                  value={stats.assistencias.abertos}
+                  variant="aberto"
+                  icon={Clock}
+                  onClick={() => openModal('assistencia', 'pendentes')}
+                  ariaLabel="Ver assistências pendentes"
+                  isLoading={loading}
+                  pulse={stats.assistencias.abertos > 0}
+                />
+                <MetricCard
+                  title="Finalizadas"
+                  value={stats.assistencias.finalizados}
+                  variant="finalizado"
+                  icon={CheckCircle}
+                  onClick={() => openModal('assistencia', 'finalizados')}
+                  ariaLabel="Ver assistências finalizadas"
+                  isLoading={loading}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Cards detalhados - Assistência Funeral */}
-        <section aria-labelledby="assistencia-funeral" className="space-y-4">
-          <h2 id="assistencia-funeral" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <HeartHandshake className="h-5 w-5 text-purple-600 dark:text-purple-400" />
-            Assistência Funeral
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <MetricCard
-              title="Total de Assistências Funeral"
-              value={stats.funeral.total}
-              variant="assistencia"
-              icon={HeartHandshake}
-              onClick={() => openModal('assistencia', 'todos', 'funeral')}
-              ariaLabel="Ver todas as assistências funeral"
-              isLoading={loading}
-            />
-            <MetricCard
-              title="Pendentes"
-              value={stats.funeral.abertos}
-              variant="aberto"
-              icon={Clock}
-              onClick={() => openModal('assistencia', 'pendentes', 'funeral')}
-              ariaLabel="Ver assistências funeral pendentes"
-              isLoading={loading}
-              pulse={stats.funeral.abertos > 0}
-            />
-            <MetricCard
-              title="Finalizadas"
-              value={stats.funeral.finalizados}
-              variant="finalizado"
-              icon={CheckCircle}
-              onClick={() => openModal('assistencia', 'finalizados', 'funeral')}
-              ariaLabel="Ver assistências funeral finalizadas"
-              isLoading={loading}
-            />
-          </div>
-        </section>
       </>
     );
   }
