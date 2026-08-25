@@ -7,12 +7,14 @@ import { useClaimsStats } from '@/hooks/useClaimsStats';
 import { ClaimsService } from '@/services/claims';
 import { useToast } from '@/hooks/use-toast';
 import { SinistrosDetailsModal } from './SinistrosDetailsModal';
+import type { StatusScope } from './SinistrosFilter';
 import { 
   FileText, 
   CheckCircle, 
   Clock,
   Plus,
   Wrench,
+  XCircle,
   AlertTriangle,
   BarChart3
 } from 'lucide-react';
@@ -49,7 +51,7 @@ export function SinistrosDashboard({
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [modalFilter, setModalFilter] = useState<'sinistro' | 'assistencia' | 'todos'>('todos');
-  const [modalStatusScope, setModalStatusScope] = useState<'todos' | 'abertos' | 'finalizados'>('todos');
+  const [modalStatusScope, setModalStatusScope] = useState<StatusScope>('todos');
   
   // Delete confirmation state
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -136,7 +138,7 @@ export function SinistrosDashboard({
   // Open modal with filter
   const openModal = (
     filter: 'sinistro' | 'assistencia' | 'todos',
-    scope: 'todos' | 'abertos' | 'finalizados' = 'todos'
+    scope: StatusScope = 'todos'
   ) => {
     setModalFilter(filter);
     setModalStatusScope(scope);
@@ -317,12 +319,21 @@ export function SinistrosDashboard({
               pulse={stats.sinistros.abertos > 0}
             />
             <MetricCard
-              title="Finalizados"
-              value={stats.sinistros.finalizados}
+              title="Indenizados"
+              value={stats.sinistros.indenizados}
               variant="finalizado"
               icon={CheckCircle}
-              onClick={() => openModal('sinistro', 'finalizados')}
-              ariaLabel="Ver sinistros finalizados"
+              onClick={() => openModal('sinistro', 'indenizados')}
+              ariaLabel="Ver sinistros indenizados"
+              isLoading={loading}
+            />
+            <MetricCard
+              title="Negados"
+              value={stats.sinistros.negados}
+              variant="negado"
+              icon={XCircle}
+              onClick={() => openModal('sinistro', 'negados')}
+              ariaLabel="Ver sinistros negados"
               isLoading={loading}
             />
           </div>

@@ -10,6 +10,8 @@ export interface ClaimsStats {
     total: number; 
     abertos: number; 
     finalizados: number; 
+    indenizados: number; 
+    negados: number; 
   };
   assistencias: { 
     total: number; 
@@ -31,6 +33,14 @@ export function isClosed(status: string, statusIndenizacao?: string): boolean {
   return CLOSED_STATUSES.includes(status?.toLowerCase());
 }
 
+export function isIndenizado(status: string, statusIndenizacao?: string): boolean {
+  return (statusIndenizacao || status || '').toLowerCase() === 'indenizado';
+}
+
+export function isNegado(status: string, statusIndenizacao?: string): boolean {
+  return (statusIndenizacao || status || '').toLowerCase() === 'negado';
+}
+
 function isLast60Days(dateStr: string): boolean {
   const date = new Date(dateStr);
   const now = new Date();
@@ -48,6 +58,9 @@ export function useClaimsStats(
     const sinistrosTotal = claims.length;
     const sinistrosAbertos = claims.filter(claim => isOpen(claim.status, claim.status_indenizacao)).length;
     const sinistrosFinalizados = claims.filter(claim => isClosed(claim.status, claim.status_indenizacao)).length;
+
+    const sinistrosIndenizados = claims.filter(claim => isIndenizado(claim.status, claim.status_indenizacao)).length;
+    const sinistrosNegados = claims.filter(claim => isNegado(claim.status, claim.status_indenizacao)).length;
 
     // Calcular estatísticas das assistências  
     const assistenciasTotal = assistances.length;
@@ -69,7 +82,9 @@ export function useClaimsStats(
       sinistros: {
         total: sinistrosTotal,
         abertos: sinistrosAbertos,
-        finalizados: sinistrosFinalizados
+        finalizados: sinistrosFinalizados,
+        indenizados: sinistrosIndenizados,
+        negados: sinistrosNegados
       },
       assistencias: {
         total: assistenciasTotal,

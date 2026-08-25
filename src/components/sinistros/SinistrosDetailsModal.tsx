@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { SinistrosFilter, type StatusScope } from './SinistrosFilter';
-import { isOpen, isClosed } from '@/hooks/useClaimsStats';
+import { isOpen, isClosed, isIndenizado, isNegado } from '@/hooks/useClaimsStats';
 import { TicketDetailsDrawer } from './TicketDetailsDrawer';
 import { Claim, Assistance } from '@/types/claims';
 import { Badge } from '@/components/ui/badge';
@@ -53,7 +53,15 @@ export function SinistrosDetailsModal({
   };
 
   const scopeSuffix =
-    statusScope === 'abertos' ? ' em aberto' : statusScope === 'finalizados' ? ' finalizados' : '';
+    statusScope === 'abertos'
+      ? ' em aberto'
+      : statusScope === 'finalizados'
+      ? ' finalizados'
+      : statusScope === 'indenizados'
+      ? ' indenizados'
+      : statusScope === 'negados'
+      ? ' negados'
+      : '';
 
   const getModalTitle = () => {
     switch (filter) {
@@ -69,6 +77,8 @@ export function SinistrosDetailsModal({
   const inScope = (status: string, statusIndenizacao?: string) => {
     if (statusScope === 'abertos') return isOpen(status, statusIndenizacao);
     if (statusScope === 'finalizados') return isClosed(status, statusIndenizacao);
+    if (statusScope === 'indenizados') return isIndenizado(status, statusIndenizacao);
+    if (statusScope === 'negados') return isNegado(status, statusIndenizacao);
     return true;
   };
 

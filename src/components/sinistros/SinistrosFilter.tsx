@@ -4,9 +4,9 @@ import { TicketsListV2 } from '@/components/tickets/TicketsListV2';
 import { Badge } from '@/components/ui/badge';
 import { useUIVersion } from '@/hooks/useUIVersion';
 import { Claim, Assistance } from '@/types/claims';
-import { isOpen, isClosed } from '@/hooks/useClaimsStats';
+import { isOpen, isClosed, isIndenizado, isNegado } from '@/hooks/useClaimsStats';
 
-export type StatusScope = 'todos' | 'abertos' | 'finalizados';
+export type StatusScope = 'todos' | 'abertos' | 'finalizados' | 'indenizados' | 'negados';
 
 interface SinistrosFilterProps {
   claims: Claim[];
@@ -39,6 +39,8 @@ export function SinistrosFilter({
   const matchesScope = (status: string, statusIndenizacao?: string) => {
     if (statusScope === 'abertos') return isOpen(status, statusIndenizacao);
     if (statusScope === 'finalizados') return isClosed(status, statusIndenizacao);
+    if (statusScope === 'indenizados') return isIndenizado(status, statusIndenizacao);
+    if (statusScope === 'negados') return isNegado(status, statusIndenizacao);
     return true;
   };
 
@@ -50,7 +52,15 @@ export function SinistrosFilter({
   );
 
   const scopeLabel =
-    statusScope === 'abertos' ? ' em aberto' : statusScope === 'finalizados' ? ' finalizados' : '';
+    statusScope === 'abertos'
+      ? ' em aberto'
+      : statusScope === 'finalizados'
+      ? ' finalizados'
+      : statusScope === 'indenizados'
+      ? ' indenizados'
+      : statusScope === 'negados'
+      ? ' negados'
+      : '';
 
   const getFilterDescription = () => {
     switch (filter) {
