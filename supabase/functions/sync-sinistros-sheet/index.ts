@@ -78,13 +78,24 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Parse header row (first row)
-    const headers = rows[0].map((h: string) => h.toLowerCase().trim());
-    const dataRows = rows.slice(1).filter((row: string[]) => row.some((cell: string) => cell.trim()));
+    // Some reports have a merged title row before the actual column headers.
+    const headerRowIndex = findHeaderRow(rows);
+    if (headerRowIndex < 0) {
+      return new Response(JSON.stringify({ error: "Cabeçalho da planilha não identificado" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const headers = rows[headerRowIndex].map(normalizeHeader);
+    const dataRows = rows
+      .slice(headerRowIndex + 1)
+      .filter((row: string[]) => row.some((cell: string) => cell.trim()))
+      .filter((row: string[]) => normalizeHeader(row[0] || "") !== "total");
 
     // Map columns
     const colMap = {
-      nome: findCol(headers, ["controle de sinistros", "nome", "beneficiario", "beneficiário", "segurado"]),
+      nome: findCol(headers, ["nome", "beneficiario", "beneficiário", "segurado"]),
       numero_sinistro: findCol(headers, ["num_sinistro", "nª do sinistro", "n do sinistro", "numero sinistro", "nº sinistro", "numero_sinistro"]),
       subsidiaria: findCol(headers, ["sub", "subsidiaria", "subsidiária", "filial"]),
       data_abertura: findCol(headers, ["data_ocorrencia", "data ocorrencia", "data de abertura", "data abertura", "data_abertura", "abertura"]),
@@ -96,6 +107,11 @@ Deno.serve(async (req) => {
       valor_avisado: findCol(headers, ["valor_avisado", "valor avisado", "v. avisado"]),
       valor_pago: findCol(headers, ["valor_pago", "v. pago", "valor pago", "v.pago"]),
     };
+
+    // The standard LIMP CITY report leaves column B's header blank; it is the beneficiary name.
+    if (colMap.nome < 0 && colMap.subsidiaria === 0 && headers[1] === "") {
+      colMap.nome = 1;
+    }
 
     // Get existing sinistros for this empresa to match & update
     const { data: existingTickets } = await supabase
@@ -303,9 +319,34 @@ function parseCSV(text: string): string[][] {
   return rows;
 }
 
+function normalizeHeader(value: string): string {
+  return (value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/[^a-zA-Z0-9\sºª]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function findHeaderRow(rows: string[][]): number {
+  const scanLimit = Math.min(rows.length, 10);
+  for (let index = 0; index < scanLimit; index++) {
+    const normalized = rows[index].map(normalizeHeader);
+    const hasClaimNumber = normalized.some((cell) =>
+      cell.includes("num sinistro") || cell.includes("numero sinistro") || cell.includes("nº sinistro")
+    );
+    const hasStatus = normalized.some((cell) => cell === "status" || cell === "staus");
+    if (hasClaimNumber && hasStatus) return index;
+  }
+  return -1;
+}
+
 function findCol(headers: string[], candidates: string[]): number {
   for (const c of candidates) {
-    const idx = headers.findIndex((h) => h.includes(c));
+    const normalizedCandidate = normalizeHeader(c);
+    const idx = headers.findIndex((h) => h === normalizedCandidate || h.includes(normalizedCandidate));
     if (idx >= 0) return idx;
   }
   return -1;
@@ -331,10 +372,19 @@ function normalizeName(name: string): string {
 
 function parseDate(dateStr: string): string | null {
   if (!dateStr) return null;
-  // DD/MM/YYYY
-  const match = dateStr.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const isoMatch = dateStr.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (isoMatch) {
+    return `${isoMatch[1]}-${isoMatch[2].padStart(2, "0")}-${isoMatch[3].padStart(2, "0")}`;
+  }
+
+  const match = dateStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (match) {
-    return `${match[3]}-${match[2].padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+    const first = Number(match[1]);
+    const second = Number(match[2]);
+    // Exported Sheets reports use M/D/YYYY; values above 12 still identify DD/MM/YYYY safely.
+    const month = first > 12 ? second : first;
+    const day = first > 12 ? first : second;
+    return `${match[3]}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   }
   return null;
 }
@@ -343,7 +393,22 @@ function parseValor(text: string): number | null {
   if (!text) return null;
   const upper = text.toUpperCase();
   if (upper === "NEGADO" || upper.includes("R$ -") || upper.trim() === "-") return null;
-  const cleaned = text.replace(/[R$\s]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+  const numeric = text.replace(/[^0-9,.-]/g, "");
+  const lastComma = numeric.lastIndexOf(",");
+  const lastDot = numeric.lastIndexOf(".");
+  let cleaned = numeric;
+
+  if (lastComma >= 0 && lastDot >= 0) {
+    const decimalSeparator = lastComma > lastDot ? "," : ".";
+    const thousandsSeparator = decimalSeparator === "," ? "." : ",";
+    cleaned = numeric.split(thousandsSeparator).join("");
+    if (decimalSeparator === ",") cleaned = cleaned.replace(",", ".");
+  } else if (lastComma >= 0) {
+    cleaned = /,\d{1,2}$/.test(numeric) ? numeric.replace(/\./g, "").replace(",", ".") : numeric.replace(/,/g, "");
+  } else if (lastDot >= 0) {
+    cleaned = /\.\d{1,2}$/.test(numeric) ? numeric.replace(/,/g, "") : numeric.replace(/\./g, "");
+  }
+
   const num = parseFloat(cleaned);
   return isNaN(num) ? null : num;
 }
