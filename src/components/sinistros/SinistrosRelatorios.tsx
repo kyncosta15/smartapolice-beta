@@ -213,16 +213,23 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.setTextColor(ink);
-    doc.text('Total de sinistros no período', M, y);
+    doc.text('Total de tickets no período', M, y);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(22);
-    doc.text(String(filteredClaims.length), M, y + 26);
+    doc.text(String(rows.length), M, y + 26);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(muted);
+    doc.text(`${filteredClaims.length} sinistros · ${funeralStats.total} assistência funeral`, M, y + 42);
+    doc.setTextColor(ink);
 
     const summaryX = pageWidth / 2 - 20;
     const summary: Array<[string, string, boolean?]> = [
       ['Pendentes', String(stats.sinistros.abertos)],
       ['Indenizados', String(stats.sinistros.indenizados)],
       ['Negados', String(stats.sinistros.negados)],
+      ['Assistência funeral', String(funeralStats.total)],
+      ['Funeral indenizadas', String(funeralStats.indenizados)],
       ['Valor avisado', formatCurrency(totals.avisado)],
       ['Valor indenizado', formatCurrency(totals.pago)],
       ['Pendente de pagamento', formatCurrency(totals.pendente), true],
@@ -292,6 +299,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
   const exportExcel = () => {
     const sheet = XLSX.utils.json_to_sheet(
       rows.map((r) => ({
+        Origem: r.origem,
         'Nº / Ticket': r.ticket,
         Beneficiário: r.beneficiario,
         Tipo: r.tipo,
@@ -311,6 +319,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     { label: 'Pendentes', value: stats.sinistros.abertos, icon: Clock, color: 'text-orange-500' },
     { label: 'Indenizados', value: stats.sinistros.indenizados, icon: CheckCircle, color: 'text-emerald-600' },
     { label: 'Negados', value: stats.sinistros.negados, icon: XCircle, color: 'text-red-600' },
+    { label: 'Assistência Funeral', value: funeralStats.total, icon: HeartHandshake, color: 'text-purple-600' },
   ];
 
   return (
@@ -319,7 +328,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         <div>
           <h2 className="text-xl font-semibold mb-1">Relatório de Sinistros</h2>
           <p className="text-muted-foreground text-sm">
-            Total de tickets, classificação (pendentes, indenizados, negados) e valores avisados/pagos.
+            Sinistros e assistência funeral, classificação (pendentes, indenizados, negados) e valores avisados/pagos.
           </p>
         </div>
         <div className="flex gap-2">
@@ -371,7 +380,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       </Card>
 
       {/* Resumo */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {summaryCards.map(({ label, value, icon: Icon, color }) => (
           <Card key={label}>
             <CardContent className="p-4">
@@ -409,7 +418,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <FileText className="h-5 w-5" />
-            Lista de sinistros ({rows.length})
+            Lista de sinistros e assistência funeral ({rows.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -435,7 +444,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                 {!loading && !rows.length && (
                   <tr>
                     <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
-                      Nenhum sinistro no período/classificação selecionados.
+                      Nenhum registro no período/classificação selecionados.
                     </td>
                   </tr>
                 )}
