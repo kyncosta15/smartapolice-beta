@@ -175,7 +175,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
   const origemChartData = useMemo(
     () => [
       { name: 'Sinistros', value: filteredClaims.length, color: '#0C1539' },
-      { name: 'Assist. Funeral', value: funeralStats.total, color: '#8b5cf6' },
+      { name: 'Assist. Funeral', value: funeralStats.total, color: '#938F6F' },
     ].filter((d) => d.value > 0),
     [filteredClaims.length, funeralStats.total]
   );
@@ -320,13 +320,40 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       sy += 20;
     });
 
-    const tableStart = Math.max(sy + 18, y + 60);
+    // Indicadores visuais (gráficos) — logo após o resumo
+    let cursorY = Math.max(sy + 18, y + 60);
+    const chartsImg = await captureCharts();
+    if (chartsImg) {
+      doc.setDrawColor(225);
+      doc.line(M, cursorY - 16, pageWidth - M, cursorY - 16);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(ink);
+      doc.text('Indicadores visuais', M, cursorY);
+
+      const props = doc.getImageProperties(chartsImg);
+      const maxW = pageWidth - M * 2;
+      const maxH = pageHeight - cursorY - 120;
+      const ratio = Math.min(maxW / props.width, maxH / props.height);
+      const imgW = props.width * ratio;
+      const imgH = props.height * ratio;
+      doc.addImage(chartsImg, 'PNG', M, cursorY + 12, imgW, imgH);
+      cursorY = cursorY + 12 + imgH + 40;
+    }
+
+    if (cursorY > pageHeight - 200) {
+      doc.addPage();
+      cursorY = 80;
+    }
+
+    const tableStart = cursorY;
     doc.setDrawColor(225);
     doc.line(M, tableStart - 16, pageWidth - M, tableStart - 16);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
     doc.setTextColor(ink);
     doc.text('Movimentações', M, tableStart);
+
 
     autoTable(doc, {
       startY: tableStart + 12,
@@ -349,23 +376,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       },
     });
 
-    // Página de gráficos
-    const chartsImg = await captureCharts();
-    if (chartsImg) {
-      doc.addPage();
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(ink);
-      doc.text('Indicadores visuais', M, 70);
-      doc.setDrawColor(225);
-      doc.line(M, 80, pageWidth - M, 80);
-
-      const props = doc.getImageProperties(chartsImg);
-      const maxW = pageWidth - M * 2;
-      const maxH = pageHeight - 160;
-      const ratio = Math.min(maxW / props.width, maxH / props.height);
-      doc.addImage(chartsImg, 'PNG', M, 96, props.width * ratio, props.height * ratio);
-    }
 
 
 
@@ -518,83 +528,88 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div ref={chartsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-background p-2">
+          <div
+            ref={chartsRef}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 rounded-md p-4"
+            style={{ backgroundColor: '#ffffff', color: '#1a1a1a' }}
+          >
             {/* Classificação */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Classificação dos tickets</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Classificação dos tickets</p>
               {statusChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label>
+                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label={{ fill: '#1a1a1a', fontSize: 11 }}>
                       {statusChartData.map((d) => (
-                        <Cell key={d.name} fill={d.color} />
+                        <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Origem */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Sinistros x Assistência funeral</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Sinistros x Assistência funeral</p>
               {origemChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label>
+                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label={{ fill: '#1a1a1a', fontSize: 11 }}>
                       {origemChartData.map((d) => (
-                        <Cell key={d.name} fill={d.color} />
+                        <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Evolução mensal */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Evolução mensal (quantidade)</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Evolução mensal (quantidade)</p>
               {monthlyChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <BarChart data={monthlyChartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="mes" fontSize={11} />
-                    <YAxis allowDecimals={false} fontSize={11} />
+                    <XAxis dataKey="mes" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                    <YAxis allowDecimals={false} fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
                     <RTooltip />
-                    <Legend />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
                     <Bar dataKey="sinistros" name="Sinistros" fill="#0C1539" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="funeral" name="Assist. Funeral" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="funeral" name="Assist. Funeral" fill="#938F6F" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-muted-foreground">Sem dados no período.</p>
+                <p className="text-sm" style={{ color: '#6b7280' }}>Sem dados no período.</p>
               )}
             </div>
 
             {/* Valores */}
             <div className="h-64">
-              <p className="text-sm font-medium mb-2">Valores avisados x pagos</p>
+              <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Valores avisados x pagos</p>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={valoresChartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="name" fontSize={11} />
-                  <YAxis fontSize={11} tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
+                  <XAxis dataKey="name" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                  <YAxis fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
                   <RTooltip formatter={(v) => formatCurrency(Number(v))} />
-                  <Legend />
-                  <Bar dataKey="Avisado" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Pago" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                  <Bar dataKey="Avisado" fill="#0C1539" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Pago" fill="#938F6F" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
+
         </CardContent>
       </Card>
 
