@@ -60,51 +60,51 @@ const columns: TableColumn[] = [
   {
     key: 'select',
     name: '',
-    width: 50,
+    width: 44,
   },
   {
     key: 'ticket',
     name: 'Ticket',
-    width: 250,
+    width: 210,
     isRowHeader: true,
   },
   {
     key: 'veiculo',
-    name: 'Veículo',
-    width: 260,
+    name: 'Veículo / Beneficiário',
+    width: 220,
   },
   {
     key: 'subsidiaria',
     name: 'Sub',
-    width: 130,
+    width: 120,
   },
   {
     key: 'subtipo',
-    name: 'Tipo de Sinistro',
-    width: 170,
+    name: 'Tipo',
+    width: 130,
   },
   {
     key: 'status',
     name: 'Status',
-    width: 140,
+    width: 116,
   },
   {
     key: 'valor_estimado',
     name: 'Valor',
-    width: 150,
+    width: 140,
   },
   {
     key: 'observacoes',
     name: 'Anexos',
-    width: 200,
+    width: 80,
   },
   {
     key: 'created_at',
     name: 'Data',
-    width: 120,
-    allowsSorting: true,
+    width: 104,
   },
 ];
+
 
 export function TicketsListV2({
   claims = [],
