@@ -78,37 +78,72 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     loadData();
   }, []);
 
-  const filteredClaims = useMemo(() => {
-    return claims.filter((c) => {
-      const ref = (c.data_evento || c.created_at || '').slice(0, 10);
-      if (dataInicio && ref && ref < dataInicio) return false;
-      if (dataFim && ref && ref > dataFim) return false;
-      if (status !== 'todos' && classify(c).key !== status) return false;
-      return true;
-    });
-  }, [claims, dataInicio, dataFim, status]);
+  const matchesFilters = (item: { data_evento?: string; created_at?: string; status: string; status_indenizacao?: string }) => {
+    const ref = (item.data_evento || item.created_at || '').slice(0, 10);
+    if (dataInicio && ref && ref < dataInicio) return false;
+    if (dataFim && ref && ref > dataFim) return false;
+    if (status !== 'todos' && classify(item as Claim).key !== status) return false;
+    return true;
+  };
+
+  const filteredClaims = useMemo(
+    () => claims.filter((c) => matchesFilters(c)),
+    [claims, dataInicio, dataFim, status]
+  );
+
+  const funeralAssistances = useMemo(
+    () => assistances.filter((a) => (a.subtipo || '').toLowerCase() === 'funeral'),
+    [assistances]
+  );
+
+  const filteredFuneral = useMemo(
+    () => funeralAssistances.filter((a) => matchesFilters(a as any)),
+    [funeralAssistances, dataInicio, dataFim, status]
+  );
 
   const stats = useClaimsStats(filteredClaims, assistances);
 
-  const totals = useMemo(() => {
-    const avisado = filteredClaims.reduce((s, c) => s + (Number(c.valor_estimado) || 0), 0);
-    const pago = filteredClaims.reduce((s, c) => s + (Number(c.valor_pago) || 0), 0);
-    return { avisado, pago, pendente: Math.max(avisado - pago, 0) };
-  }, [filteredClaims]);
-
   const rows = useMemo(
-    () =>
-      filteredClaims.map((c) => ({
+    () => [
+      ...filteredClaims.map((c) => ({
+        origem: 'Sinistro',
         ticket: c.numero_sinistro || c.ticket || '-',
         beneficiario: c.beneficiario_nome || c.segurado_nome || '-',
-        tipo: c.subtipo || '-',
+        tipo: c.subtipo || 'Sinistro',
         data: formatDate(c.data_evento || c.created_at),
         statusLabel: classify(c).label,
         avisado: Number(c.valor_estimado) || 0,
         pago: Number(c.valor_pago) || 0,
       })),
-    [filteredClaims]
+      ...filteredFuneral.map((a) => ({
+        origem: 'Assistência Funeral',
+        ticket: a.numero_sinistro || '-',
+        beneficiario: a.beneficiario_nome || a.segurado_nome || '-',
+        tipo: 'Assistência Funeral',
+        data: formatDate(a.data_evento || a.created_at),
+        statusLabel: classify(a as unknown as Claim).label,
+        avisado: Number(a.valor_estimado) || 0,
+        pago: Number(a.valor_pago) || 0,
+      })),
+    ],
+    [filteredClaims, filteredFuneral]
   );
+
+  const totals = useMemo(() => {
+    const avisado = rows.reduce((s, r) => s + r.avisado, 0);
+    const pago = rows.reduce((s, r) => s + r.pago, 0);
+    return { avisado, pago, pendente: Math.max(avisado - pago, 0) };
+  }, [rows]);
+
+  const funeralStats = useMemo(() => {
+    const total = filteredFuneral.length;
+    const pendentes = filteredFuneral.filter((a) => isPendente(a.status, a.status_indenizacao)).length;
+    const indenizados = filteredFuneral.filter((a) => isIndenizado(a.status, a.status_indenizacao)).length;
+    const negados = filteredFuneral.filter((a) => isNegado(a.status, a.status_indenizacao)).length;
+    const avisado = filteredFuneral.reduce((s, a) => s + (Number(a.valor_estimado) || 0), 0);
+    const pago = filteredFuneral.reduce((s, a) => s + (Number(a.valor_pago) || 0), 0);
+    return { total, pendentes, indenizados, negados, avisado, pago };
+  }, [filteredFuneral]);
 
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
 
