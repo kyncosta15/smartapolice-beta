@@ -164,18 +164,19 @@ export function SinistrosSheetSync() {
       setSyncResult(data);
       loadData();
 
-      if (data.registros_novos > 0) {
+      if (data.registros_novos > 0 || (data.registros_atualizados || 0) > 0) {
         toast({
           title: 'Sincronização concluída!',
-          description: `${data.registros_novos} novo(s) sinistro(s) importado(s)`,
+          description: `${data.registros_novos} novo(s) e ${data.registros_atualizados || 0} atualizado(s)`,
         });
       } else {
         toast({
           title: 'Sincronização concluída',
-          description: 'Nenhum sinistro novo encontrado',
+          description: 'Nenhuma alteração encontrada',
         });
       }
     } catch (error: any) {
+
       toast({ title: 'Erro na sincronização', description: error.message, variant: 'destructive' });
     } finally {
       setSyncing(null);
