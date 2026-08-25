@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 interface MetricCardProps {
   title: string;
   value: number;
-  variant: 'total' | 'aberto' | 'finalizado' | 'assistencia';
+  variant: 'total' | 'aberto' | 'finalizado' | 'assistencia' | 'negado';
   icon: LucideIcon;
   onClick?: () => void;
   ariaLabel?: string;
@@ -46,6 +46,13 @@ export function MetricCard({
       icon: 'bg-green-100 dark:bg-green-900/30',
       iconColor: 'text-green-600 dark:text-green-400',
       valueColor: value === 0 ? 'text-gray-400 dark:text-gray-600' : 'text-green-600 dark:text-green-400'
+    },
+    negado: {
+      bg: 'bg-white dark:bg-gray-800',
+      border: 'border-red-200 dark:border-red-700',
+      icon: 'bg-red-100 dark:bg-red-900/30',
+      iconColor: 'text-red-600 dark:text-red-400',
+      valueColor: value === 0 ? 'text-gray-400 dark:text-gray-600' : 'text-red-600 dark:text-red-400'
     },
     assistencia: {
       bg: 'bg-white dark:bg-gray-800',
