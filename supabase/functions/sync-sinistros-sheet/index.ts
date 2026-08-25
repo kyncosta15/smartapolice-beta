@@ -320,6 +320,15 @@ function normalizeNumSinistro(num: string): string {
   return num.replace(/[\s.]/g, "").toUpperCase();
 }
 
+function normalizeName(name: string): string {
+  return (name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toUpperCase();
+}
+
 function parseDate(dateStr: string): string | null {
   if (!dateStr) return null;
   // DD/MM/YYYY
@@ -331,8 +340,10 @@ function parseDate(dateStr: string): string | null {
 }
 
 function parseValor(text: string): number | null {
-  if (!text || text.toUpperCase() === "NEGADO") return null;
-  const cleaned = text.replace(/[R$\s.]/g, "").replace(",", ".");
+  if (!text) return null;
+  const upper = text.toUpperCase();
+  if (upper === "NEGADO" || upper.includes("R$ -") || upper.trim() === "-") return null;
+  const cleaned = text.replace(/[R$\s]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
   const num = parseFloat(cleaned);
   return isNaN(num) ? null : num;
 }
@@ -344,17 +355,18 @@ function mapStatus(
   const upper = (statusText || "").toUpperCase();
   const valorUpper = (valorPagoText || "").toUpperCase();
 
-  if (upper.includes("INDENIZADO")) {
+  if (upper.includes("INDENIZADO") || upper.includes("QUITADO") || upper.includes("PAGO")) {
     return { ticketStatus: "finalizado", statusIndenizacao: "Indenizado" };
   }
-  if (upper.includes("RECUSADO") || valorUpper === "NEGADO") {
+  if (upper.includes("RECUSADO") || upper.includes("NEGADO") || upper.includes("ENCERRADO SEM") || valorUpper === "NEGADO") {
     return { ticketStatus: "finalizado", statusIndenizacao: "Negado" };
   }
-  if (upper.includes("PENDENCIA") || upper.includes("PENDÊNCIA")) {
+  if (upper.includes("PENDENCIA") || upper.includes("PENDÊNCIA") || upper.includes("PENDENTE")) {
     return { ticketStatus: "em_analise", statusIndenizacao: "Pendente" };
   }
   if (upper.includes("ABERTURA")) {
     return { ticketStatus: "aberto", statusIndenizacao: null };
   }
   return { ticketStatus: "aberto", statusIndenizacao: null };
+
 }
