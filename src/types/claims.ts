@@ -79,6 +79,12 @@ export type Assistance = {
   localizacao?: string;
   descricao?: string;
   segurado_nome?: string;
+  numero_sinistro?: string;
+  beneficiario_nome?: string;
+  data_evento?: string;
+  valor_estimado?: number;
+  valor_pago?: number;
+  status_indenizacao?: string;
   attachments?: Array<{ id: string; tipo: string; nome_arquivo: string; }>;
   created_at: string;
 };
