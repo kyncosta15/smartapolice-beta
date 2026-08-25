@@ -25,6 +25,7 @@ import {
   XCircle,
   DollarSign,
   RefreshCw,
+  HeartHandshake,
 } from 'lucide-react';
 
 interface SinistrosRelatoriosProps {
