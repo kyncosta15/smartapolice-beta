@@ -774,20 +774,25 @@ export function TicketsListV2({
 
       {/* Table */}
       <div className="w-full overflow-x-auto">
-      <TableRCorp
-        columns={columns}
-        items={sortedItems}
-        renderCell={renderCell}
-        sortDescriptor={sortDescriptor}
-        onSortChange={handleSort}
-        isLoading={loading}
-        emptyState={emptyState}
-        density="normal"
-        getRowId={(item) => item.id}
-        onAction={(key) => onViewClaim?.(String(key))}
-        className="border rounded-lg min-w-[1100px]"
-      />
+      <div className="w-full max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/60 bg-background/40 [scrollbar-gutter:stable]">
+        <TableRCorp
+          columns={columns}
+          items={sortedItems}
+          renderCell={renderCell}
+          sortDescriptor={sortDescriptor}
+          onSortChange={handleSort}
+          isLoading={loading}
+          emptyState={emptyState}
+          density="normal"
+          getRowId={(item) => item.id}
+          onAction={(key) => onViewClaim?.(String(key))}
+          className="min-w-[1180px] border-0"
+        />
       </div>
+      <p className="px-1 text-[11px] text-muted-foreground sm:hidden">
+        Deslize horizontalmente para ver todas as colunas.
+      </p>
+
 
       {/* Delete confirmation dialog */}
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
