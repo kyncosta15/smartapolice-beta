@@ -655,12 +655,12 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
               <tbody>
                 {loading && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">Carregando...</td>
+                    <td colSpan={8} className="px-4 py-6 text-center text-muted-foreground">Carregando...</td>
                   </tr>
                 )}
                 {!loading && !rows.length && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
+                    <td colSpan={8} className="px-4 py-6 text-center text-muted-foreground">
                       Nenhum registro no período/classificação selecionados.
                     </td>
                   </tr>
@@ -694,7 +694,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
               {!!rows.length && (
                 <tfoot className="bg-muted/40 font-semibold">
                   <tr>
-                    <td className="px-4 py-2" colSpan={5}>Total ({rows.length})</td>
+                    <td className="px-4 py-2" colSpan={6}>Total ({rows.length})</td>
                     <td className="px-4 py-2 text-right">{formatCurrency(totals.avisado)}</td>
                     <td className="px-4 py-2 text-right">{formatCurrency(totals.pago)}</td>
                   </tr>
