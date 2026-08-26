@@ -453,10 +453,15 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
             <FileSpreadsheet className="h-4 w-4 mr-2" />
             Excel
           </Button>
-          <Button onClick={exportPDF} disabled={!rows.length}>
+          <Button variant="outline" onClick={() => exportPDF('portrait')} disabled={!rows.length}>
             <Download className="h-4 w-4 mr-2" />
-            Exportar PDF
+            PDF retrato
           </Button>
+          <Button onClick={() => exportPDF('landscape')} disabled={!rows.length}>
+            <Download className="h-4 w-4 mr-2" />
+            PDF paisagem
+          </Button>
+
         </div>
       </div>
 
