@@ -645,7 +645,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                   <th className="px-4 py-2 font-medium">Beneficiário</th>
                   <th className="px-4 py-2 font-medium">Tipo</th>
                   <th className="px-4 py-2 font-medium">Data</th>
+                  <th className="px-4 py-2 font-medium min-w-[220px]">Descrição do sinistro</th>
                   <th className="px-4 py-2 font-medium">Status</th>
+
                   <th className="px-4 py-2 font-medium text-right">Avisado</th>
                   <th className="px-4 py-2 font-medium text-right">Pago</th>
                 </tr>
