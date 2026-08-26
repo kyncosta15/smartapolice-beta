@@ -128,6 +128,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         beneficiario: c.beneficiario_nome || c.segurado_nome || '-',
         tipo: c.subtipo || 'Sinistro',
         data: formatDate(c.data_evento || c.created_at),
+        descricao: (c.descricao || '').trim() || '-',
         statusLabel: classify(c).label,
         avisado: Number(c.valor_estimado) || 0,
         pago: Number(c.valor_pago) || 0,
@@ -138,6 +139,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         beneficiario: a.beneficiario_nome || a.segurado_nome || '-',
         tipo: 'Assistência Funeral',
         data: formatDate(a.data_evento || a.created_at),
+        descricao: (a.descricao || '').trim() || '-',
         statusLabel: classify(a as unknown as Claim).label,
         avisado: Number(a.valor_estimado) || 0,
         pago: Number(a.valor_pago) || 0,
@@ -145,6 +147,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     ],
     [filteredClaims, filteredFuneral]
   );
+
 
   const totals = useMemo(() => {
     const avisado = rows.reduce((s, r) => s + r.avisado, 0);
@@ -244,8 +247,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       img.src = logoSmartControl;
     });
 
-  const exportPDF = async () => {
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+  const exportPDF = async (orientation: 'portrait' | 'landscape' = 'portrait') => {
+    const doc = new jsPDF({ orientation, unit: 'pt', format: 'a4' });
+
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
     const M = 48; // margem
@@ -355,26 +359,29 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     doc.text('Movimentações', M, tableStart);
 
 
+    const isLandscape = orientation === 'landscape';
     autoTable(doc, {
       startY: tableStart + 12,
       margin: { left: M, right: M, bottom: 70 },
-      head: [['Data', 'Nº / Ticket', 'Beneficiário', 'Tipo', 'Status', 'Avisado', 'Pago']],
-      body: rows.map((r) => [r.data, r.ticket, r.beneficiario, r.tipo, r.statusLabel, formatCurrency(r.avisado), formatCurrency(r.pago)]),
-      foot: [['', `Total (${rows.length})`, '', '', '', formatCurrency(totals.avisado), formatCurrency(totals.pago)]],
+      head: [['Data', 'Nº / Ticket', 'Beneficiário', 'Tipo', 'Descrição', 'Status', 'Avisado', 'Pago']],
+      body: rows.map((r) => [r.data, r.ticket, r.beneficiario, r.tipo, r.descricao, r.statusLabel, formatCurrency(r.avisado), formatCurrency(r.pago)]),
+      foot: [['', `Total (${rows.length})`, '', '', '', '', formatCurrency(totals.avisado), formatCurrency(totals.pago)]],
       theme: 'plain',
-      styles: { fontSize: 8, cellPadding: { top: 6, bottom: 6, left: 2, right: 2 }, textColor: [60, 60, 60] },
-      headStyles: { fontStyle: 'bold', textColor: [26, 26, 26], fontSize: 8, lineWidth: { bottom: 0.5 }, lineColor: [225, 225, 225] },
+      styles: { fontSize: isLandscape ? 8 : 7, cellPadding: { top: 6, bottom: 6, left: 2, right: 2 }, textColor: [60, 60, 60], overflow: 'linebreak' },
+      headStyles: { fontStyle: 'bold', textColor: [26, 26, 26], fontSize: isLandscape ? 8 : 7, lineWidth: { bottom: 0.5 }, lineColor: [225, 225, 225] },
       footStyles: { fontStyle: 'bold', textColor: [26, 26, 26], lineWidth: { top: 0.5 }, lineColor: [225, 225, 225] },
       bodyStyles: { lineWidth: { bottom: 0.3 }, lineColor: [240, 240, 240] },
       columnStyles: {
-        0: { cellWidth: 62 },
-        1: { cellWidth: 74 },
-        3: { cellWidth: 70 },
-        4: { cellWidth: 62 },
-        5: { cellWidth: 62, halign: 'right' },
-        6: { cellWidth: 62, halign: 'right' },
+        0: { cellWidth: 56 },
+        1: { cellWidth: 70 },
+        3: { cellWidth: isLandscape ? 78 : 62 },
+        4: { cellWidth: isLandscape ? 200 : 110 },
+        5: { cellWidth: 58 },
+        6: { cellWidth: 58, halign: 'right' },
+        7: { cellWidth: 58, halign: 'right' },
       },
     });
+
 
 
 
@@ -410,7 +417,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         Beneficiário: r.beneficiario,
         Tipo: r.tipo,
         Data: r.data,
+        'Descrição do sinistro': r.descricao,
         Status: r.statusLabel,
+
         'Valor avisado': r.avisado,
         'Valor pago': r.pago,
       }))
@@ -446,10 +455,15 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
             <FileSpreadsheet className="h-4 w-4 mr-2" />
             Excel
           </Button>
-          <Button onClick={exportPDF} disabled={!rows.length}>
+          <Button variant="outline" onClick={() => exportPDF('portrait')} disabled={!rows.length}>
             <Download className="h-4 w-4 mr-2" />
-            Exportar PDF
+            PDF retrato
           </Button>
+          <Button onClick={() => exportPDF('landscape')} disabled={!rows.length}>
+            <Download className="h-4 w-4 mr-2" />
+            PDF paisagem
+          </Button>
+
         </div>
       </div>
 
@@ -631,7 +645,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                   <th className="px-4 py-2 font-medium">Beneficiário</th>
                   <th className="px-4 py-2 font-medium">Tipo</th>
                   <th className="px-4 py-2 font-medium">Data</th>
+                  <th className="px-4 py-2 font-medium min-w-[220px]">Descrição do sinistro</th>
                   <th className="px-4 py-2 font-medium">Status</th>
+
                   <th className="px-4 py-2 font-medium text-right">Avisado</th>
                   <th className="px-4 py-2 font-medium text-right">Pago</th>
                 </tr>
@@ -639,12 +655,12 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
               <tbody>
                 {loading && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">Carregando...</td>
+                    <td colSpan={8} className="px-4 py-6 text-center text-muted-foreground">Carregando...</td>
                   </tr>
                 )}
                 {!loading && !rows.length && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
+                    <td colSpan={8} className="px-4 py-6 text-center text-muted-foreground">
                       Nenhum registro no período/classificação selecionados.
                     </td>
                   </tr>
@@ -663,7 +679,11 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                       )}
                     </td>
                     <td className="px-4 py-2 whitespace-nowrap">{r.data}</td>
+                    <td className="px-4 py-2 text-muted-foreground max-w-[320px]">
+                      <span className="line-clamp-2" title={r.descricao}>{r.descricao}</span>
+                    </td>
                     <td className="px-4 py-2">
+
                       <Badge variant="outline">{r.statusLabel}</Badge>
                     </td>
                     <td className="px-4 py-2 text-right whitespace-nowrap">{formatCurrency(r.avisado)}</td>
@@ -674,7 +694,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
               {!!rows.length && (
                 <tfoot className="bg-muted/40 font-semibold">
                   <tr>
-                    <td className="px-4 py-2" colSpan={5}>Total ({rows.length})</td>
+                    <td className="px-4 py-2" colSpan={6}>Total ({rows.length})</td>
                     <td className="px-4 py-2 text-right">{formatCurrency(totals.avisado)}</td>
                     <td className="px-4 py-2 text-right">{formatCurrency(totals.pago)}</td>
                   </tr>
