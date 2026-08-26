@@ -508,7 +508,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         </CardHeader>
         <CardContent>
           <div
-            ref={chartsRef}
             className="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-md p-4"
             style={{ backgroundColor: '#ffffff', color: '#1a1a1a' }}
           >
