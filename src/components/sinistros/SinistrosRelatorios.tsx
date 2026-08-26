@@ -540,22 +540,22 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         <CardContent>
           <div
             ref={chartsRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-6 rounded-md p-4"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-md p-4"
             style={{ backgroundColor: '#ffffff', color: '#1a1a1a' }}
           >
             {/* Classificação */}
-            <div className="h-64">
+            <div className="h-80 md:h-96">
               <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Classificação dos tickets</p>
               {statusChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={80} paddingAngle={2} label={{ fill: '#1a1a1a', fontSize: 11 }}>
+                    <Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={2} label={{ fill: '#1a1a1a', fontSize: 12 }}>
                       {statusChartData.map((d) => (
                         <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 12 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
@@ -564,18 +564,18 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
             </div>
 
             {/* Origem */}
-            <div className="h-64">
+            <div className="h-80 md:h-96">
               <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Sinistros x Assistência funeral</p>
               {origemChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
-                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={80} label={{ fill: '#1a1a1a', fontSize: 11 }}>
+                    <Pie data={origemChartData} dataKey="value" nameKey="name" outerRadius={100} label={{ fill: '#1a1a1a', fontSize: 12 }}>
                       {origemChartData.map((d) => (
                         <Cell key={d.name} fill={d.color} stroke="#ffffff" />
                       ))}
                     </Pie>
                     <RTooltip />
-                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 12 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
@@ -584,16 +584,16 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
             </div>
 
             {/* Evolução mensal */}
-            <div className="h-64">
+            <div className="h-80 md:h-96">
               <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Evolução mensal (quantidade)</p>
               {monthlyChartData.length ? (
                 <ResponsiveContainer width="100%" height="90%">
                   <BarChart data={monthlyChartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="mes" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
-                    <YAxis allowDecimals={false} fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                    <XAxis dataKey="mes" fontSize={12} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                    <YAxis allowDecimals={false} fontSize={12} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
                     <RTooltip />
-                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                    <Legend wrapperStyle={{ color: '#4b5563', fontSize: 12 }} />
                     <Bar dataKey="sinistros" name="Sinistros" fill="#0C1539" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="funeral" name="Assist. Funeral" fill="#938F6F" radius={[4, 4, 0, 0]} />
                   </BarChart>
@@ -604,15 +604,15 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
             </div>
 
             {/* Valores */}
-            <div className="h-64">
+            <div className="h-80 md:h-96">
               <p className="text-sm font-medium mb-2" style={{ color: '#1a1a1a' }}>Valores avisados x pagos</p>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={valoresChartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="name" fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
-                  <YAxis fontSize={11} tick={{ fill: '#4b5563' }} stroke="#d1d5db" tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
+                  <XAxis dataKey="name" fontSize={12} tick={{ fill: '#4b5563' }} stroke="#d1d5db" />
+                  <YAxis fontSize={12} tick={{ fill: '#4b5563' }} stroke="#d1d5db" tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`} />
                   <RTooltip formatter={(v) => formatCurrency(Number(v))} />
-                  <Legend wrapperStyle={{ color: '#4b5563', fontSize: 11 }} />
+                  <Legend wrapperStyle={{ color: '#4b5563', fontSize: 12 }} />
                   <Bar dataKey="Avisado" fill="#0C1539" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Pago" fill="#938F6F" radius={[4, 4, 0, 0]} />
                 </BarChart>
