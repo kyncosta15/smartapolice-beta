@@ -14,7 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
-import html2canvas from 'html2canvas';
+
 import logoSmartControl from '@/assets/smartcontrol-logo-shield.png';
 import {
   PieChart,
@@ -210,19 +210,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     [filteredClaims, funeralStats]
   );
 
-  const chartsRef = useRef<HTMLDivElement>(null);
-
-  const captureCharts = async (): Promise<string | null> => {
-    const el = chartsRef.current;
-    if (!el) return null;
-    try {
-      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, logging: false, useCORS: true });
-      return canvas.toDataURL('image/png', 1.0);
-    } catch {
-      return null;
-    }
-  };
-
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
 
 
@@ -324,26 +311,8 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       sy += 20;
     });
 
-    // Indicadores visuais (gráficos) — logo após o resumo
+    // Tabela de movimentações — logo após o resumo
     let cursorY = Math.max(sy + 18, y + 60);
-    const chartsImg = await captureCharts();
-    if (chartsImg) {
-      doc.setDrawColor(225);
-      doc.line(M, cursorY - 16, pageWidth - M, cursorY - 16);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(ink);
-      doc.text('Indicadores visuais', M, cursorY);
-
-      const props = doc.getImageProperties(chartsImg);
-      const maxW = pageWidth - M * 2;
-      const maxH = pageHeight - cursorY - 120;
-      const ratio = Math.min(maxW / props.width, maxH / props.height);
-      const imgW = props.width * ratio;
-      const imgH = props.height * ratio;
-      doc.addImage(chartsImg, 'PNG', M, cursorY + 12, imgW, imgH);
-      cursorY = cursorY + 12 + imgH + 40;
-    }
 
     if (cursorY > pageHeight - 200) {
       doc.addPage();
@@ -539,7 +508,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         </CardHeader>
         <CardContent>
           <div
-            ref={chartsRef}
             className="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-md p-4"
             style={{ backgroundColor: '#ffffff', color: '#1a1a1a' }}
           >
