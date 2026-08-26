@@ -247,8 +247,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       img.src = logoSmartControl;
     });
 
-  const exportPDF = async () => {
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+  const exportPDF = async (orientation: 'portrait' | 'landscape' = 'portrait') => {
+    const doc = new jsPDF({ orientation, unit: 'pt', format: 'a4' });
+
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
     const M = 48; // margem
