@@ -324,26 +324,8 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       sy += 20;
     });
 
-    // Indicadores visuais (gráficos) — logo após o resumo
+    // Tabela de movimentações — logo após o resumo
     let cursorY = Math.max(sy + 18, y + 60);
-    const chartsImg = await captureCharts();
-    if (chartsImg) {
-      doc.setDrawColor(225);
-      doc.line(M, cursorY - 16, pageWidth - M, cursorY - 16);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(ink);
-      doc.text('Indicadores visuais', M, cursorY);
-
-      const props = doc.getImageProperties(chartsImg);
-      const maxW = pageWidth - M * 2;
-      const maxH = pageHeight - cursorY - 120;
-      const ratio = Math.min(maxW / props.width, maxH / props.height);
-      const imgW = props.width * ratio;
-      const imgH = props.height * ratio;
-      doc.addImage(chartsImg, 'PNG', M, cursorY + 12, imgW, imgH);
-      cursorY = cursorY + 12 + imgH + 40;
-    }
 
     if (cursorY > pageHeight - 200) {
       doc.addPage();
