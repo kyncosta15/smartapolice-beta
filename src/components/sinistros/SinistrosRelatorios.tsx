@@ -128,6 +128,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         beneficiario: c.beneficiario_nome || c.segurado_nome || '-',
         tipo: c.subtipo || 'Sinistro',
         data: formatDate(c.data_evento || c.created_at),
+        descricao: (c.descricao || '').trim() || '-',
         statusLabel: classify(c).label,
         avisado: Number(c.valor_estimado) || 0,
         pago: Number(c.valor_pago) || 0,
@@ -138,6 +139,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         beneficiario: a.beneficiario_nome || a.segurado_nome || '-',
         tipo: 'Assistência Funeral',
         data: formatDate(a.data_evento || a.created_at),
+        descricao: (a.descricao || '').trim() || '-',
         statusLabel: classify(a as unknown as Claim).label,
         avisado: Number(a.valor_estimado) || 0,
         pago: Number(a.valor_pago) || 0,
@@ -145,6 +147,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     ],
     [filteredClaims, filteredFuneral]
   );
+
 
   const totals = useMemo(() => {
     const avisado = rows.reduce((s, r) => s + r.avisado, 0);
