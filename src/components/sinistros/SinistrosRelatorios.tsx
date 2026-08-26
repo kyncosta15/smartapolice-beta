@@ -359,26 +359,29 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     doc.text('Movimentações', M, tableStart);
 
 
+    const isLandscape = orientation === 'landscape';
     autoTable(doc, {
       startY: tableStart + 12,
       margin: { left: M, right: M, bottom: 70 },
-      head: [['Data', 'Nº / Ticket', 'Beneficiário', 'Tipo', 'Status', 'Avisado', 'Pago']],
-      body: rows.map((r) => [r.data, r.ticket, r.beneficiario, r.tipo, r.statusLabel, formatCurrency(r.avisado), formatCurrency(r.pago)]),
-      foot: [['', `Total (${rows.length})`, '', '', '', formatCurrency(totals.avisado), formatCurrency(totals.pago)]],
+      head: [['Data', 'Nº / Ticket', 'Beneficiário', 'Tipo', 'Descrição', 'Status', 'Avisado', 'Pago']],
+      body: rows.map((r) => [r.data, r.ticket, r.beneficiario, r.tipo, r.descricao, r.statusLabel, formatCurrency(r.avisado), formatCurrency(r.pago)]),
+      foot: [['', `Total (${rows.length})`, '', '', '', '', formatCurrency(totals.avisado), formatCurrency(totals.pago)]],
       theme: 'plain',
-      styles: { fontSize: 8, cellPadding: { top: 6, bottom: 6, left: 2, right: 2 }, textColor: [60, 60, 60] },
-      headStyles: { fontStyle: 'bold', textColor: [26, 26, 26], fontSize: 8, lineWidth: { bottom: 0.5 }, lineColor: [225, 225, 225] },
+      styles: { fontSize: isLandscape ? 8 : 7, cellPadding: { top: 6, bottom: 6, left: 2, right: 2 }, textColor: [60, 60, 60], overflow: 'linebreak' },
+      headStyles: { fontStyle: 'bold', textColor: [26, 26, 26], fontSize: isLandscape ? 8 : 7, lineWidth: { bottom: 0.5 }, lineColor: [225, 225, 225] },
       footStyles: { fontStyle: 'bold', textColor: [26, 26, 26], lineWidth: { top: 0.5 }, lineColor: [225, 225, 225] },
       bodyStyles: { lineWidth: { bottom: 0.3 }, lineColor: [240, 240, 240] },
       columnStyles: {
-        0: { cellWidth: 62 },
-        1: { cellWidth: 74 },
-        3: { cellWidth: 70 },
-        4: { cellWidth: 62 },
-        5: { cellWidth: 62, halign: 'right' },
-        6: { cellWidth: 62, halign: 'right' },
+        0: { cellWidth: 56 },
+        1: { cellWidth: 70 },
+        3: { cellWidth: isLandscape ? 78 : 62 },
+        4: { cellWidth: isLandscape ? 200 : 110 },
+        5: { cellWidth: 58 },
+        6: { cellWidth: 58, halign: 'right' },
+        7: { cellWidth: 58, halign: 'right' },
       },
     });
+
 
 
 
