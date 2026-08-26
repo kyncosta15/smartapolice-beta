@@ -679,7 +679,11 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                       )}
                     </td>
                     <td className="px-4 py-2 whitespace-nowrap">{r.data}</td>
+                    <td className="px-4 py-2 text-muted-foreground max-w-[320px]">
+                      <span className="line-clamp-2" title={r.descricao}>{r.descricao}</span>
+                    </td>
                     <td className="px-4 py-2">
+
                       <Badge variant="outline">{r.statusLabel}</Badge>
                     </td>
                     <td className="px-4 py-2 text-right whitespace-nowrap">{formatCurrency(r.avisado)}</td>
