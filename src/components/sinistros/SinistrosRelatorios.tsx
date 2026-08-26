@@ -417,7 +417,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
         Beneficiário: r.beneficiario,
         Tipo: r.tipo,
         Data: r.data,
+        'Descrição do sinistro': r.descricao,
         Status: r.statusLabel,
+
         'Valor avisado': r.avisado,
         'Valor pago': r.pago,
       }))
