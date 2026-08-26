@@ -210,19 +210,6 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
     [filteredClaims, funeralStats]
   );
 
-  const chartsRef = useRef<HTMLDivElement>(null);
-
-  const captureCharts = async (): Promise<string | null> => {
-    const el = chartsRef.current;
-    if (!el) return null;
-    try {
-      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, logging: false, useCORS: true });
-      return canvas.toDataURL('image/png', 1.0);
-    } catch {
-      return null;
-    }
-  };
-
   const periodoLabel = `${dataInicio ? formatDate(dataInicio) : 'início'} a ${dataFim ? formatDate(dataFim) : 'hoje'}`;
 
 
