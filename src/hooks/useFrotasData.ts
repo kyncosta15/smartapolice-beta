@@ -227,6 +227,9 @@ export function useFrotasData(filters: FrotaFilters) {
 
         const reviewIds = new Set<string>((reviewResult.data || []).map((r: any) => r.vehicle_id));
         setReviewedVehicleIds(reviewIds);
+
+        const endorsementIds = new Set<string>((endorsementResult.data || []).map((r: any) => r.vehicle_id).filter(Boolean));
+        setEndorsementVehicleIds(endorsementIds);
       }
     } catch (err: any) {
       console.error('Erro ao buscar veículos:', err);
