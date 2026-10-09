@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { emptyDraft, normalizeIdentifier, validateDraft } from './endorsements';
-import { readEndorsementCsv } from '../services/endorsementImport';
+import { emptyDraft, normalizeIdentifier, validateDraft } from '../src/types/endorsements';
 
 describe('endorsement confirmation rules', () => {
   test('requires main policy number to match', () => {
