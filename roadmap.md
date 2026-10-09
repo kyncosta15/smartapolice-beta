@@ -1,4 +1,5 @@
 # Endossos e refinamento visual
+- [x] Substituir o escudo pulsante do carregamento inicial pela barra crescente com ícone do sidebar.
 - [x] Classificar propostas/endossos em Endossos e cálculos em Em emissão, preservando a confirmação de cobertura.
 - [x] Corrigir miniaturas para categorias no plural, como Carros e Caminhões.
 - [x] Criar e aplicar miniaturas 3D por categoria (caminhão, carro e moto) nas listas de veículos.
