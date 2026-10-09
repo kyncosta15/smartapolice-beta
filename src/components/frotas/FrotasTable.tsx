@@ -38,6 +38,7 @@ import { formatCurrency } from '@/utils/currencyFormatter';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { VehicleListMobile } from './VehicleListMobile';
+import { VehicleThumbnail } from './VehicleThumbnail';
 import { VehicleReviewIndicator } from './VehicleReviewIndicator';
 import { VehicleAssignmentIndicator } from './VehicleAssignmentIndicator';
 import { VehicleTachographIndicator } from './VehicleTachographIndicator';
@@ -456,7 +457,9 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
                           />
                         </TableCell>
                         <TableCell className="bg-background">
-                          <div className="space-y-1">
+                          <div className="flex items-center gap-3">
+                            <VehicleThumbnail categoria={veiculo.categoria} />
+                            <div className="min-w-0 space-y-1">
                             <div className="font-medium text-foreground">
                               {veiculo.marca} {veiculo.modelo}
                             </div>
@@ -475,6 +478,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
                                 worksiteName={veiculo.current_worksite_name}
                                 worksiteStartDate={veiculo.current_worksite_start_date}
                               />
+                            </div>
                             </div>
                           </div>
                         </TableCell>

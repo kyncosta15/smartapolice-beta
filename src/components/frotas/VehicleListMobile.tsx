@@ -23,6 +23,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { VehicleStatusBadge } from './VehicleStatusBadge';
 import { VehicleTachographIndicator } from './VehicleTachographIndicator';
+import { VehicleThumbnail } from './VehicleThumbnail';
 
 interface VehicleListMobileProps {
   veiculos: FrotaVeiculo[];
@@ -112,7 +113,9 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
         {/* Conteúdo principal */}
         <div className="min-w-0 space-y-2">
           {/* Título e marca */}
-          <div>
+          <div className="flex items-center gap-3">
+            <VehicleThumbnail categoria={veiculo.categoria} />
+            <div className="min-w-0">
             <h3 className="font-medium text-foreground text-sm truncate">
               {veiculo.marca} {veiculo.modelo}
             </h3>
@@ -121,6 +124,7 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
                 {veiculo.ano_modelo}
               </p>
             )}
+            </div>
           </div>
 
           {/* Badges e placa */}

@@ -17,6 +17,7 @@ import { useIsMobile } from '@/hooks/use-mobile'
 import { VehicleActionsV2 } from './VehicleActionsV2'
 import { VehicleDetailsModalV2 } from './VehicleDetailsModalV2'
 import { VehicleListMobile } from './VehicleListMobile'
+import { VehicleThumbnail } from './VehicleThumbnail'
 import { FrotasBulkActions } from './FrotasBulkActions'
 import { VehicleStatusBadge } from './VehicleStatusBadge'
 import { VehicleReviewIndicator } from './VehicleReviewIndicator'
@@ -238,7 +239,9 @@ export function FrotasTableV2({
                           />
                         </TableCell>
                         <TableCell className="bg-inherit">
-                          <div className="space-y-1">
+                          <div className="flex items-center gap-3">
+                            <VehicleThumbnail categoria={veiculo.categoria} />
+                            <div className="min-w-0 space-y-1">
                             <div className="font-medium text-foreground">
                               {veiculo.marca} {veiculo.modelo}
                             </div>
@@ -251,6 +254,7 @@ export function FrotasTableV2({
                               {getCategoriaBadge(veiculo.categoria)}
                               <VehicleReviewIndicator vehicleId={veiculo.id} />
                               <VehicleTachographIndicator vehicleId={veiculo.id} categoria={veiculo.categoria} />
+                            </div>
                             </div>
                           </div>
                         </TableCell>
