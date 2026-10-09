@@ -59,7 +59,8 @@ export async function readEndorsementPdf(file: File, password: string, empresaId
   let runId: string | null = null;
   const analyze = async (textContent: string, images: string[]) => {
     const headers: Record<string, string> = { 'Content-Type': 'application/json', Authorization: `Bearer ${session.session?.access_token}`, apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY };
-    if (runId) headers['X-Lovable-AIG-Run-ID'] = runId;
+    // Custom headers trigger a CORS preflight the function does not allow; keep requests simple.
+    void runId;
     const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/extract-fleet-endorsement`, { method: 'POST', headers, body: JSON.stringify({ empresaId, policyId, text: textContent, images }) });
     runId = response.headers.get('X-Lovable-AIG-Run-ID') || runId;
     if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || body.message || `Falha na análise (${response.status}).`); }
