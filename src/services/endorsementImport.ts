@@ -62,6 +62,7 @@ export async function readEndorsementPdf(file: File, password: string, empresaId
     if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || body.message || `Falha na análise (${response.status}).`); }
     const result = await response.text();
     let parsed; try { parsed = JSON.parse(result); } catch { throw new Error('A análise não foi concluída. Nenhum dado foi salvo.'); }
+    if (parsed && typeof parsed.error === 'string') throw new Error(parsed.error);
     parts.push(endorsementSchema.parse(parsed));
   };
   try {

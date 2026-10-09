@@ -34,13 +34,19 @@ Deno.serve(async req => {
     const provider = createOpenAI({ baseURL:'https://ai.gateway.lovable.dev/v1', apiKey, headers:{ 'Lovable-API-Key': apiKey, 'X-Lovable-AIG-SDK':'vercel-ai-sdk' }, fetch: run.fetch });
     const messages: ModelMessage[] = [{ role:'user', content:[{ type:'text',text:body.text || 'Leia a página do endosso.' },...body.images.map(image => ({ type:'image' as const,image }))] }];
     const result = streamText({ model:provider.responses('openai/gpt-6-astra'), system:instructions, messages, output:Output.object({ schema }), maxRetries:0, providerOptions:{ openai:{ forceReasoning:true, reasoningEffort:'low', reasoningSummary:'auto', store:false, include:['reasoning.encrypted_content'] } } });
+    const iterator = result.fullStream[Symbol.asyncIterator]();
+    const first = await iterator.next();
+    if (!first.done && first.value.type === 'error') throw first.value.error;
     // Keep the HTTP stream alive while consuming SDK events, then send validated output.
     const encoder = new TextEncoder();
     const bodyStream = new ReadableStream({ async start(controller) {
       try {
-        for await (const part of result.fullStream) {
+        let event = first;
+        while (!event.done) {
+          const part = event.value;
           if (part.type === 'error') throw part.error;
           controller.enqueue(encoder.encode(' '));
+          event = await iterator.next();
         }
         let output;
         try { output = await result.output; }
