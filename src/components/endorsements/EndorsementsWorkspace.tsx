@@ -23,12 +23,18 @@ export function EndorsementsWorkspace({ policyId }: { policyId?: string }) {
     const {data,error} = await supabase.rpc('endorsement_policy_options',{p_empresa_id:activeEmpresaId}); if(error) throw error; return (data || []) as PolicyOption[];
   }});
   const records = useQuery({ queryKey:['fleet-endorsements',activeEmpresaId,policyId],enabled:Boolean(activeEmpresaId),staleTime:300000,refetchOnWindowFocus:false,queryFn:async () => {
+    const vehicles = []; let vehicleOffset=0;
+    while(activeEmpresaId) {
+      const {data,error}=await supabase.from('fleet_endorsement_vehicles').select('*').eq('empresa_id',activeEmpresaId).order('id').range(vehicleOffset,vehicleOffset+499);
+      if(error) throw error; vehicles.push(...(data||[]));
+      if(!data||data.length<500) break; vehicleOffset+=500;
+    }
     const all = []; let offset=0;
     while (activeEmpresaId) {
-      let query = supabase.from('fleet_endorsements').select('*, fleet_endorsement_vehicles(*), policy_documents(nome_arquivo, storage_path)').eq('empresa_id',activeEmpresaId).order('created_at',{ascending:false});
+      let query = supabase.from('fleet_endorsements').select('*, policy_documents(nome_arquivo, storage_path)').eq('empresa_id',activeEmpresaId).order('created_at',{ascending:false});
       if(policyId) query=query.eq('policy_id',policyId);
       const {data,error}=await query.range(offset,offset+499); if(error) throw error;
-      all.push(...(data || [])); if(!data || data.length<500) break; offset+=500;
+      all.push(...(data || []).map(e => ({...e,fleet_endorsement_vehicles:vehicles.filter(v=>v.endorsement_id===e.id)}))); if(!data || data.length<500) break; offset+=500;
     }
     return all;
   }});

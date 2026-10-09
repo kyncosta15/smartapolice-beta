@@ -1,6 +1,8 @@
 # Endossos e refinamento visual
-- [ ] Integrar abas de endossos em Apólices e Gestão de Frotas.
-- [ ] Importar PDF/CSV com vínculo obrigatório, extração e conferência editável.
-- [ ] Confirmar gravação atômica, inclusões/exclusões históricas e documentos privados.
-- [ ] Refinar tokens visuais e integrar ícones Iconly conforme disponibilidade/licença.
-- [ ] Verificar regras, importação e navegação; registrar limitações reais.
+- [x] Integrar abas compartilhadas de endossos em Apólices e Gestão de Frotas.
+- [x] Implementar PDF/CSV com vínculo obrigatório, extração e conferência editável.
+- [x] Implementar confirmação atômica, inclusões/exclusões históricas e documentos privados.
+- [x] Refinar botões/abas e iniciar Iconly na navegação principal e no módulo.
+- [x] Testar validações e extração real com documento fictício; tela pública sem erros.
+- [ ] Validar importação e navegação autenticadas — Supabase externo não disponibiliza sessão de teste.
+- [ ] Concluir substituição sistêmica por Iconly Pro — depende dos arquivos/licença comercial do usuário.
