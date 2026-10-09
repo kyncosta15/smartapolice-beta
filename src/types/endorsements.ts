@@ -8,15 +8,27 @@ export const installmentSchema = z.object({ numero: z.number().nullable(), valor
 export const endorsementSchema = z.object({
   numero: z.string().nullable(), numero_apolice: z.string().nullable(), seguradora: z.string().nullable(),
   status: z.enum(['em_emissao', 'emitido']), tipo: z.string().nullable(), emissao: z.string().nullable(),
+  document_kind: z.enum(['proposta', 'endosso', 'calculo']).nullable().default(null),
   inicio_vigencia: z.string().nullable(), valor: z.number().nullable(), observacoes: z.string().nullable(),
   veiculos: z.array(vehicleSchema), parcelas: z.array(installmentSchema), alertas: z.array(z.string()),
 });
 export type EndorsementDraft = z.infer<typeof endorsementSchema>;
 export type EndorsementVehicle = z.infer<typeof vehicleSchema>;
-export const emptyDraft = (): EndorsementDraft => ({ numero: null, numero_apolice: null, seguradora: null, status: 'em_emissao', tipo: null, emissao: null, inicio_vigencia: null, valor: null, observacoes: null, veiculos: [], parcelas: [], alertas: [] });
+export const emptyDraft = (): EndorsementDraft => ({ numero: null, numero_apolice: null, seguradora: null, status: 'em_emissao', document_kind: null, tipo: null, emissao: null, inicio_vigencia: null, valor: null, observacoes: null, veiculos: [], parcelas: [], alertas: [] });
+export function endorsementClassification(record: { document_kind?: string | null; status: string; tipo?: string | null; policy_documents?: { nome_arquivo: string } | null }): 'endossos' | 'em_emissao' {
+  const kind = record.document_kind;
+  if (kind === 'proposta' || kind === 'endosso') return 'endossos';
+  if (kind === 'calculo') return 'em_emissao';
+  const hint = [record.tipo, record.policy_documents?.nome_arquivo].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/\bcalculo\b/.test(hint)) return 'em_emissao';
+  if (/\b(proposta|endosso)\b/.test(hint)) return 'endossos';
+  return record.status === 'emitido' ? 'endossos' : 'em_emissao';
+}
 export const normalizeIdentifier = (value: string | null) => (value || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
 export function validateDraft(draft: EndorsementDraft, policyNumber: string | null): string[] {
   const errors: string[] = [];
+  if (draft.document_kind === null) errors.push('Informe o tipo de documento.');
+  if (draft.document_kind !== 'endosso' && draft.status === 'emitido') errors.push('Somente um endosso oficial pode confirmar emissão.');
   if (!draft.numero?.trim()) errors.push('Informe o número do endosso.');
   if (draft.numero_apolice && normalizeIdentifier(draft.numero_apolice) !== normalizeIdentifier(policyNumber)) errors.push('O número da apólice diverge da apólice selecionada.');
   const plates = new Set<string>(), chassis = new Set<string>();
