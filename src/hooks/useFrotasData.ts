@@ -104,6 +104,7 @@ export interface FrotaFilters {
   quitado?: string;
   banco?: string;
   revisao?: string;
+  origem?: string[]; // 'apolice' | 'endosso'
 }
 
 export interface FrotaKPIs {
@@ -127,6 +128,7 @@ export function useFrotasData(filters: FrotaFilters) {
   const [allVeiculos, setAllVeiculos] = useState<FrotaVeiculo[]>([]);
   const [financeMap, setFinanceMap] = useState<Record<string, { status: string; bank_name: string | null }>>({});
   const [reviewedVehicleIds, setReviewedVehicleIds] = useState<Set<string>>(new Set());
+  const [endorsementVehicleIds, setEndorsementVehicleIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const hasFetchedRef = useRef(false);
@@ -200,7 +202,7 @@ export function useFrotasData(filters: FrotaFilters) {
 
       // Load finance data for filtering
       if (empresaId) {
-        const [financeResult, reviewResult] = await Promise.all([
+        const [financeResult, reviewResult, endorsementResult] = await Promise.all([
           supabase
             .from('vehicle_finance')
             .select('vehicle_id, status, bank_name')
@@ -209,7 +211,12 @@ export function useFrotasData(filters: FrotaFilters) {
             .from('vehicle_reviews')
             .select('vehicle_id')
             .eq('empresa_id', empresaId)
-            .eq('realizada', true)
+            .eq('realizada', true),
+          (supabase as any)
+            .from('fleet_endorsement_vehicles')
+            .select('vehicle_id')
+            .eq('empresa_id', empresaId)
+            .not('vehicle_id', 'is', null)
         ]);
 
         const map: Record<string, { status: string; bank_name: string | null }> = {};
@@ -220,6 +227,9 @@ export function useFrotasData(filters: FrotaFilters) {
 
         const reviewIds = new Set<string>((reviewResult.data || []).map((r: any) => r.vehicle_id));
         setReviewedVehicleIds(reviewIds);
+
+        const endorsementIds = new Set<string>((endorsementResult.data || []).map((r: any) => r.vehicle_id).filter(Boolean));
+        setEndorsementVehicleIds(endorsementIds);
       }
     } catch (err: any) {
       console.error('Erro ao buscar veículos:', err);
@@ -327,6 +337,14 @@ export function useFrotasData(filters: FrotaFilters) {
       });
     }
 
+    // Origem filter (apólice x endosso)
+    if (filters.origem && filters.origem.length > 0) {
+      result = result.filter(v => {
+        const fromEndorsement = endorsementVehicleIds.has(v.id);
+        return filters.origem!.includes(fromEndorsement ? 'endosso' : 'apolice');
+      });
+    }
+
     // Sorting
     if (filters.ordenacao && filters.ordenacao !== 'padrao') {
       result = [...result].sort((a, b) => {
@@ -339,7 +357,7 @@ export function useFrotasData(filters: FrotaFilters) {
     }
 
     return result;
-  }, [allVeiculos, financeMap, reviewedVehicleIds, filters.search, filters.categoria, filters.status, filters.marcaModelo, filters.modelo, filters.quitado, filters.banco, filters.revisao, filters.ordenacao]);
+  }, [allVeiculos, financeMap, reviewedVehicleIds, endorsementVehicleIds, filters.search, filters.categoria, filters.status, filters.marcaModelo, filters.modelo, filters.quitado, filters.banco, filters.revisao, filters.origem, filters.ordenacao]);
 
   // KPIs based on all vehicles (unfiltered)
   const kpis = useMemo((): FrotaKPIs => {

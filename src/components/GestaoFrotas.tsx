@@ -63,6 +63,7 @@ export interface FrotaFilters {
   quitado?: string; // 'sim' | 'nao' | undefined
   banco?: string;
   revisao?: string; // 'com_revisao' | 'sem_revisao' | undefined
+  origem?: string[]; // 'apolice' | 'endosso'
 }
 
 export function GestaoFrotas() {

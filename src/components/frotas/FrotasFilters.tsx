@@ -14,7 +14,8 @@ import {
   Wrench,
   ArrowUpAZ,
   Landmark,
-  CheckCircle2
+  CheckCircle2,
+  FileText
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -56,12 +57,17 @@ const statusOptions = [
   { value: 'sem_seguro', label: 'Sem Seguro' },
 ];
 
+const origemOptions = [
+  { value: 'apolice', label: 'Apólice' },
+  { value: 'endosso', label: 'Endosso' },
+];
+
 export function FrotasFilters({ filters, onFilterChange, loading, searchLoading = false }: FrotasFiltersProps) {
   const [marcaOptions, setMarcaOptions] = useState<{ value: string; label: string }[]>([]);
   const [modeloOptions, setModeloOptions] = useState<{ value: string; label: string; marca: string }[]>([]);
   const [bancoOptions, setBancoOptions] = useState<string[]>([]);
-  const hasActiveFilters = filters.categoria.length > 0 || filters.status.length > 0 || filters.search.length > 0 || filters.marcaModelo.length > 0 || (filters.modelo?.length || 0) > 0 || !!filters.quitado || !!filters.banco || !!filters.revisao;
-  const totalActiveFilters = filters.categoria.length + filters.status.length + filters.marcaModelo.length + (filters.modelo?.length || 0) + (filters.quitado ? 1 : 0) + (filters.banco ? 1 : 0) + (filters.revisao ? 1 : 0);
+  const hasActiveFilters = filters.categoria.length > 0 || filters.status.length > 0 || filters.search.length > 0 || filters.marcaModelo.length > 0 || (filters.modelo?.length || 0) > 0 || !!filters.quitado || !!filters.banco || !!filters.revisao || (filters.origem?.length || 0) > 0;
+  const totalActiveFilters = filters.categoria.length + filters.status.length + filters.marcaModelo.length + (filters.modelo?.length || 0) + (filters.quitado ? 1 : 0) + (filters.banco ? 1 : 0) + (filters.revisao ? 1 : 0) + (filters.origem?.length || 0);
 
   // Hook para correção automática de status
   const { 
@@ -132,6 +138,7 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
       quitado: undefined,
       revisao: undefined,
       banco: undefined,
+      origem: [],
     });
   };
 
@@ -153,6 +160,18 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
       : filters.status.filter(s => s !== status);
     
     onFilterChange({ status: newStatus });
+  };
+
+  const handleOrigemChange = (origem: string, checked: boolean) => {
+    const current = filters.origem || [];
+    const newOrigem = checked
+      ? [...current, origem]
+      : current.filter(o => o !== origem);
+    onFilterChange({ origem: newOrigem });
+  };
+
+  const removeOrigemFilter = (origem: string) => {
+    onFilterChange({ origem: (filters.origem || []).filter(o => o !== origem) });
   };
 
   const handleMarcaChange = (marca: string, checked: boolean) => {
@@ -307,6 +326,24 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
                   {option.label}
                 </DropdownMenuCheckboxItem>
               ))}
+
+              <DropdownMenuSeparator />
+
+              {/* Origem Section */}
+              <DropdownMenuLabel className="flex items-center gap-2">
+                <FileText className="h-4 w-4" />
+                Origem do Veículo
+              </DropdownMenuLabel>
+              {origemOptions.map((option) => (
+                <DropdownMenuCheckboxItem
+                  key={option.value}
+                  checked={(filters.origem || []).includes(option.value)}
+                  onCheckedChange={(checked) => handleOrigemChange(option.value, checked)}
+                >
+                  {option.label}
+                </DropdownMenuCheckboxItem>
+              ))}
+
               
               {marcaOptions.length > 0 && (
                 <>
@@ -479,6 +516,27 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
                   onClick={() => removeStatusFilter(status)}
                   className="ml-1 hover:bg-muted rounded-full p-0.5"
                   aria-label={`Remover filtro ${option?.label || status}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            );
+          })}
+
+          {(filters.origem || []).map((origem) => {
+            const option = origemOptions.find(opt => opt.value === origem);
+            return (
+              <Badge
+                key={origem}
+                variant="secondary"
+                className="flex items-center gap-1 px-2 py-1"
+              >
+                <FileText className="h-3 w-3" />
+                {option?.label || origem}
+                <button
+                  onClick={() => removeOrigemFilter(origem)}
+                  className="ml-1 hover:bg-muted rounded-full p-0.5"
+                  aria-label={`Remover filtro ${option?.label || origem}`}
                 >
                   <X className="h-3 w-3" />
                 </button>
