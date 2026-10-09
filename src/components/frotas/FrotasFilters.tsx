@@ -14,7 +14,8 @@ import {
   Wrench,
   ArrowUpAZ,
   Landmark,
-  CheckCircle2
+  CheckCircle2,
+  FileText
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -54,6 +55,11 @@ const categoriaOptions = [
 const statusOptions = [
   { value: 'segurado', label: 'Segurado' },
   { value: 'sem_seguro', label: 'Sem Seguro' },
+];
+
+const origemOptions = [
+  { value: 'apolice', label: 'Apólice' },
+  { value: 'endosso', label: 'Endosso' },
 ];
 
 export function FrotasFilters({ filters, onFilterChange, loading, searchLoading = false }: FrotasFiltersProps) {
