@@ -326,6 +326,24 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
                   {option.label}
                 </DropdownMenuCheckboxItem>
               ))}
+
+              <DropdownMenuSeparator />
+
+              {/* Origem Section */}
+              <DropdownMenuLabel className="flex items-center gap-2">
+                <FileText className="h-4 w-4" />
+                Origem do Veículo
+              </DropdownMenuLabel>
+              {origemOptions.map((option) => (
+                <DropdownMenuCheckboxItem
+                  key={option.value}
+                  checked={(filters.origem || []).includes(option.value)}
+                  onCheckedChange={(checked) => handleOrigemChange(option.value, checked)}
+                >
+                  {option.label}
+                </DropdownMenuCheckboxItem>
+              ))}
+
               
               {marcaOptions.length > 0 && (
                 <>
