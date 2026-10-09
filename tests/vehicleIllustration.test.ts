@@ -8,6 +8,8 @@ describe('vehicle category selection', () => {
   });
   test('carro and passeio select car', () => {
     expect(getVehicleIllustrationKind('carro')).toBe('car');
+    expect(getVehicleIllustrationKind('Carros')).toBe('car');
+    expect(getVehicleIllustrationKind('Caminhões')).toBe('truck');
     expect(getVehicleIllustrationKind('passeio')).toBe('car');
   });
   test('moto selects motorcycle', () => {

@@ -30,6 +30,9 @@ export async function readEndorsementCsv(file: File): Promise<EndorsementDraft> 
   draft.valor = number(first.valor_total ?? first.valor_endosso);
   draft.observacoes = text(first.observacoes);
   draft.status = key(String(first.status || '')) === 'emitido' ? 'emitido' : 'em_emissao';
+  const documentKind = key(String(first.tipo_documento ?? first.document_kind ?? ''));
+  draft.document_kind = ['proposta', 'endosso', 'calculo'].includes(documentKind) ? documentKind as 'proposta' | 'endosso' | 'calculo' : null;
+  if (draft.document_kind === 'proposta' || draft.document_kind === 'calculo') draft.status = 'em_emissao';
   for (const row of rows) {
     if (text(row.numero_endosso ?? row.endosso) && text(row.numero_endosso ?? row.endosso) !== draft.numero) throw new Error('Importe apenas um endosso por arquivo.');
     if (text(row.numero_apolice ?? row.apolice) && text(row.numero_apolice ?? row.apolice) !== draft.numero_apolice) throw new Error('O CSV contém apólices diferentes.');
@@ -97,6 +100,10 @@ export async function readEndorsementPdf(file: File, password: string, empresaId
     if (new Set(values).size > 1 && field !== 'observacoes') merged.alertas.push(`Dados divergentes em ${field}: confira todas as páginas.`);
   }
   merged.status = parts.some(p => p.status === 'em_emissao') ? 'em_emissao' : 'emitido';
+  const kinds = parts.map(p => p.document_kind).filter(k => k !== null);
+  merged.document_kind = kinds.includes('calculo') ? 'calculo' : kinds.includes('proposta') ? 'proposta' : kinds.includes('endosso') ? 'endosso' : null;
+  if (merged.document_kind !== 'endosso') merged.status = 'em_emissao';
+  if (new Set(kinds).size > 1) merged.alertas.push('Tipos de documento divergentes entre páginas: confira a classificação.');
   merged.veiculos = parts.flatMap(p => p.veiculos);
   merged.parcelas = parts.flatMap(p => p.parcelas);
   merged.alertas.push(...parts.flatMap(p => p.alertas));
