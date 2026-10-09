@@ -1688,6 +1688,7 @@ export type Database = {
         Row: {
           created_at: string
           document_id: string
+          document_kind: string | null
           emissao: string | null
           empresa_id: string
           file_hash: string
@@ -1707,6 +1708,7 @@ export type Database = {
         Insert: {
           created_at?: string
           document_id: string
+          document_kind?: string | null
           emissao?: string | null
           empresa_id: string
           file_hash: string
@@ -1726,6 +1728,7 @@ export type Database = {
         Update: {
           created_at?: string
           document_id?: string
+          document_kind?: string | null
           emissao?: string | null
           empresa_id?: string
           file_hash?: string
