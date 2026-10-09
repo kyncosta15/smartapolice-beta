@@ -162,6 +162,18 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
     onFilterChange({ status: newStatus });
   };
 
+  const handleOrigemChange = (origem: string, checked: boolean) => {
+    const current = filters.origem || [];
+    const newOrigem = checked
+      ? [...current, origem]
+      : current.filter(o => o !== origem);
+    onFilterChange({ origem: newOrigem });
+  };
+
+  const removeOrigemFilter = (origem: string) => {
+    onFilterChange({ origem: (filters.origem || []).filter(o => o !== origem) });
+  };
+
   const handleMarcaChange = (marca: string, checked: boolean) => {
     const newMarcas = checked
       ? [...filters.marcaModelo, marca]
