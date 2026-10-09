@@ -48,6 +48,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { VehicleStatusBadge } from './VehicleStatusBadge';
 import { useVehicleTickets } from '@/hooks/useVehicleTickets';
 import { FleetIndicatorsProvider } from '@/contexts/FleetIndicatorsContext';
+import { VehicleOriginProvider, VehicleOriginBadge } from './VehicleOriginBadge';
 
 interface FrotasTableProps {
   veiculos: FrotaVeiculo[];
@@ -378,6 +379,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
   }
 
   const tableContent = (
+    <VehicleOriginProvider>
     <FleetIndicatorsProvider vehicles={sortedVeiculos.map(v => ({ id: v.id, categoria: v.categoria }))}>
     <div className="space-y-3 md:space-y-4">
         <FrotasBulkActions
@@ -433,6 +435,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
                         {sortOrder === 'desc' && <ArrowDown className="ml-2 h-4 w-4" />}
                       </Button>
                     </TableHead>
+                    <TableHead className="min-w-[100px] bg-background" scope="col">Origem</TableHead>
                     <TableHead className="min-w-[150px] bg-background" scope="col">Proprietário</TableHead>
                     <TableHead className="min-w-[120px] bg-background" scope="col">Status Seguro</TableHead>
                      <TableHead className="w-[120px] min-w-[120px] bg-background text-right sticky right-0 bg-background border-l shadow-sm" scope="col">Ações</TableHead>
@@ -495,6 +498,10 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
                         </TableCell>
 
                         <TableCell className="bg-background">
+                          <VehicleOriginBadge vehicleId={veiculo.id} />
+                        </TableCell>
+
+                        <TableCell className="bg-background">
                           <div className="space-y-1">
                             {veiculo.proprietario_nome && (
                               <div className="font-medium text-foreground">
@@ -542,6 +549,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
       </div>
     </div>
     </FleetIndicatorsProvider>
+    </VehicleOriginProvider>
   );
 
   if (hideHeader) {
