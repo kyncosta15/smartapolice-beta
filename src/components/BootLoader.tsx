@@ -1,6 +1,24 @@
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { cn } from '@/lib/utils';
 
+/**
+ * Barra que cresce de ~3% a ~93% enquanto o app termina de bootar.
+ * Substitui os antigos spinners/pontos pulantes nas telas de carregamento.
+ */
+export function BootProgressBar({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn('h-1 w-64 max-w-full overflow-hidden rounded-full bg-muted', className)}
+      role="progressbar"
+      aria-label="Carregando"
+    >
+      <div className="boot-bar-fill h-full rounded-full bg-primary">
+        <div className="boot-bar-sheen h-full w-1/3 bg-primary-foreground/30" />
+      </div>
+    </div>
+  );
+}
+
 interface BootLoaderProps {
   label?: string;
   hint?: string;
@@ -10,8 +28,8 @@ interface BootLoaderProps {
 
 /**
  * Tela de carregamento inicial.
- * Substitui o antigo escudo pulsante: usa o ícone "home" do sidebar e uma
- * barra que cresce de 0 a ~93% enquanto o app termina de bootar.
+ * Substitui o antigo escudo pulsante: usa o ícone "home" do sidebar e a
+ * barra crescente (BootProgressBar).
  */
 export function BootLoader({
   label = 'Carregando',
@@ -43,17 +61,7 @@ export function BootLoader({
         </div>
       </div>
 
-      <div className="w-64 max-w-full">
-        <div
-          className="h-1 w-full overflow-hidden rounded-full bg-muted"
-          role="progressbar"
-          aria-label={label}
-        >
-          <div className="boot-bar-fill h-full rounded-full bg-primary">
-            <div className="boot-bar-sheen h-full w-1/3 bg-primary-foreground/30" />
-          </div>
-        </div>
-      </div>
+      <BootProgressBar />
 
       <div className="space-y-1 text-center">
         <p className="text-sm font-medium text-foreground">{label}</p>
