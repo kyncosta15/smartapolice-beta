@@ -25,12 +25,11 @@ export function endorsementClassification(record: { document_kind?: string | nul
   return record.status === 'emitido' ? 'endossos' : 'em_emissao';
 }
 export const normalizeIdentifier = (value: string | null) => (value || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-export function validateDraft(draft: EndorsementDraft, policyNumber: string | null): string[] {
+export function validateDraft(draft: EndorsementDraft, _policyNumber: string | null): string[] {
   const errors: string[] = [];
   if (draft.document_kind === null) errors.push('Informe o tipo de documento.');
   if (draft.document_kind !== 'endosso' && draft.status === 'emitido') errors.push('Somente um endosso oficial pode confirmar emissão.');
   if (!draft.numero?.trim()) errors.push('Informe o número do endosso.');
-  if (draft.numero_apolice && normalizeIdentifier(draft.numero_apolice) !== normalizeIdentifier(policyNumber)) errors.push('O número da apólice diverge da apólice selecionada.');
   const plates = new Set<string>(), chassis = new Set<string>();
   draft.veiculos.forEach((v, index) => {
     const plate = normalizeIdentifier(v.placa), chassi = normalizeIdentifier(v.chassi);
