@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useTenant } from '@/contexts/TenantContext';
 import { useToast } from '@/hooks/use-toast';
 import { readEndorsementCsv, readEndorsementPdf } from '@/services/endorsementImport';
-import { validateDraft, type EndorsementDraft, type EndorsementVehicle } from '@/types/endorsements';
+import { endorsementClassification, validateDraft, type EndorsementDraft, type EndorsementVehicle } from '@/types/endorsements';
 
 export type PolicyOption = { id: string; numero_apolice: string | null; segurado: string | null; seguradora: string | null };
 export function EndorsementImportDialog({ policies, initialPolicyId, onClose }: { policies: PolicyOption[]; initialPolicyId?: string; onClose: () => void }) {
@@ -52,7 +52,7 @@ export function EndorsementImportDialog({ policies, initialPolicyId, onClose }: 
       await cache.invalidateQueries({ queryKey:['fleet-endorsements'] });
       await cache.invalidateQueries({ queryKey:['endorsement-policy-options'] });
       window.dispatchEvent(new Event('frota-data-updated'));
-      toast({ title:'Endosso importado',description:draft.status === 'emitido' ? 'Alterações confirmadas na frota.' : 'Registrado em emissão, sem alterar a cobertura.' });
+      toast({ title:'Endosso importado',description:draft.status === 'emitido' ? 'Alterações confirmadas na frota.' : endorsementClassification(draft) === 'endossos' ? 'Registrado em Endossos, sem confirmar cobertura.' : 'Registrado em emissão, sem alterar a cobertura.' });
       onClose();
     } catch (e) {
       if (uploadedPath) await supabase.storage.from('pdfs').remove([uploadedPath]);
@@ -67,7 +67,7 @@ export function EndorsementImportDialog({ policies, initialPolicyId, onClose }: 
       <div className="space-y-2"><Label htmlFor="endorsement-file">Documento PDF ou CSV</Label><Input id="endorsement-file" type="file" accept=".pdf,.csv" disabled={!policyId || busy} onChange={e => { setFile(e.target.files?.[0] || null); setError(''); }} /></div>
       <div className="space-y-2"><Label htmlFor="endorsement-password">Senha do PDF, se houver</Label><Input id="endorsement-password" type="password" autoComplete="off" value={password} disabled={busy} onChange={e => setPassword(e.target.value)} /></div>
     </div> : <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">{field('Número do endosso','numero')}{field('Número da apólice','numero_apolice')}{field('Seguradora','seguradora')}{field('Emissão','emissao','date')}{field('Início de vigência','inicio_vigencia','date')}{field('Valor total (R$)','valor','number')}{field('Tipo / motivo','tipo')}<div className="space-y-1.5"><Label>Situação</Label><Select value={draft.status} onValueChange={v => update('status',v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="em_emissao">Em emissão</SelectItem><SelectItem value="emitido">Emitido</SelectItem></SelectContent></Select></div></div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">{field('Número do endosso','numero')}{field('Número da apólice','numero_apolice')}{field('Seguradora','seguradora')}{field('Emissão','emissao','date')}{field('Início de vigência','inicio_vigencia','date')}{field('Valor total (R$)','valor','number')}{field('Tipo / motivo','tipo')}<div className="space-y-1.5"><Label>Tipo de documento</Label><Select value={draft.document_kind || ''} onValueChange={v => setDraft(d => d ? {...d, document_kind: v as 'proposta' | 'endosso' | 'calculo', status: v === 'endosso' ? d.status : 'em_emissao'} : d)}><SelectTrigger><SelectValue placeholder="Selecionar tipo" /></SelectTrigger><SelectContent><SelectItem value="proposta">Proposta</SelectItem><SelectItem value="endosso">Endosso</SelectItem><SelectItem value="calculo">Cálculo</SelectItem></SelectContent></Select></div><div className="space-y-1.5"><Label>Classificação</Label><p className="text-sm py-2">{endorsementClassification(draft) === 'endossos' ? 'Endossos' : 'Em emissão'}</p></div><div className="space-y-1.5"><Label>Emissão confirmada</Label><Select disabled={draft.document_kind !== 'endosso'} value={draft.status} onValueChange={v => update('status',v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="em_emissao">Não confirmada</SelectItem><SelectItem value="emitido">Emitido</SelectItem></SelectContent></Select></div></div>
       <div className="space-y-2"><Label>Observações</Label><Textarea value={draft.observacoes || ''} placeholder="Campo não disponível" onChange={e => update('observacoes',e.target.value || null)} /></div>
       {draft.alertas.length > 0 && <div className="border-l-2 border-destructive pl-3 text-sm space-y-1">{draft.alertas.map((a,i) => <p key={i}>{a}</p>)}</div>}
       <section className="space-y-3"><div className="flex justify-between items-center"><h3 className="font-semibold">Veículos <span className="text-muted-foreground">{draft.veiculos.length}</span></h3><Button variant="outline" size="sm" onClick={() => { update('veiculos',[...draft.veiculos,{acao:'inclusao',placa:null,chassi:null,marca:null,modelo:null,ano_fabricacao:null,ano_modelo:null}]); setVehiclePage(Math.floor(draft.veiculos.length / 20)); }}>Adicionar veículo</Button></div>
