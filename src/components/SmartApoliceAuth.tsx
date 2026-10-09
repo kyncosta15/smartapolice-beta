@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { AuthPage } from '@/components/AuthPage';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Loader2, Check } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
+import { BootProgressBar } from '@/components/BootLoader';
 import { useAuth } from '@/contexts/AuthContext';
 import smartControlShield from '@/assets/smartcontrol-shield.png';
 import { ClientsSocialProof } from '@/components/auth/ClientsSocialProof';
@@ -138,7 +139,7 @@ const SmartApoliceAuthContent = () => {
       {showLoadingOverlay && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card px-8 py-6 shadow-lg">
-            <Loader2 className="h-8 w-8 text-primary animate-spin" />
+            <BootProgressBar />
             <div className="text-center">
               <p className="text-sm font-medium text-foreground">{loadingMessage}</p>
               <p className="text-xs text-muted-foreground mt-1">Aguarde um instante...</p>
