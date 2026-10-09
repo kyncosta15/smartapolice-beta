@@ -61,6 +61,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ChevronDown, FileText as FileTextIcon } from 'lucide-react';
+import { EndorsementsWorkspace } from './endorsements/EndorsementsWorkspace';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { BrandIcon } from '@/components/ui/brand-icon';
 
 // Formatar data ISO p/ pt-BR sem bug de timezone UTC
 const formatDatePtBrSafe = (isoDate?: string | null): string => {
@@ -91,6 +94,7 @@ export function MyPolicies({
   highlightPolicyId = null,
   refreshToken = 0,
 }: MyPoliciesProps) {
+  const [workspaceTab, setWorkspaceTab] = useState('policies');
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [showNewPolicyModal, setShowNewPolicyModal] = useState(false);
@@ -783,8 +787,12 @@ export function MyPolicies({
   );
   const { getDocsForPolicy, downloadAttachedDoc } = usePolicyAttachedDocs(visiblePolicyIds);
 
+  const workspaceNavigation = <Tabs value={workspaceTab} onValueChange={setWorkspaceTab}><TabsList><TabsTrigger value="policies"><BrandIcon name="protection" />Apólices</TabsTrigger><TabsTrigger value="endossos"><BrandIcon name="endorsement" />Endossos</TabsTrigger></TabsList></Tabs>;
+  if (workspaceTab === 'endossos') return <div className="space-y-6">{workspaceNavigation}<EndorsementsWorkspace /></div>;
+
   return (
     <div className="space-y-4 md:space-y-6 p-3 sm:p-4 md:p-0">
+      {workspaceNavigation}
       <div className="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
         {/* Título + Badge */}
         <div className="flex items-center gap-2">
@@ -808,7 +816,7 @@ export function MyPolicies({
           
           <Button
             onClick={() => setShowNewPolicyModal(true)}
-            className="order-1 sm:order-2 gap-1.5 sm:gap-2 h-8 sm:h-10 px-3 sm:px-4 whitespace-nowrap bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-md hover:shadow-lg active:shadow-sm active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 transition-all duration-200 rounded-md font-medium text-xs sm:text-sm"
+            className="order-1 sm:order-2 gap-1.5 sm:gap-2 h-8 sm:h-10 px-3 sm:px-4 whitespace-nowrap text-xs sm:text-sm"
           >
             <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span className="hidden xs:inline">Nova</span>

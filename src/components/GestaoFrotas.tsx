@@ -50,6 +50,8 @@ import { useFrotasData } from '@/hooks/useFrotasData';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { EndorsementsWorkspace } from './endorsements/EndorsementsWorkspace';
+import { BrandIcon } from '@/components/ui/brand-icon';
 
 export interface FrotaFilters {
   search: string;
@@ -198,7 +200,10 @@ export function GestaoFrotas() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col min-h-0">
           <div className="flex-none border-b border-border bg-background">
             <nav className="px-3 sm:px-4 lg:px-6 py-2">
-              <TabsList className="h-11 p-1 bg-muted rounded-lg w-full grid grid-cols-7 gap-0.5">
+              <TabsList className="h-11 p-1 bg-muted rounded-md w-full grid grid-cols-8 gap-0.5">
+                <TabsTrigger value="endossos" title="Endossos" className="gap-1.5 px-2 py-1.5 min-w-0 text-xs sm:text-sm">
+                  <BrandIcon name="endorsement" /><span className="hidden sm:inline truncate">Endossos</span>
+                </TabsTrigger>
                 <TabsTrigger
                   value="frotas"
                   className="flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm whitespace-nowrap min-w-0"
@@ -254,6 +259,9 @@ export function GestaoFrotas() {
 
           {/* Tab Content */}
           <div className="flex-1 min-h-0 bg-muted/30 dark:bg-background">
+            <TabsContent value="endossos" className="p-3 sm:p-4 md:p-6 m-0">
+              <EndorsementsWorkspace />
+            </TabsContent>
             <TabsContent value="frotas" className="h-full flex flex-col min-h-0 m-0">
               {/* KPI Cards - apenas na aba Frotas */}
               <div className="px-3 sm:px-4 lg:px-6 py-3 sm:py-4 md:py-6 border-b border-border bg-muted/30 dark:bg-card/50">
