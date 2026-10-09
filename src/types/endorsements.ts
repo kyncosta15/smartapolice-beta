@@ -15,7 +15,7 @@ export const endorsementSchema = z.object({
 export type EndorsementDraft = z.infer<typeof endorsementSchema>;
 export type EndorsementVehicle = z.infer<typeof vehicleSchema>;
 export const emptyDraft = (): EndorsementDraft => ({ numero: null, numero_apolice: null, seguradora: null, status: 'em_emissao', document_kind: null, tipo: null, emissao: null, inicio_vigencia: null, valor: null, observacoes: null, veiculos: [], parcelas: [], alertas: [] });
-export function endorsementClassification(record: { document_kind?: string | null; status: string; tipo?: string | null; policy_documents?: { nome_arquivo: string } | null }): 'endossos' | 'em_emissao' {
+export function endorsementClassification(record: { document_kind?: string | null; status?: string; tipo?: string | null; policy_documents?: { nome_arquivo: string } | null }): 'endossos' | 'em_emissao' {
   const kind = record.document_kind;
   if (kind === 'proposta' || kind === 'endosso') return 'endossos';
   if (kind === 'calculo') return 'em_emissao';
