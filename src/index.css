@@ -249,6 +249,54 @@
   animation: shimmer-smooth 2s linear infinite;
 }
 
+/* Boot loader: barra crescente usada na tela inicial (AuthContext/Dashboard) */
+@keyframes boot-bar-grow {
+  0% {
+    width: 3%;
+  }
+  18% {
+    width: 26%;
+  }
+  45% {
+    width: 54%;
+  }
+  72% {
+    width: 76%;
+  }
+  100% {
+    width: 93%;
+  }
+}
+
+@keyframes boot-bar-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+.boot-bar-fill {
+  width: 3%;
+  animation: boot-bar-grow 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boot-bar-sheen {
+  animation: boot-bar-sheen 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-bar-fill {
+    width: 93%;
+    animation: none;
+  }
+  .boot-bar-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Enhanced utilities */
 .border-3 {
   border-width: 3px;
