@@ -34,8 +34,27 @@ Deno.serve(async req => {
     const provider = createOpenAI({ baseURL:'https://ai.gateway.lovable.dev/v1', apiKey, headers:{ 'Lovable-API-Key': apiKey, 'X-Lovable-AIG-SDK':'vercel-ai-sdk' }, fetch: run.fetch });
     const messages: ModelMessage[] = [{ role:'user', content:[{ type:'text',text:body.text || 'Leia a página do endosso.' },...body.images.map(image => ({ type:'image' as const,image }))] }];
     const result = streamText({ model:provider.responses('openai/gpt-6-astra'), system:instructions, messages, output:Output.object({ schema }), maxRetries:0, providerOptions:{ openai:{ forceReasoning:true, reasoningEffort:'low', reasoningSummary:'auto', store:false, include:['reasoning.encrypted_content'] } } });
-    // Validate the final structured object; raw generated JSON streams to the caller.
-    const response = await withLovableAiGatewayRunIdHeader(result.toTextStreamResponse(),run,corsHeaders);
+    // Keep the HTTP stream alive while consuming SDK events, then send validated output.
+    const encoder = new TextEncoder();
+    const bodyStream = new ReadableStream({ async start(controller) {
+      try {
+        for await (const part of result.fullStream) {
+          if (part.type === 'error') throw part.error;
+          controller.enqueue(encoder.encode(' '));
+        }
+        let output;
+        try { output = await result.output; }
+        catch (error) {
+          if (!NoObjectGeneratedError.isInstance(error)) throw error;
+          output = schema.parse(JSON.parse(error.text));
+        }
+        controller.enqueue(encoder.encode(JSON.stringify(output)));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Falha ao analisar o documento.';
+        controller.enqueue(encoder.encode(JSON.stringify({error:message})));
+      } finally { controller.close(); }
+    }});
+    const response = await withLovableAiGatewayRunIdHeader(new Response(bodyStream,{headers:{'Content-Type':'application/json'}}),run,corsHeaders);
     return response;
   } catch (error) {
     if (NoObjectGeneratedError.isInstance(error)) return json('Não foi possível concluir a conferência do documento.',422);
