@@ -1,0 +1,5 @@
+ALTER FUNCTION public.endorsement_policy_options(uuid) SECURITY INVOKER;
+ALTER FUNCTION public.confirm_fleet_endorsement(uuid,uuid,jsonb,jsonb) SECURITY INVOKER;
+GRANT INSERT ON public.fleet_endorsements,public.fleet_endorsement_vehicles TO authenticated;
+CREATE POLICY endorsement_company_insert ON public.fleet_endorsements FOR INSERT TO authenticated WITH CHECK(user_id=auth.uid() AND EXISTS(SELECT 1 FROM public.user_memberships m WHERE m.user_id=auth.uid() AND m.empresa_id=fleet_endorsements.empresa_id));
+CREATE POLICY endorsement_vehicle_company_insert ON public.fleet_endorsement_vehicles FOR INSERT TO authenticated WITH CHECK(EXISTS(SELECT 1 FROM public.fleet_endorsements e WHERE e.id=fleet_endorsement_vehicles.endorsement_id AND e.empresa_id=fleet_endorsement_vehicles.empresa_id AND e.user_id=auth.uid()));

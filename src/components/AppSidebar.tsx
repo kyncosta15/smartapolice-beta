@@ -25,6 +25,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -61,6 +62,13 @@ interface NavSection {
   label?: string; // Sem label = sem header de seção (ex: Dashboard)
   items: NavItem[];
 }
+
+const IconlyHome = ({className}:{className?:string}) => <BrandIcon name="home" className={className} />;
+const IconlyDocument = ({className}:{className?:string}) => <BrandIcon name="document" className={className} />;
+const IconlyUpload = ({className}:{className?:string}) => <BrandIcon name="upload" className={className} />;
+const IconlyFleet = ({className}:{className?:string}) => <BrandIcon name="fleet" className={className} />;
+const IconlyFolder = ({className}:{className?:string}) => <BrandIcon name="folder" className={className} />;
+const IconlyChart = ({className}:{className?:string}) => <BrandIcon name="chart" className={className} />;
 
 export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) {
   const { user, profile, logout } = useAuth();
@@ -123,20 +131,20 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
   // ===== Navigation organizada em seções (estilo do print) =====
   const clientSections: NavSection[] = [
     {
-      items: [{ id: 'dashboard', title: 'Dashboard', icon: LayoutDashboard }],
+      items: [{ id: 'dashboard', title: 'Dashboard', icon: IconlyHome }],
     },
     {
       label: 'Apólices',
       items: [
-        { id: 'policies', title: 'Minhas Apólices', icon: FileText },
-        { id: 'upload', title: 'Upload', icon: Upload },
+        { id: 'policies', title: 'Minhas Apólices', icon: IconlyDocument },
+        { id: 'upload', title: 'Upload', icon: IconlyUpload },
       ],
     },
     {
       label: 'Gestão',
       items: [
         { id: 'claims', title: 'Sinistros', icon: AlertTriangle, badge: 'sinistros' },
-        { id: 'frotas', title: 'Gestão de Frotas', icon: Car },
+        { id: 'frotas', title: 'Gestão de Frotas', icon: IconlyFleet },
       ],
     },
     {
@@ -149,9 +157,9 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
     {
       label: 'Conteúdo',
       items: [
-        { id: 'documentos', title: 'Documentos', icon: FolderOpen, badge: 'docs' },
+        { id: 'documentos', title: 'Documentos', icon: IconlyFolder, badge: 'docs' },
         { id: 'contatos', title: 'Contatos', icon: Mail },
-        { id: 'export', title: 'Relatórios', icon: BarChart3 },
+        { id: 'export', title: 'Relatórios', icon: IconlyChart },
         { id: 'smartbeneficios', title: 'SmartBenefícios', icon: Heart },
       ],
     },
@@ -159,13 +167,13 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
 
   const adminSections: NavSection[] = [
     {
-      items: [{ id: 'dashboard', title: 'Dashboard', icon: LayoutDashboard }],
+      items: [{ id: 'dashboard', title: 'Dashboard', icon: IconlyHome }],
     },
     {
       label: 'Apólices',
       items: [
-        { id: 'policies', title: 'Minhas Apólices', icon: FileText },
-        { id: 'upload', title: 'Upload', icon: Upload },
+        { id: 'policies', title: 'Minhas Apólices', icon: IconlyDocument },
+        { id: 'upload', title: 'Upload', icon: IconlyUpload },
       ],
     },
     {
@@ -173,7 +181,7 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
       items: [
         { id: 'users', title: 'Vidas e Beneficiários', icon: Users2 },
         { id: 'claims', title: 'Sinistros', icon: AlertTriangle, badge: 'sinistros' },
-        { id: 'frotas', title: 'Gestão de Frotas', icon: Car },
+        { id: 'frotas', title: 'Gestão de Frotas', icon: IconlyFleet },
         { id: 'aprovacoes', title: 'Aprovações', icon: CheckSquare },
       ],
     },
@@ -246,7 +254,7 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
           {open && (
             <div className="flex items-baseline leading-none">
               <span className="text-lg font-bold tracking-tight text-foreground">Smart</span>
-              <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-[hsl(190,100%,50%)] via-[hsl(220,100%,55%)] to-[hsl(280,100%,55%)] bg-clip-text text-transparent">Control</span>
+              <span className="text-lg font-bold text-primary">Control</span>
             </div>
           )}
         </div>
