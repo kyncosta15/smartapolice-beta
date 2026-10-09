@@ -202,7 +202,7 @@ export function useFrotasData(filters: FrotaFilters) {
 
       // Load finance data for filtering
       if (empresaId) {
-        const [financeResult, reviewResult] = await Promise.all([
+        const [financeResult, reviewResult, endorsementResult] = await Promise.all([
           supabase
             .from('vehicle_finance')
             .select('vehicle_id, status, bank_name')
@@ -211,7 +211,12 @@ export function useFrotasData(filters: FrotaFilters) {
             .from('vehicle_reviews')
             .select('vehicle_id')
             .eq('empresa_id', empresaId)
-            .eq('realizada', true)
+            .eq('realizada', true),
+          (supabase as any)
+            .from('fleet_endorsement_vehicles')
+            .select('vehicle_id')
+            .eq('empresa_id', empresaId)
+            .not('vehicle_id', 'is', null)
         ]);
 
         const map: Record<string, { status: string; bank_name: string | null }> = {};
