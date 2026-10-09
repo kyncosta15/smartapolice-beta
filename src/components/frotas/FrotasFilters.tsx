@@ -523,6 +523,27 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
             );
           })}
 
+          {(filters.origem || []).map((origem) => {
+            const option = origemOptions.find(opt => opt.value === origem);
+            return (
+              <Badge
+                key={origem}
+                variant="secondary"
+                className="flex items-center gap-1 px-2 py-1"
+              >
+                <FileText className="h-3 w-3" />
+                {option?.label || origem}
+                <button
+                  onClick={() => removeOrigemFilter(origem)}
+                  className="ml-1 hover:bg-muted rounded-full p-0.5"
+                  aria-label={`Remover filtro ${option?.label || origem}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            );
+          })}
+
           {filters.marcaModelo.map((marca) => {
             return (
               <Badge 
