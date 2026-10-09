@@ -1621,6 +1621,151 @@ export type Database = {
         }
         Relationships: []
       }
+      fleet_endorsement_vehicles: {
+        Row: {
+          acao: string
+          ano_fabricacao: number | null
+          ano_modelo: number | null
+          chassi: string | null
+          created_at: string
+          empresa_id: string
+          endorsement_id: string
+          id: string
+          marca: string | null
+          modelo: string | null
+          placa: string | null
+          updated_at: string
+          vehicle_id: string | null
+        }
+        Insert: {
+          acao: string
+          ano_fabricacao?: number | null
+          ano_modelo?: number | null
+          chassi?: string | null
+          created_at?: string
+          empresa_id: string
+          endorsement_id: string
+          id?: string
+          marca?: string | null
+          modelo?: string | null
+          placa?: string | null
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Update: {
+          acao?: string
+          ano_fabricacao?: number | null
+          ano_modelo?: number | null
+          chassi?: string | null
+          created_at?: string
+          empresa_id?: string
+          endorsement_id?: string
+          id?: string
+          marca?: string | null
+          modelo?: string | null
+          placa?: string | null
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fleet_endorsement_vehicles_endorsement_id_fkey"
+            columns: ["endorsement_id"]
+            isOneToOne: false
+            referencedRelation: "fleet_endorsements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fleet_endorsement_vehicles_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "frota_veiculos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fleet_endorsements: {
+        Row: {
+          created_at: string
+          document_id: string
+          emissao: string | null
+          empresa_id: string
+          file_hash: string
+          id: string
+          inicio_vigencia: string | null
+          numero: string
+          observacoes: string | null
+          parcelas: Json
+          policy_id: string
+          seguradora: string | null
+          status: string
+          tipo: string | null
+          updated_at: string
+          user_id: string
+          valor: number | null
+        }
+        Insert: {
+          created_at?: string
+          document_id: string
+          emissao?: string | null
+          empresa_id: string
+          file_hash: string
+          id?: string
+          inicio_vigencia?: string | null
+          numero: string
+          observacoes?: string | null
+          parcelas?: Json
+          policy_id: string
+          seguradora?: string | null
+          status: string
+          tipo?: string | null
+          updated_at?: string
+          user_id: string
+          valor?: number | null
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          emissao?: string | null
+          empresa_id?: string
+          file_hash?: string
+          id?: string
+          inicio_vigencia?: string | null
+          numero?: string
+          observacoes?: string | null
+          parcelas?: Json
+          policy_id?: string
+          seguradora?: string | null
+          status?: string
+          tipo?: string | null
+          updated_at?: string
+          user_id?: string
+          valor?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fleet_endorsements_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "policy_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fleet_endorsements_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fleet_endorsements_policy_id_fkey"
+            columns: ["policy_id"]
+            isOneToOne: false
+            referencedRelation: "policies_ui"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fleet_request_documents: {
         Row: {
           created_at: string
@@ -1788,6 +1933,7 @@ export type Database = {
       }
       frota_veiculos: {
         Row: {
+          ano_fabricacao: number | null
           ano_modelo: number | null
           categoria: string | null
           chassi: string | null
@@ -1838,6 +1984,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          ano_fabricacao?: number | null
           ano_modelo?: number | null
           categoria?: string | null
           chassi?: string | null
@@ -1888,6 +2035,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          ano_fabricacao?: number | null
           ano_modelo?: number | null
           categoria?: string | null
           chassi?: string | null
@@ -5007,6 +5155,15 @@ export type Database = {
         Args: { _ip_address: string; _user_id: string }
         Returns: boolean
       }
+      confirm_fleet_endorsement: {
+        Args: {
+          p_data: Json
+          p_document: Json
+          p_empresa_id: string
+          p_policy_id: string
+        }
+        Returns: string
+      }
       current_empresa_id: { Args: never; Returns: string }
       debug_frota_auth: {
         Args: never
@@ -5032,6 +5189,15 @@ export type Database = {
       delete_user_completely: {
         Args: { user_id_param: string }
         Returns: boolean
+      }
+      endorsement_policy_options: {
+        Args: { p_empresa_id: string }
+        Returns: {
+          id: string
+          numero_apolice: string
+          segurado: string
+          seguradora: string
+        }[]
       }
       ensure_default_empresa: { Args: never; Returns: string }
       fix_categoria_outros_to_sem_seguro: {
