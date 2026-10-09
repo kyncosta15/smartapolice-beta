@@ -2,9 +2,13 @@ import { describe, expect, test } from 'bun:test';
 import { emptyDraft, normalizeIdentifier, validateDraft } from '../src/types/endorsements';
 
 describe('endorsement confirmation rules', () => {
-  test('requires main policy number to match', () => {
-    const d = emptyDraft(); d.numero='001'; d.numero_apolice='123';
-    expect(validateDraft(d,'456')).toContain('O número da apólice diverge da apólice selecionada.');
+  test('accepts the selected policy despite a different document policy number', () => {
+    const d = emptyDraft(); d.numero='001'; d.numero_apolice='123'; d.document_kind='endosso';
+    expect(validateDraft(d,'456')).toEqual([]);
+  });
+  test('accepts a missing document policy number when the policy is selected', () => {
+    const d = emptyDraft(); d.numero='001'; d.document_kind='endosso';
+    expect(validateDraft(d,'456')).toEqual([]);
   });
   test('normalizes plate spaces and hyphens', () => { expect(normalizeIdentifier('abc-1d23')).toBe('ABC1D23'); });
   test('rejects duplicate chassis even on distinct plates', () => {
