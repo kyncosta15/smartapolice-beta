@@ -337,6 +337,14 @@ export function useFrotasData(filters: FrotaFilters) {
       });
     }
 
+    // Origem filter (apólice x endosso)
+    if (filters.origem && filters.origem.length > 0) {
+      result = result.filter(v => {
+        const fromEndorsement = endorsementVehicleIds.has(v.id);
+        return filters.origem!.includes(fromEndorsement ? 'endosso' : 'apolice');
+      });
+    }
+
     // Sorting
     if (filters.ordenacao && filters.ordenacao !== 'padrao') {
       result = [...result].sort((a, b) => {
