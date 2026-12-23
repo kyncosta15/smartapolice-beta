@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -267,8 +268,8 @@ export function AssistancesView({
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
-                            <Button variant="ghost" size="sm">
-                              <Eye className="h-4 w-4" />
+                            <Button variant="ghost" size="sm" aria-label="Ver detalhes" title="Ver detalhes">
+                              <BrandIcon name="show" className="size-[18px]" />
                             </Button>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -278,14 +279,14 @@ export function AssistancesView({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem>
-                                  <Eye className="h-4 w-4 mr-2" />
+                                  <BrandIcon name="show" className="mr-2 size-4" />
                                   Ver detalhes
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
                                   onClick={() => handleDeleteAssistance(assistance.id)}
                                   className="text-destructive focus:text-destructive"
                                 >
-                                  <Trash2 className="h-4 w-4 mr-2" />
+                                  <BrandIcon name="delete" className="mr-2 size-4" />
                                   Deletar
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
@@ -316,8 +317,8 @@ export function AssistancesView({
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="sm">
-                            <Eye className="h-4 w-4" />
+                          <Button variant="ghost" size="sm" aria-label="Ver detalhes" title="Ver detalhes">
+                            <BrandIcon name="show" className="size-[18px]" />
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -327,14 +328,14 @@ export function AssistancesView({
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem>
-                                <Eye className="h-4 w-4 mr-2" />
+                                <BrandIcon name="show" className="mr-2 size-4" />
                                 Ver detalhes
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 onClick={() => handleDeleteAssistance(assistance.id)}
                                 className="text-destructive focus:text-destructive"
                               >
-                                <Trash2 className="h-4 w-4 mr-2" />
+                                <BrandIcon name="delete" className="mr-2 size-4" />
                                 Deletar
                               </DropdownMenuItem>
                             </DropdownMenuContent>

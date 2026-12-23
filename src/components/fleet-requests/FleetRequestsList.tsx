@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { 
@@ -247,15 +248,7 @@ export function FleetRequestsList() {
                             onUpdate={() => window.location.reload()}
                           />
                           <FleetRequestUnlockButton request={request} />
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleViewDetails(request)}
-                            className="gap-1"
-                          >
-                            <Eye className="h-4 w-4" />
-                            Ver
-                          </Button>
+                          <IconAction icon="show" label="Ver detalhes da solicitação" onClick={() => handleViewDetails(request)} />
                         </div>
                       </TableCell>
                     </TableRow>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconAction } from '@/components/ui/icon-action';
 import { Download, Eye, Edit, Trash2 } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -90,9 +91,7 @@ export function PolicyViewer({ policies, onPolicySelect, onPolicyEdit, onPolicyD
                   <Button size="sm" onClick={() => handleDownload(policy)}>
                     <Download size={16} /> Baixar
                   </Button>
-                  <Button size="sm" variant="outline" onClick={() => onPolicySelect(policy)}>
-                    <Eye size={16} /> Ver
-                  </Button>
+                  <IconAction icon="show" label="Ver apólice" variant="outline" className="h-9 w-9" onClick={() => onPolicySelect(policy)} />
                   <Button size="sm" variant="outline" onClick={() => { setEditing(policy); setEditOpen(true) }}>
                     <Edit size={16} /> Editar
                   </Button>

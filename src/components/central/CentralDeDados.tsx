@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -325,9 +326,7 @@ export default function CentralDeDados() {
                     <p className="text-sm text-muted-foreground">CNPJ: {item.cnpj}</p>
                   )}
                 </div>
-                <Button variant="outline" size="sm">
-                  Ver detalhes
-                </Button>
+                <IconAction icon="show" label="Ver detalhes" variant="outline" />
               </div>
             </CardContent>
           </Card>
@@ -683,9 +682,7 @@ export default function CentralDeDados() {
                               </p>
                             )}
                           </div>
-                          <Button variant="outline" size="sm">
-                            Ver detalhes
-                          </Button>
+                          <IconAction icon="show" label="Ver detalhes" variant="outline" />
                         </div>
                       </CardContent>
                     </Card>

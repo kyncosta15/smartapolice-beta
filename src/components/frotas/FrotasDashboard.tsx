@@ -2,31 +2,17 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertTriangle, Car, PieChart as PieChartIcon, Package, Info, Gauge } from 'lucide-react';
+import { AlertTriangle, Car, Info, Gauge } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
 import { FrotasTable } from './FrotasTable';
 import { FrotasFilters } from './FrotasFilters';
 import { FrotaVeiculo, FrotaKPIs } from '@/hooks/useFrotasData';
 import { FrotaFilters } from '../GestaoFrotas';
-import PieCard from '@/components/charts/PieCard';
+import { CategoryBlocks, BrandSegmentBar, ModelColumns } from './FleetDistribution';
 import { shouldUseUIV2 } from '@/config/features';
 // Phase 1 - UI V2 components
 import { FrotasEmptyState } from './FrotasEmptyState';
-
-// Consistent color palette for all charts
-const chartColors = [
-  "#4F46E5", // indigo-600
-  "#06B6D4", // cyan-500  
-  "#84CC16", // lime-500
-  "#F59E0B", // amber-500
-  "#EF4444", // red-500
-  "#8B5CF6", // violet-500
-  "#22C55E", // green-500
-  "#3B82F6", // blue-500
-  "#F43F5E", // rose-500
-  "#14B8A6", // teal-500
-];
 
 interface FrotasDashboardProps {
   kpis: FrotaKPIs;
@@ -98,29 +84,9 @@ export function FrotasDashboard({ kpis, veiculos, allVeiculos, loading, searchLo
       
       {/* Charts and Analytics */}
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 2xl:grid-cols-3">
-        <PieCard
-          title="Distribuição por Categoria"
-          icon={<PieChartIcon className="h-5 w-5 text-blue-600" />}
-          data={categoriaData}
-          colorScale={chartColors}
-          loading={loading}
-        />
-        
-        <PieCard
-          title="Distribuição por Marcas"
-          icon={<Car className="h-5 w-5 text-cyan-600" />}
-          data={marcasData}
-          colorScale={chartColors}
-          loading={loading}
-        />
-        
-        <PieCard
-          title="Distribuição por Modelos"
-          icon={<Package className="h-5 w-5 text-violet-600" />}
-          data={modelosData}
-          colorScale={chartColors}
-          loading={loading}
-        />
+        <CategoryBlocks data={categoriaData} loading={loading} />
+        <BrandSegmentBar data={marcasData} loading={loading} />
+        <ModelColumns data={modelosData} loading={loading} />
       </div>
 
       {/* Lista de Veículos com Filtros */}

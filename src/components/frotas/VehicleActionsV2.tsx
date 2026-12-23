@@ -1,4 +1,5 @@
 import React from 'react'
+import { IconAction } from '@/components/ui/icon-action';
 import { Button } from '@/components/ui/button'
 import { Eye, Edit, FileText, Trash2 } from 'lucide-react'
 import { DropdownRCorp } from '@/components/ui-v2/dropdown-rcorp'
@@ -36,16 +37,7 @@ export function VehicleActionsV2({ veiculo, onView, onEdit, onDocs }: VehicleAct
 
   return (
     <div className="flex items-center justify-end gap-1">
-      <Button
-        size="sm"
-        variant="outline"
-        onClick={() => onView(veiculo.id)}
-        className="h-8 px-3"
-        aria-label={`Ver detalhes do veículo ${veiculo.placa}`}
-      >
-        <Eye className="h-3 w-3" />
-        <span className="sr-only">Ver detalhes</span>
-      </Button>
+      <IconAction icon="show" label={`Ver detalhes do veículo ${veiculo.placa}`} onClick={() => onView(veiculo.id)} />
 
       <DropdownRCorp
         trigger={

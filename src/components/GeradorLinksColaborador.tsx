@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChoiceBlock } from '@/components/ui/choice-block';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -182,13 +183,13 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
 
                   <div>
                     <Label>Campos do Formulário *</Label>
-                    <div className="mt-2 space-y-2 max-h-60 overflow-y-auto border rounded-md p-3">
+                    <div className="mt-2 grid max-h-60 grid-cols-1 gap-2 overflow-y-auto p-0.5 sm:grid-cols-2">
                       {CAMPOS_DISPONIVEIS.map((campo) => (
-                        <div key={campo.id} className="flex items-center space-x-2">
-                          <Checkbox
-                            id={campo.id}
-                            checked={formData.campos_solicitados.includes(campo.id)}
-                            onCheckedChange={(checked) => {
+                        <ChoiceBlock
+                          key={campo.id}
+                          id={campo.id}
+                          checked={formData.campos_solicitados.includes(campo.id)}
+                          onCheckedChange={(checked) => {
                               if (checked) {
                                 setFormData({
                                   ...formData,
@@ -201,15 +202,15 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
                                 });
                               }
                             }}
-                          />
-                          <Label htmlFor={campo.id} className="flex items-center gap-2">
+                        >
+                          <span className="flex flex-wrap items-center gap-2">
                             {campo.label}
-                            {campo.obrigatorio && <span className="text-red-500">*</span>}
+                            {campo.obrigatorio && <span className="text-destructive">*</span>}
                             <Badge variant="outline" className="text-xs">
                               {campo.tipo}
                             </Badge>
-                          </Label>
-                        </div>
+                          </span>
+                        </ChoiceBlock>
                       ))}
                     </div>
                   </div>

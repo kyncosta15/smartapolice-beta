@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -404,16 +405,13 @@ export const EmployeeRequestsDashboard: React.FC = () => {
                       </TableCell>
                       <TableCell>{getStatusBadge(request.status)}</TableCell>
                       <TableCell>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
+                        <IconAction
+                          icon="show"
+                          label="Ver detalhes"
                           onClick={() => {
                             toast.info('Funcionalidade de detalhes em desenvolvimento');
                           }}
-                        >
-                          <Eye className="h-4 w-4 mr-2" />
-                          Ver detalhes
-                        </Button>
+                        />
                       </TableCell>
                     </TableRow>
                   ))

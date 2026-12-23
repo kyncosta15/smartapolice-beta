@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -184,8 +185,8 @@ export function ClaimsList({
                               variant="ghost"
                               size="sm"
                               onClick={() => onClaimSelect(claim)}
-                            >
-                              <Eye className="h-4 w-4" />
+                            aria-label="Ver detalhes" title="Ver detalhes">
+<BrandIcon name="show" className="size-[18px]" />
                             </Button>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -195,11 +196,11 @@ export function ClaimsList({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onClick={() => onClaimSelect(claim)}>
-                                  <Eye className="h-4 w-4 mr-2" />
+                                  <BrandIcon name="show" className="mr-2 size-4" />
                                   Ver detalhes
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => onClaimEdit(claim)}>
-                                  <Edit className="h-4 w-4 mr-2" />
+                                  <BrandIcon name="edit" className="mr-2 size-4" />
                                   Editar
                                 </DropdownMenuItem>
                                 <DropdownMenuItem>
@@ -211,7 +212,7 @@ export function ClaimsList({
                                     onClick={() => onClaimDelete(claim.id)}
                                     className="text-destructive focus:text-destructive"
                                   >
-                                    <Trash2 className="h-4 w-4 mr-2" />
+                                    <BrandIcon name="delete" className="mr-2 size-4" />
                                     Deletar
                                   </DropdownMenuItem>
                                 )}
@@ -242,8 +243,8 @@ export function ClaimsList({
                             variant="ghost"
                             size="sm"
                             onClick={() => onClaimSelect(claim)}
-                          >
-                            <Eye className="h-4 w-4" />
+                          aria-label="Ver detalhes" title="Ver detalhes">
+<BrandIcon name="show" className="size-[18px]" />
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -253,11 +254,11 @@ export function ClaimsList({
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem onClick={() => onClaimSelect(claim)}>
-                                <Eye className="h-4 w-4 mr-2" />
+                                <BrandIcon name="show" className="mr-2 size-4" />
                                 Ver detalhes
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => onClaimEdit(claim)}>
-                                <Edit className="h-4 w-4 mr-2" />
+                                <BrandIcon name="edit" className="mr-2 size-4" />
                                 Editar
                               </DropdownMenuItem>
                               {onClaimDelete && (
@@ -265,7 +266,7 @@ export function ClaimsList({
                                   onClick={() => onClaimDelete(claim.id)}
                                   className="text-destructive focus:text-destructive"
                                 >
-                                  <Trash2 className="h-4 w-4 mr-2" />
+                                  <BrandIcon name="delete" className="mr-2 size-4" />
                                   Deletar
                                 </DropdownMenuItem>
                               )}

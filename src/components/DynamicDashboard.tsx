@@ -117,6 +117,7 @@ export function DynamicDashboard({ policies, viewMode = 'client', onSectionChang
             insurerDistribution={insurerDistributionFormatted}
             recentPolicies={recentPoliciesFormatted}
             colors={COLORS}
+            policies={policies}
           />
         </div>
 

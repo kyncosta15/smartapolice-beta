@@ -1,10 +1,13 @@
 
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, LabelList, Label } from 'recharts';
+import { TypeDonut } from './TypeDonut';
+import { InsurerTreemap } from './InsurerTreemap';
+import { IconAction } from '@/components/ui/icon-action';
+import type { ParsedPolicyData } from '@/utils/policyDataParser';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { NewPolicyModal } from '../NewPolicyModal';
-import { FileText, Calendar, DollarSign, Clock, Eye, CheckCircle2, AlertCircle } from 'lucide-react';
+import { FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface ClassificationChartsProps {
   typeDistribution: Array<{ name: string; value: number; color: string }>;
@@ -19,6 +22,8 @@ interface ClassificationChartsProps {
     status?: string;
   }>;
   colors: string[];
+  /** Apólices já carregadas pelo painel, usadas para listar as de cada seguradora. */
+  policies?: ParsedPolicyData[];
 }
 
 // Cores específicas para cada tipo de seguradora
@@ -74,7 +79,8 @@ export function ClassificationCharts({
   typeDistribution, 
   insurerDistribution, 
   recentPolicies, 
-  colors 
+  colors,
+  policies
 }: ClassificationChartsProps) {
   const isMobile = useIsMobile();
   const [selectedPolicy, setSelectedPolicy] = useState<typeof recentPolicies[0] | null>(null);
@@ -150,37 +156,6 @@ export function ClassificationCharts({
       }% da carteira`
     : null;
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover text-popover-foreground p-3 border border-border rounded-lg shadow-lg">
-          <p className="text-sm font-medium">{`${label}`}</p>
-          <p className="text-sm text-primary">{`Valor: ${payload[0].value.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}</p>
-        </div>
-      );
-    }
-    return null;
-  };
-
-  const PieTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover text-popover-foreground p-3 border border-border rounded-lg shadow-lg min-w-[160px]">
-          <p className="text-sm font-semibold mb-1">{payload[0].name}</p>
-          <p className="text-base font-bold text-primary">
-            {`Valor: ${payload[0].value.toLocaleString('pt-BR', {
-              style: 'currency',
-              currency: 'BRL',
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}`}
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     <>
       <div className={`grid ${isMobile ? 'grid-cols-1 gap-2' : 'grid-cols-1 lg:grid-cols-2 gap-6'}`}>
@@ -196,52 +171,11 @@ export function ClassificationCharts({
           </CardHeader>
           <CardContent className={`${isMobile ? 'p-3 pt-1' : 'p-6 pt-2'}`}>
             {typeDistributionWithColors.length > 0 ? (
-              <ResponsiveContainer width="100%" height={isMobile ? 250 : 300}>
-                <PieChart>
-                  <Tooltip content={<PieTooltip />} />
-                  <Pie
-                    data={typeDistributionWithColors}
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={isMobile ? 80 : 100}
-                    fill="#8884d8"
-                    dataKey="value"
-                    nameKey="name"
-                    label={({ value }: any) => {
-                      const pct = typeTotal > 0 ? Math.round((value / typeTotal) * 100) : 0;
-                      return `${brl(value)} · ${pct}%`;
-                    }}
-                    strokeWidth={2}
-                    stroke="hsl(var(--card))"
-                  >
-                    {typeDistributionWithColors.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
+              <TypeDonut data={typeDistributionWithColors} formatValue={brl} />
             ) : (
               <div className="flex items-center justify-center h-48 text-muted-foreground">
                 <p className="text-sm">Nenhum dado disponível</p>
               </div>
-            )}
-
-            {typeDistributionWithColors.length > 0 && (
-              <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
-                {[...typeDistributionWithColors]
-                  .sort((a, b) => b.value - a.value)
-                  .map((item) => (
-                    <li key={item.name} className="flex items-center justify-between gap-2 text-xs">
-                      <span className="flex min-w-0 items-center gap-1.5">
-                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
-                        <span className="truncate text-muted-foreground">{item.name}</span>
-                      </span>
-                      <span className="shrink-0 font-medium text-foreground">
-                        {brl(item.value)} · {typeTotal > 0 ? Math.round((item.value / typeTotal) * 100) : 0}%
-                      </span>
-                    </li>
-                  ))}
-              </ul>
             )}
           </CardContent>
         </Card>
@@ -258,72 +192,7 @@ export function ClassificationCharts({
           </CardHeader>
           <CardContent className={`${isMobile ? 'p-3 pt-1' : 'p-6 pt-2'}`}>
             {insurerDistributionWithColors.length > 0 ? (
-              <ResponsiveContainer width="100%" height={isMobile ? 250 : 350}>
-                <BarChart 
-                  data={insurerDistributionWithColors} 
-                  layout="vertical"
-                  margin={{ top: 5, right: isMobile ? 70 : 100, left: 10, bottom: 5 }}
-                  barSize={isMobile ? 20 : 28}
-                >
-                  <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="hsl(var(--border))" strokeOpacity={0.5} />
-                  <XAxis type="number" hide />
-                  <YAxis 
-                    dataKey="name" 
-                    type="category"
-                    tick={{ fontSize: isMobile ? 10 : 12 }}
-                    width={isMobile ? 100 : 140}
-                    hide
-                  />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Bar 
-                    dataKey="value" 
-                    radius={4}
-                  >
-                    <LabelList
-                      dataKey="name"
-                      position="insideLeft"
-                      offset={10}
-                      style={{ fill: 'white', fontSize: isMobile ? 9 : 11, fontWeight: 600 }}
-                      formatter={(value: string) => {
-                        if (!value) return '';
-                        const maxLen = isMobile ? 12 : 18;
-                        // Remove sufixos comuns que ocupam espaço
-                        let clean = value
-                          .replace(/\s+S\.?\s?A\.?$/i, '')
-                          .replace(/\s+SEGUROS?$/i, '')
-                          .replace(/\s+DO\s+BRASIL$/i, ' BR')
-                          .trim();
-                        if (clean.length > maxLen) {
-                          clean = clean.substring(0, maxLen - 1) + '…';
-                        }
-                        return clean;
-                      }}
-                    />
-                    <LabelList
-                      dataKey="value"
-                      position="right"
-                      offset={12}
-                      style={{
-                        fontSize: isMobile ? 11 : 14,
-                        fontWeight: 700,
-                        fill: 'hsl(var(--foreground))',
-                        letterSpacing: '0.02em',
-                      }}
-                      formatter={(value: number) => {
-                        return value.toLocaleString('pt-BR', { 
-                          style: 'currency', 
-                          currency: 'BRL',
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2 
-                        });
-                      }}
-                    />
-                    {insurerDistributionWithColors.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              <InsurerTreemap data={insurerDistributionWithColors} policies={policies} formatValue={brl} />
             ) : (
               <div className="flex items-center justify-center h-48 text-muted-foreground">
                 <p className="text-sm">Nenhum dado disponível</p>
@@ -427,14 +296,13 @@ export function ClassificationCharts({
                       </div>
 
                       {/* Ação: ver detalhes */}
-                      <button
-                        type="button"
+                      <IconAction
+                        icon="show"
+                        label="Ver detalhes da apólice"
+                        variant="outline"
+                        className="h-9 w-9"
                         onClick={(e) => { e.stopPropagation(); handlePolicyClick(policy); }}
-                        className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-background hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-                        aria-label="Ver detalhes da apólice"
-                      >
-                        <Eye className="h-4 w-4" />
-                      </button>
+                      />
                     </div>
                   );
                 })}

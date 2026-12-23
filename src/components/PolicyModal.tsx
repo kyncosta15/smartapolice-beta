@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { ChoiceBlock } from '@/components/ui/choice-block';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -327,18 +328,9 @@ export const PolicyModal = ({ isOpen, onClose, policy }: PolicyModalProps) => {
                 <div className="pt-4 border-t">
                   <h4 className="font-semibold mb-3">Configurações de Alertas</h4>
                   <div className="space-y-2">
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" defaultChecked className="rounded" />
-                      <span className="text-sm">Alertar 30 dias antes do vencimento</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" defaultChecked className="rounded" />
-                      <span className="text-sm">Alertar 15 dias antes do vencimento</span>
-                    </label>
-                    <label className="flex items-center space-x-2">
-                      <input type="checkbox" className="rounded" />
-                      <span className="text-sm">Alertar para variação de custo {'>'} 20%</span>
-                    </label>
+                    <ChoiceBlock defaultChecked>Alertar 30 dias antes do vencimento</ChoiceBlock>
+                    <ChoiceBlock defaultChecked>Alertar 15 dias antes do vencimento</ChoiceBlock>
+                    <ChoiceBlock>Alertar para variação de custo {'>'} 20%</ChoiceBlock>
                   </div>
                 </div>
               </CardContent>

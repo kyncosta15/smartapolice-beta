@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -481,14 +482,7 @@ export const RHApprovalDashboard: React.FC = () => {
                     </TableCell>
                     <TableCell>{getStatusBadge(request.status)}</TableCell>
                     <TableCell className="space-x-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={() => setSelectedRequest(request)}
-                      >
-                        <Eye className="h-4 w-4 mr-2" />
-                        Ver detalhes
-                      </Button>
+                      <IconAction icon="show" label="Ver detalhes" className="inline-flex align-middle" onClick={() => setSelectedRequest(request)} />
                       
                       {(request.status === 'recebido' || request.status === 'em_validacao') && (
                         <div className="flex gap-2 mt-2">

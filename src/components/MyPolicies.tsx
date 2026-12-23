@@ -1,6 +1,7 @@
 
 
 import React, { useState, useEffect } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -1383,15 +1384,7 @@ export function MyPolicies({
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1 justify-end">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleViewPolicy(policy)}
-                          className="h-8 w-8 p-0"
-                          title="Visualizar"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
+                        <IconAction icon="show" label="Visualizar" onClick={() => handleViewPolicy(policy)} />
                         {(() => {
                           const attached = getDocsForPolicy(policy.id);
                           if (attached.length === 0) {
@@ -1443,25 +1436,8 @@ export function MyPolicies({
                             </DropdownMenu>
                           );
                         })()}
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleEditPolicy(policy)}
-                          className="h-8 w-8 p-0"
-                          title="Editar"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={(e) => handleDeleteClick(e, policy)}
-                          className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-600"
-                          title="Deletar"
-                          disabled={isDeleting}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <IconAction icon="edit" label="Editar" onClick={() => handleEditPolicy(policy)} />
+                        <IconAction icon="delete" label="Deletar" onClick={(e) => handleDeleteClick(e, policy)} disabled={isDeleting} />
                       </div>
                     </TableCell>
                   </TableRow>

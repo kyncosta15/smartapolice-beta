@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -292,15 +293,7 @@ export function DocumentsSection({ colaboradorId }: DocumentsSectionProps) {
               </div>
 
               <div className="flex items-center gap-1 mt-2 sm:mt-0 sm:ml-4">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePreview(doc)}
-                  className="text-xs"
-                >
-                  <Eye className="h-3 w-3 mr-1" />
-                  Ver
-                </Button>
+                <IconAction icon="show" label="Ver documento" variant="outline" onClick={() => handlePreview(doc)} />
                 
                 <Button
                   variant="outline"

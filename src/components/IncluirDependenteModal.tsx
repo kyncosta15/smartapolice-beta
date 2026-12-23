@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChoiceBlock } from '@/components/ui/choice-block';
 import {
   Dialog,
   DialogContent,
@@ -336,16 +337,9 @@ export const IncluirDependenteModal = ({ children }: IncluirDependenteModalProps
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="incluir_dependente"
-                  checked={incluirDependente}
-                  onCheckedChange={(checked) => setIncluirDependente(checked as boolean)}
-                />
-                <Label htmlFor="incluir_dependente">
-                  Sim, desejo incluir um dependente junto com este colaborador
-                </Label>
-              </div>
+              <ChoiceBlock id="incluir_dependente" checked={incluirDependente} onCheckedChange={setIncluirDependente}>
+                Sim, desejo incluir um dependente junto com este colaborador
+              </ChoiceBlock>
             </CardContent>
           </Card>
 

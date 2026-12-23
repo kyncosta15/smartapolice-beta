@@ -777,13 +777,9 @@ export function VehicleDetailsModalNew({
           </Tabs>
         </div>
 
-        <div className="flex justify-end items-center gap-2 pt-3 md:pt-4 border-t px-4 pb-4">
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => onOpenChange(false)} className="text-xs md:text-sm">
-              {mode === 'edit' ? 'Cancelar' : 'Fechar'}
-            </Button>
-            {mode === 'edit' && (
-              <Button onClick={handleSave} disabled={loading} size="sm" className="bg-green-600 hover:bg-green-700 text-xs md:text-sm">
+        {mode === 'edit' && (
+          <div className="flex justify-end border-t px-4 py-3">
+              <Button onClick={handleSave} disabled={loading} size="sm" className="text-xs md:text-sm">
                 {loading ? (
                   <>
                     <RefreshCw className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2 animate-spin" />
@@ -798,9 +794,8 @@ export function VehicleDetailsModalNew({
                   </>
                 )}
               </Button>
-            )}
           </div>
-        </div>
+        )}
       </DialogContent>
     </Dialog>
   );

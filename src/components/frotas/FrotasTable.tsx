@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { BrandIcon } from '@/components/ui/brand-icon';
+import { IconAction } from '@/components/ui/icon-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -72,15 +74,7 @@ interface VehicleActionsProps {
 function VehicleActions({ veiculo, onView, onEdit, onDocs, onViewSinistros, ticketCount = 0 }: VehicleActionsProps) {
   return (
     <div className="flex items-center justify-end gap-1">
-      <Button
-        size="sm"
-        variant="outline"
-        onClick={() => onView(veiculo.id)}
-        className="h-8 px-3"
-      >
-        <Eye className="h-3 w-3" />
-        <span className="sr-only">Ver detalhes</span>
-      </Button>
+      <IconAction icon="show" label="Ver detalhes" onClick={() => onView(veiculo.id)} />
       
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -96,7 +90,7 @@ function VehicleActions({ veiculo, onView, onEdit, onDocs, onViewSinistros, tick
 
         <DropdownMenuContent align="end" className="min-w-44">
           <DropdownMenuItem onClick={() => onEdit(veiculo.id)}>
-            <Edit className="mr-2 h-4 w-4" /> Editar
+            <BrandIcon name="edit" className="mr-2 size-4" /> Editar
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

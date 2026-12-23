@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { NovoTicketModalV4 } from './NovoTicketModalV4';
-import { MetricCard } from './MetricCard';
 import { useClaimsStats } from '@/hooks/useClaimsStats';
 import { ClaimsService } from '@/services/claims';
 import { useToast } from '@/hooks/use-toast';
@@ -157,15 +155,15 @@ export function SinistrosDashboard({
     : assistances;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto max-w-7xl px-4 md:px-6 py-6 md:py-8 space-y-6 md:space-y-8">
         {/* Header moderno */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
               Dashboard de Sinistros e Assistências
             </h1>
-            <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
+            <p className="text-sm md:text-base text-muted-foreground">
               Gerencie e acompanhe todos os registros em tempo real
             </p>
           </div>
@@ -176,7 +174,7 @@ export function SinistrosDashboard({
               trigger={
                 <Button 
                   size="default" 
-                  className="gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200 rounded-xl px-6"
+                  className="gap-2 px-5"
                 >
                   <Plus className="h-5 w-5" />
                   <span className="hidden sm:inline">Novo Registro</span>
@@ -234,259 +232,224 @@ export function SinistrosDashboard({
 
   // Função para renderizar conteúdo do dashboard (reutilizada)
   function renderDashboardContent() {
+    const num = (value: number) => (loading ? '…' : value);
+    const cardClass = 'rounded-xl border border-border bg-card p-4 sm:p-5';
+    const clickable =
+      'text-left transition-colors hover:bg-muted/50 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
+    const totalSinistros = stats.sinistros.total;
+    const share = (value: number) => (totalSinistros > 0 ? Math.round((value / totalSinistros) * 100) : 0);
+
+    const etapas: Array<{ label: string; value: number; scope: StatusScope; Icon: typeof Clock; tone: string; bar: string }> = [
+      { label: 'Pendentes', value: stats.sinistros.abertos, scope: 'pendentes', Icon: Clock, tone: 'text-primary', bar: 'bg-primary/40' },
+      { label: 'Indenizados', value: stats.sinistros.indenizados, scope: 'indenizados', Icon: CheckCircle, tone: 'text-primary', bar: 'bg-primary' },
+      { label: 'Negados', value: stats.sinistros.negados, scope: 'negados', Icon: XCircle, tone: 'text-destructive', bar: 'bg-destructive' },
+    ];
+
+    const valores = [
+      { label: 'Valor Avisado', value: stats.financeiro.avisado, note: `${stats.sinistros.total} sinistro(s)`, bar: 'bg-primary/35' },
+      { label: 'Valor Indenizado', value: stats.financeiro.pago, note: `${stats.sinistros.indenizados} indenizado(s)`, bar: 'bg-primary' },
+      { label: 'A Receber / Pendente', value: stats.financeiro.pendente, note: `${stats.sinistros.abertos} pendente(s)`, bar: 'bg-primary/60' },
+    ];
+    const maxValor = Math.max(...valores.map((v) => v.value || 0), 1);
+
+    const taxa = Math.min(Math.max(stats.financeiro.taxaPagamento || 0, 0), 100);
+    const ARC = Math.PI * 50;
+
+    const grupos = [
+      { titulo: 'Assistência Funeral', Icon: HeartHandshake, dados: stats.funeral, subtipo: 'funeral' as string | null, nome: 'assistências funeral' },
+      { titulo: 'Outras assistências', Icon: Wrench, dados: stats.assistencias, subtipo: null as string | null, nome: 'assistências' },
+    ];
+
     return (
       <>
-        {/* Visão Geral - 2 cards grandes lado a lado */}
-        <section aria-label="Visão Geral" className="space-y-4">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Visão Geral</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {/* Card Totais */}
-            <div 
-              onClick={() => openModal('todos')}
-              className="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-gray-200 dark:border-gray-700"
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && openModal('todos')}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
-                  <BarChart3 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <Badge variant="secondary" className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                  Total
-                </Badge>
-              </div>
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total de Tickets</p>
-                <p className="text-4xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {loading ? '...' : stats.totais.tickets}
-                </p>
-                <div className="flex items-center gap-4 text-sm pt-2">
-                  <div className="flex items-center gap-1">
-                    <Clock className="h-4 w-4 text-orange-500" />
-                    <span className="text-gray-600 dark:text-gray-400">
-                      {stats.sinistros.abertos + stats.assistencias.abertos} pendente(s)
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span className="text-gray-600 dark:text-gray-400">
-                      {stats.sinistros.finalizados + stats.assistencias.finalizados} finalizados
-                    </span>
-                  </div>
-                </div>
-              </div>
+        {/* Visão Geral */}
+        <section aria-label="Visão Geral" className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Visão Geral</h2>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <button type="button" onClick={() => openModal('todos')} className={`${cardClass} ${clickable} flex flex-col items-start justify-start`} aria-label="Ver todos os tickets">
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <BarChart3 className="h-4 w-4 text-primary" /> Total de Tickets
+              </span>
+              <span className="mt-2 block text-3xl font-semibold tabular-nums text-foreground">{num(stats.totais.tickets)}</span>
+            </button>
+            <div className={cardClass}>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Clock className="h-4 w-4 text-primary" /> Pendentes
+              </span>
+              <span className="mt-2 block text-3xl font-semibold tabular-nums text-foreground">
+                {num(stats.sinistros.abertos + stats.assistencias.abertos)}
+              </span>
             </div>
-
-            {/* Card Últimos 60 dias */}
-            <div 
-              className="group bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 text-white"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 bg-white/10 backdrop-blur-sm rounded-xl">
-                  <Clock className="h-6 w-6 text-white" />
-                </div>
-                <Badge className="bg-white/20 text-white border-white/30">
-                  60 dias
-                </Badge>
-              </div>
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-blue-100">Últimos 60 dias</p>
-                <p className="text-4xl font-bold text-white group-hover:scale-105 transition-transform inline-block">
-                  {loading ? '...' : stats.totais.ultimos60d}
-                </p>
-                <p className="text-sm text-blue-100 pt-2">
-                  tickets registrados recentemente
-                </p>
-              </div>
+            <div className={cardClass}>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <CheckCircle className="h-4 w-4 text-primary" /> Finalizados
+              </span>
+              <span className="mt-2 block text-3xl font-semibold tabular-nums text-foreground">
+                {num(stats.sinistros.finalizados + stats.assistencias.finalizados)}
+              </span>
+            </div>
+            <div className={cardClass}>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <FileText className="h-4 w-4 text-primary" /> Últimos 60 dias
+              </span>
+              <span className="mt-2 block text-3xl font-semibold tabular-nums text-foreground">{num(stats.totais.ultimos60d)}</span>
+              <span className="text-[11px] text-muted-foreground">tickets registrados recentemente</span>
             </div>
           </div>
         </section>
 
-        {/* Financeiro */}
-        <section aria-labelledby="financeiro" className="space-y-4">
-          <h2 id="financeiro" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <DollarSign className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+        {/* Situação dos sinistros — etapas lado a lado */}
+        <section aria-labelledby="sinistros" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="sinistros" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              <AlertTriangle className="h-4 w-4" />
+              Sinistros
+            </h2>
+            <button
+              type="button"
+              onClick={() => openModal('sinistro')}
+              aria-label="Ver todos os sinistros"
+              className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Total de Sinistros: <span className="font-semibold tabular-nums text-foreground">{num(totalSinistros)}</span>
+            </button>
+          </div>
+          <ol className="grid grid-cols-3 gap-2 sm:gap-3">
+            {etapas.map(({ label, value, scope, Icon, tone, bar }, index) => (
+              <li key={label} className="relative">
+                <button
+                  type="button"
+                  onClick={() => openModal('sinistro', scope)}
+                  aria-label={`Ver sinistros ${label.toLowerCase()}`}
+                  className={`${cardClass} ${clickable} flex h-full w-full flex-col items-stretch justify-start !p-3 sm:!p-5`}
+                >
+                  <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground sm:text-xs">
+                    <span className="hidden size-5 items-center justify-center rounded-full bg-muted text-[10px] font-semibold text-foreground sm:flex">
+                      {index + 1}
+                    </span>
+                    <Icon className={`hidden h-3.5 w-3.5 shrink-0 sm:block ${tone}`} />
+                    <span className="min-w-0 break-words">{label}</span>
+                  </span>
+                  <span className={`mt-2 block text-2xl font-semibold tabular-nums sm:text-3xl ${label === 'Negados' && value > 0 ? 'text-destructive' : 'text-foreground'}`}>
+                    {num(value)}
+                  </span>
+                  <span className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-muted">
+                    <span className={`block h-full rounded-full ${bar}`} style={{ width: `${share(value)}%` }} />
+                  </span>
+                  <span className="mt-1 block text-[11px] tabular-nums text-muted-foreground">{share(value)}% do total</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Financeiro — barras na mesma escala + taxa de pagamento em arco */}
+        <section aria-labelledby="financeiro" className="space-y-3">
+          <h2 id="financeiro" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <DollarSign className="h-4 w-4" />
             Financeiro
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
-              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Valor Avisado</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
-                {loading ? '...' : formatCurrency(stats.financeiro.avisado)}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.total} sinistro(s)</p>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            <div className={`${cardClass} space-y-4 lg:col-span-2`}>
+              {valores.map((v) => (
+                <div key={v.label}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <span className="text-xs font-medium text-muted-foreground">{v.label}</span>
+                    <span className="whitespace-nowrap text-base font-semibold tabular-nums text-foreground sm:text-lg">
+                      {loading ? '…' : formatCurrency(v.value)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 motion-reduce:transition-none ${v.bar}`}
+                      style={{ width: `${Math.min(((v.value || 0) / maxValor) * 100, 100)}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-[11px] text-muted-foreground">{v.note}</p>
+                </div>
+              ))}
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-emerald-200 dark:border-emerald-900/50 shadow-sm">
-              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Valor Indenizado</p>
-              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">
-                {loading ? '...' : formatCurrency(stats.financeiro.pago)}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.indenizados} indenizado(s)</p>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-amber-200 dark:border-amber-900/50 shadow-sm">
-              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">A Receber / Pendente</p>
-              <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-2">
-                {loading ? '...' : formatCurrency(stats.financeiro.pendente)}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.sinistros.abertos} pendente(s)</p>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
-              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Taxa de Pagamento</p>
-              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">
-                {loading ? '...' : `${stats.financeiro.taxaPagamento.toFixed(1)}%`}
-              </p>
-              <div className="mt-3 h-2 w-full rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-500"
-                  style={{ width: `${Math.min(stats.financeiro.taxaPagamento, 100)}%` }}
-                />
+            <div className={`${cardClass} flex flex-col items-center justify-center text-center`}>
+              <p className="text-xs font-medium text-muted-foreground">Taxa de Pagamento</p>
+              <div className="relative mt-2 w-44 max-w-full">
+                <svg viewBox="0 0 120 68" className="w-full" role="img" aria-label={`Taxa de pagamento ${taxa.toFixed(1)}%`}>
+                  <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="hsl(var(--muted))" strokeWidth="9" strokeLinecap="round" />
+                  <path
+                    d="M 10 60 A 50 50 0 0 1 110 60"
+                    fill="none"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth="9"
+                    strokeLinecap="round"
+                    strokeDasharray={`${(taxa / 100) * ARC} ${ARC}`}
+                    className="transition-[stroke-dasharray] duration-500 motion-reduce:transition-none"
+                    opacity={taxa > 0 ? 1 : 0}
+                  />
+                </svg>
+                <span className="absolute inset-x-0 bottom-0 text-2xl font-semibold tabular-nums text-foreground">
+                  {loading ? '…' : `${stats.financeiro.taxaPagamento.toFixed(1)}%`}
+                </span>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Médio por indenização: {formatCurrency(stats.financeiro.ticketMedio)}
+              <p className="mt-3 text-xs text-muted-foreground">
+                Médio por indenização:{' '}
+                <span className="whitespace-nowrap font-medium text-foreground">{formatCurrency(stats.financeiro.ticketMedio)}</span>
               </p>
             </div>
           </div>
         </section>
 
-
-
-        {/* Cards detalhados - Sinistros */}
-        <section aria-labelledby="sinistros" className="space-y-4">
-          <h2 id="sinistros" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
-            Sinistros
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <MetricCard
-              title="Total de Sinistros"
-              value={stats.sinistros.total}
-              variant="total"
-              icon={FileText}
-              onClick={() => openModal('sinistro')}
-              ariaLabel="Ver todos os sinistros"
-              isLoading={loading}
-            />
-            <MetricCard
-              title="Pendentes"
-              value={stats.sinistros.abertos}
-              variant="aberto"
-              icon={Clock}
-              onClick={() => openModal('sinistro', 'pendentes')}
-              ariaLabel="Ver sinistros pendentes"
-              isLoading={loading}
-              pulse={stats.sinistros.abertos > 0}
-            />
-            <MetricCard
-              title="Indenizados"
-              value={stats.sinistros.indenizados}
-              variant="finalizado"
-              icon={CheckCircle}
-              onClick={() => openModal('sinistro', 'indenizados')}
-              ariaLabel="Ver sinistros indenizados"
-              isLoading={loading}
-            />
-            <MetricCard
-              title="Negados"
-              value={stats.sinistros.negados}
-              variant="negado"
-              icon={XCircle}
-              onClick={() => openModal('sinistro', 'negados')}
-              ariaLabel="Ver sinistros negados"
-              isLoading={loading}
-            />
-          </div>
-        </section>
-
-        {/* Cards detalhados - Assistências */}
-        <section aria-labelledby="assistencias" className="space-y-4">
-          <h2 id="assistencias" className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Wrench className="h-5 w-5 text-green-600 dark:text-green-400" />
+        {/* Assistências — blocos compactos */}
+        <section aria-labelledby="assistencias" className="space-y-3">
+          <h2 id="assistencias" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <Wrench className="h-4 w-4" />
             Assistências
           </h2>
-
-          <div className="space-y-5">
-            {/* Assistência Funeral */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
-                <HeartHandshake className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-                Assistência Funeral
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {grupos.map(({ titulo, Icon, dados, subtipo, nome }) => (
+              <div key={titulo} className={`${cardClass} !p-0`}>
+                <button
+                  type="button"
+                  onClick={() => openModal('assistencia', 'todos', subtipo)}
+                  aria-label={`Ver todas as ${nome}`}
+                  className={`${clickable} flex w-full items-center justify-between gap-3 rounded-t-xl p-4`}
+                >
+                  <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+                    <Icon className="h-4 w-4 shrink-0 text-primary" />
+                    <span className="min-w-0 break-words">{titulo}</span>
+                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    Total <span className="ml-1 text-xl font-semibold tabular-nums text-foreground">{num(dados.total)}</span>
+                  </span>
+                </button>
+                <div className="grid grid-cols-2 divide-x divide-border border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => openModal('assistencia', 'pendentes', subtipo)}
+                    aria-label={`Ver ${nome} pendentes`}
+                    className={`${clickable} rounded-bl-xl p-3 sm:p-4`}
+                  >
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <Clock className="h-3.5 w-3.5" /> Pendentes
+                    </span>
+                    <span className="mt-1 block text-xl font-semibold tabular-nums text-foreground">{num(dados.abertos)}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openModal('assistencia', 'finalizados', subtipo)}
+                    aria-label={`Ver ${nome} finalizadas`}
+                    className={`${clickable} rounded-br-xl p-3 sm:p-4`}
+                  >
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <CheckCircle className="h-3.5 w-3.5" /> Finalizadas
+                    </span>
+                    <span className="mt-1 block text-xl font-semibold tabular-nums text-foreground">{num(dados.finalizados)}</span>
+                  </button>
+                </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <MetricCard
-                  title="Total"
-                  value={stats.funeral.total}
-                  variant="assistencia"
-                  icon={HeartHandshake}
-                  onClick={() => openModal('assistencia', 'todos', 'funeral')}
-                  ariaLabel="Ver todas as assistências funeral"
-                  isLoading={loading}
-                />
-                <MetricCard
-                  title="Pendentes"
-                  value={stats.funeral.abertos}
-                  variant="aberto"
-                  icon={Clock}
-                  onClick={() => openModal('assistencia', 'pendentes', 'funeral')}
-                  ariaLabel="Ver assistências funeral pendentes"
-                  isLoading={loading}
-                  pulse={stats.funeral.abertos > 0}
-                />
-                <MetricCard
-                  title="Finalizadas"
-                  value={stats.funeral.finalizados}
-                  variant="finalizado"
-                  icon={CheckCircle}
-                  onClick={() => openModal('assistencia', 'finalizados', 'funeral')}
-                  ariaLabel="Ver assistências funeral finalizadas"
-                  isLoading={loading}
-                />
-              </div>
-            </div>
-
-            {/* Outras assistências */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
-                <Wrench className="h-4 w-4 text-green-600 dark:text-green-400" />
-                Outras assistências
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <MetricCard
-                  title="Total"
-                  value={stats.assistencias.total}
-                  variant="assistencia"
-                  icon={Wrench}
-                  onClick={() => openModal('assistencia')}
-                  ariaLabel="Ver todas as assistências"
-                  isLoading={loading}
-                />
-                <MetricCard
-                  title="Pendentes"
-                  value={stats.assistencias.abertos}
-                  variant="aberto"
-                  icon={Clock}
-                  onClick={() => openModal('assistencia', 'pendentes')}
-                  ariaLabel="Ver assistências pendentes"
-                  isLoading={loading}
-                  pulse={stats.assistencias.abertos > 0}
-                />
-                <MetricCard
-                  title="Finalizadas"
-                  value={stats.assistencias.finalizados}
-                  variant="finalizado"
-                  icon={CheckCircle}
-                  onClick={() => openModal('assistencia', 'finalizados')}
-                  ariaLabel="Ver assistências finalizadas"
-                  isLoading={loading}
-                />
-              </div>
-            </div>
+            ))}
           </div>
         </section>
-
       </>
     );
   }

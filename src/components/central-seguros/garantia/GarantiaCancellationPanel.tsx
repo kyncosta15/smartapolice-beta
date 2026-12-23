@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { ChoiceBlock } from '@/components/ui/choice-block';
 import { Loader2, Search, XCircle, FileText, Send, RefreshCw, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -269,16 +270,13 @@ export function GarantiaCancellationPanel() {
                   onChange={(e) => setCreateForm({ ...createForm, additionalInformation: e.target.value })}
                 />
               </div>
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="reemitPolicy"
-                  checked={createForm.reemitPolicy}
-                  onChange={(e) => setCreateForm({ ...createForm, reemitPolicy: e.target.checked })}
-                  className="rounded border-border"
-                />
-                <Label htmlFor="reemitPolicy" className="text-xs">Reemitir apólice?</Label>
-              </div>
+              <ChoiceBlock
+                id="reemitPolicy"
+                checked={createForm.reemitPolicy}
+                onCheckedChange={(checked) => setCreateForm({ ...createForm, reemitPolicy: checked })}
+              >
+                Reemitir apólice?
+              </ChoiceBlock>
               {createForm.reemitPolicy && (
                 <div className="space-y-1">
                   <Label className="text-xs">Nº Apólice Substituta</Label>

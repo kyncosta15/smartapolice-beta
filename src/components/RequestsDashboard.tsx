@@ -1,6 +1,7 @@
 // Dashboard de solicitações para RH
 
 import React, { useState, useEffect } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -453,14 +454,7 @@ export const RequestsDashboard: React.FC = () => {
                     </TableCell>
                     <TableCell>{getStatusBadge(request.status)}</TableCell>
                     <TableCell className="space-x-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={() => setSelectedRequest(request)}
-                      >
-                        <Eye className="h-4 w-4 mr-2" />
-                        Ver detalhes
-                      </Button>
+                      <IconAction icon="show" label="Ver detalhes" className="inline-flex align-middle" onClick={() => setSelectedRequest(request)} />
                       {isCorretora && (request.status === 'recebido' || request.status === 'em_validacao') && (
                         <Button 
                           variant="default" 

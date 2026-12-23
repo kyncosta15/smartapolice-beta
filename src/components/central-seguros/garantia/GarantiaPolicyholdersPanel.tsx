@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { IconAction } from '@/components/ui/icon-action';
 import { Loader2, Users, Search, Building2, Shield, TrendingUp, Eye, X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -361,14 +362,7 @@ export function GarantiaPolicyholdersPanel() {
                         <td className="px-4 py-3 text-right text-muted-foreground">{formatCurrency(p.creditLimitAvailable)}</td>
                         <td className="px-4 py-3 text-muted-foreground text-xs">{location}</td>
                         <td className="px-4 py-3 text-center">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => fetchDetails(p.federalId)}
-                            disabled={detailLoading}
-                          >
-                            <Eye className="size-3.5 mr-1" /> Ver
-                          </Button>
+                          <IconAction icon="show" label="Ver detalhes" className="inline-flex" onClick={() => fetchDetails(p.federalId)} disabled={detailLoading} />
                         </td>
                       </tr>
                     );

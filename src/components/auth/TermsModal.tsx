@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChoiceBlock } from '@/components/ui/choice-block';
 import {
   Dialog,
   DialogContent,
@@ -148,20 +149,9 @@ export function TermsModal({ open, onAccept, userId }: TermsModalProps) {
         </ScrollArea>
 
         <DialogFooter className="p-6 pt-4 border-t flex-col gap-4">
-          <div className="flex items-start gap-3 w-full">
-            <Checkbox
-              id="terms"
-              checked={accepted}
-              onCheckedChange={(checked) => setAccepted(checked === true)}
-              className="mt-1"
-            />
-            <label
-              htmlFor="terms"
-              className="text-sm font-medium leading-relaxed cursor-pointer select-none"
-            >
-              Declaro que li e aceito os Termos de Uso e Autorização acima.
-            </label>
-          </div>
+          <ChoiceBlock id="terms" checked={accepted} onCheckedChange={setAccepted} className="w-full font-medium">
+            Declaro que li e aceito os Termos de Uso e Autorização acima.
+          </ChoiceBlock>
           
           <Button
             onClick={handleAccept}

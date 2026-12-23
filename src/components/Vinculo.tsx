@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { FileText, Users, Building2, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { FileText, Users, Building2 } from 'lucide-react';
+import { IconAction } from '@/components/ui/icon-action';
 import { cn } from '@/lib/utils';
 import { VinculoModal } from './VinculoModal';
 import type { ParsedPolicyData } from '@/utils/policyDataParser';
@@ -19,7 +18,7 @@ export interface VinculoProps {
   className?: string;
 }
 
-interface SegmentCardProps {
+interface SegmentRowProps {
   variant: 'pf' | 'pj';
   label: string;
   sublabel: string;
@@ -29,126 +28,28 @@ interface SegmentCardProps {
   onClick?: () => void;
 }
 
-function SegmentCard({ variant, label, sublabel, Icon, count, percent, onClick }: SegmentCardProps) {
-  const isEmpty = count === 0;
+function SegmentRow({ variant, label, sublabel, Icon, count, percent, onClick }: SegmentRowProps) {
   const pluralized = count === 1 ? 'apólice' : 'apólices';
 
-  // Token classes per variant
-  const tokens = variant === 'pf'
-    ? {
-        bg: 'bg-pf-bg',
-        bgHover: 'hover:bg-pf-bg-hover',
-        border: 'border-pf-border',
-        borderHover: 'hover:border-pf',
-        text: 'text-pf',
-        foreground: 'text-pf-foreground',
-        ring: 'focus-visible:ring-pf',
-        iconBg: 'bg-pf/15',
-        divider: 'border-pf/15',
-        badge: 'bg-pf/10 text-pf-foreground border-transparent',
-        btnBorder: 'border-pf/30',
-        btnHover: 'hover:bg-pf/10',
-      }
-    : {
-        bg: 'bg-pj-bg',
-        bgHover: 'hover:bg-pj-bg-hover',
-        border: 'border-pj-border',
-        borderHover: 'hover:border-pj',
-        text: 'text-pj',
-        foreground: 'text-pj-foreground',
-        ring: 'focus-visible:ring-pj',
-        iconBg: 'bg-pj/15',
-        divider: 'border-pj/15',
-        badge: 'bg-pj/10 text-pj-foreground border-transparent',
-        btnBorder: 'border-pj/30',
-        btnHover: 'hover:bg-pj/10',
-      };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!onClick) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onClick();
-    }
-  };
-
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={handleKeyDown}
-      aria-label={`${label}: ${count} ${pluralized}, ${Math.round(percent)}% do total. Clique para ver detalhes.`}
-      className={cn(
-        'rounded-lg border p-3.5 cursor-pointer transition-all duration-200',
-        'flex flex-col gap-2.5',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-card',
-        tokens.bg,
-        tokens.border,
-        tokens.bgHover,
-        tokens.borderHover,
-        tokens.ring,
-        isEmpty && 'opacity-60'
-      )}
-    >
-      {/* Linha superior */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className={cn('h-8 w-8 rounded-lg flex items-center justify-center shrink-0', tokens.iconBg)}>
-            <Icon className={cn('h-4 w-4', tokens.text)} />
-          </div>
-          <div className="min-w-0">
-            <div className="text-[13px] font-medium text-foreground leading-tight truncate">{label}</div>
-            <div className="text-[11px] text-muted-foreground leading-tight">{sublabel}</div>
-          </div>
-        </div>
-        <Badge
-          variant="outline"
-          className={cn(
-            'text-[11px] font-medium px-1.5 py-0 h-5 shrink-0',
-            isEmpty ? 'bg-muted text-muted-foreground border-transparent' : tokens.badge
-          )}
-        >
-          {Math.round(percent)}%
-        </Badge>
-      </div>
-
-      {/* Divisor */}
-      <div className={cn('border-t', isEmpty ? 'border-border' : tokens.divider)} />
-
-      {/* Linha inferior */}
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="flex items-baseline gap-1.5 min-w-0">
-          <span className={cn('text-[22px] font-medium leading-none', isEmpty ? 'text-muted-foreground' : tokens.text)}>
-            {count}
+    <li className={cn('flex items-center gap-3 py-2.5', count === 0 && 'opacity-60')}>
+      <span
+        aria-hidden="true"
+        className={cn('h-8 w-1 shrink-0 rounded-full', variant === 'pf' ? 'bg-primary' : 'bg-primary/35')}
+      />
+      <span className="w-10 shrink-0 text-right text-xl font-semibold leading-none tabular-nums text-foreground">{count}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-2">
+        <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <span className="min-w-0">
+          <span className="block truncate text-[13px] font-medium leading-tight text-foreground">{label}</span>
+          <span className="block text-[11px] leading-tight text-muted-foreground">
+            {sublabel} · {pluralized}
           </span>
-          <span className="text-[11px] text-muted-foreground">{pluralized}</span>
-        </div>
-        {isEmpty ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={(e) => { e.stopPropagation(); onClick?.(); }}
-            className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-          >
-            Ver
-            <ArrowRight className="ml-1 h-3 w-3" />
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={(e) => { e.stopPropagation(); onClick?.(); }}
-            className={cn('h-7 px-2 text-[11px] bg-transparent', tokens.text, tokens.btnBorder, tokens.btnHover)}
-          >
-            Ver
-            <ArrowRight className="ml-1 h-3 w-3" />
-          </Button>
-        )}
-      </div>
-    </div>
+        </span>
+      </span>
+      <span className="shrink-0 text-sm font-medium tabular-nums text-muted-foreground">{Math.round(percent)}%</span>
+      <IconAction icon="show" label={`Ver apólices de ${label}`} onClick={onClick} />
+    </li>
   );
 }
 
@@ -178,8 +79,8 @@ export function Vinculo({ pessoaFisica, pessoaJuridica, policies, className }: V
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="h-7 w-7 rounded-md bg-accent-icon-bg flex items-center justify-center shrink-0">
-            <FileText className="h-3.5 w-3.5 text-accent-icon" />
+          <div className="h-7 w-7 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
+            <FileText className="h-3.5 w-3.5 text-primary" />
           </div>
           <div className="min-w-0">
             <div className="text-[15px] font-medium text-foreground leading-tight">Vínculo</div>
@@ -193,22 +94,17 @@ export function Vinculo({ pessoaFisica, pessoaJuridica, policies, className }: V
       </div>
 
       {/* Barra de proporção */}
-      <div className="mt-4 mb-4 h-1.5 w-full bg-muted rounded-full overflow-hidden flex">
-        <div
-          className="bg-pf transition-all duration-300"
-          style={{ width: `${pfPercent}%` }}
-          aria-hidden="true"
-        />
-        <div
-          className="bg-pj transition-all duration-300"
-          style={{ width: `${pjPercent}%` }}
-          aria-hidden="true"
-        />
+      <div
+        className="mt-4 mb-2 flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full bg-muted"
+        role="img"
+        aria-label={`Pessoa Física ${Math.round(pfPercent)}%, Pessoa Jurídica ${Math.round(pjPercent)}%`}
+      >
+        <div className="bg-primary transition-all duration-300 motion-reduce:transition-none" style={{ width: `${pfPercent}%` }} />
+        <div className="bg-primary/35 transition-all duration-300 motion-reduce:transition-none" style={{ width: `${pjPercent}%` }} />
       </div>
 
-      {/* Grid de cards */}
-      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3">
-        <SegmentCard
+      <ul className="divide-y divide-border">
+        <SegmentRow
           variant="pf"
           label="Pessoa Física"
           sublabel="CPF"
@@ -217,7 +113,7 @@ export function Vinculo({ pessoaFisica, pessoaJuridica, policies, className }: V
           percent={pfPercent}
           onClick={handlePf}
         />
-        <SegmentCard
+        <SegmentRow
           variant="pj"
           label="Pessoa Jurídica"
           sublabel="CNPJ"
@@ -226,7 +122,7 @@ export function Vinculo({ pessoaFisica, pessoaJuridica, policies, className }: V
           percent={pjPercent}
           onClick={handlePj}
         />
-      </div>
+      </ul>
 
       {policies && (
         <VinculoModal

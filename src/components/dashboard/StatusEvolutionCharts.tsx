@@ -1,10 +1,10 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar, TrendingUp } from 'lucide-react';
-import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { formatCurrency } from '@/utils/currencyFormatter';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { getChartColor } from '@/utils/statusColors';
+import { StatusSquares } from './StatusSquares';
 
 interface StatusEvolutionChartsProps {
   statusDistribution: Array<{ name: string; value: number }>;
@@ -14,36 +14,6 @@ interface StatusEvolutionChartsProps {
 
 export function StatusEvolutionCharts({ statusDistribution, monthlyEvolution }: StatusEvolutionChartsProps) {
   const isMobile = useIsMobile();
-
-  const getStatusColor = (statusName: string) => {
-    const statusMap: Record<string, string> = {
-      ATIVA: 'ativa',
-      VIGENTE: 'vigente',
-      VENCIDA: 'vencida',
-      'ANOS ANTERIORES': 'anos_anteriores',
-      VENCENDO: 'vencendo',
-      'A VENCER': 'vencendo',
-      'NÃO RENOVADA': 'nao_renovada',
-      CANCELADO: 'nao_renovada',
-      SUSPENSO: 'pendente_analise',
-      'AGUARDANDO EMISSÃO': 'aguardando_emissao',
-      RENOVADO: 'aguardando_emissao',
-    };
-    // Paleta refinada: usa cores próprias para o gráfico em vez do default
-    const customPalette: Record<string, string> = {
-      ativa: '#10b981',           // Emerald — vivo e legível em ambos modos
-      vigente: '#10b981',
-      vencendo: '#f59e0b',        // Âmbar — alerta sem ser agressivo
-      anos_anteriores: '#64748b', // Slate — neutro elegante
-      nao_renovada: '#ef4444',
-      vencida: '#ef4444',
-      renovada: '#3b82f6',
-      aguardando_emissao: '#6366f1',
-      pendente_analise: '#eab308',
-    };
-    const mappedStatus = statusMap[statusName.toUpperCase()] || statusName.toLowerCase().replace(/\s+/g, '_');
-    return customPalette[mappedStatus] || getChartColor(mappedStatus);
-  };
 
   return (
     <div className={`w-full ${isMobile ? 'space-y-3 px-1' : 'grid grid-cols-1 lg:grid-cols-2 gap-6'} print-status-charts overflow-hidden`}>
@@ -63,98 +33,8 @@ export function StatusEvolutionCharts({ statusDistribution, monthlyEvolution }: 
             Total: {statusDistribution.reduce((sum, item) => sum + item.value, 0)} apólices
           </div>
         </CardHeader>
-        <CardContent className={`${isMobile ? 'p-2 pt-1' : 'pt-6'} w-full overflow-hidden`}>
-          <div className={`${isMobile ? 'h-32' : 'h-80'} w-full`}>
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <defs>
-                  {statusDistribution.map((entry, index) => (
-                    <linearGradient key={`gradient-${entry.name}`} id={`statusGradient-${index}`} x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor={getStatusColor(entry.name)} stopOpacity={1} />
-                      <stop offset="100%" stopColor={getStatusColor(entry.name)} stopOpacity={0.7} />
-                    </linearGradient>
-                  ))}
-                </defs>
-                <Pie
-                  data={statusDistribution}
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={isMobile ? 40 : 100}
-                  innerRadius={isMobile ? 15 : 40}
-                  dataKey="value"
-                  label={
-                    isMobile
-                      ? false
-                      : ({ name, percent, value, x, y, cx }: any) => (
-                          <text
-                            x={x}
-                            y={y}
-                            fill="hsl(var(--foreground))"
-                            textAnchor={x > cx ? 'start' : 'end'}
-                            dominantBaseline="central"
-                            fontSize={12}
-                            fontWeight={500}
-                          >
-                            {`${name}: ${value} (${(percent * 100).toFixed(1)}%)`}
-                          </text>
-                        )
-                  }
-                  labelLine={{ stroke: 'hsl(var(--muted-foreground))', strokeWidth: 1, strokeOpacity: 0.5 }}
-                  fontSize={isMobile ? 8 : 12}
-                >
-                  {statusDistribution.map((entry, index) => (
-                    <Cell
-                      key={`status-cell-${entry.name}-${index}`}
-                      fill={`url(#statusGradient-${index})`}
-                      stroke="hsl(var(--card))"
-                      strokeWidth={1}
-                    />
-                  ))}
-                </Pie>
-                <Tooltip
-                  formatter={(value, name) => [`${value} apólices`, name]}
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--popover))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    color: 'hsl(var(--popover-foreground))',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
-                    fontSize: isMobile ? '10px' : '14px',
-                  }}
-                  itemStyle={{ color: 'hsl(var(--popover-foreground))' }}
-                  labelStyle={{ color: 'hsl(var(--popover-foreground))' }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          {/* Legenda */}
-          <div
-            className={`${
-              isMobile ? 'mt-2 grid grid-cols-2 gap-1' : 'mt-4 grid grid-cols-1 gap-3'
-            } bg-muted/30 p-2 rounded-xl border border-border`}
-          >
-            {statusDistribution.map((entry) => (
-              <div
-                key={`legend-${entry.name}`}
-                className={`flex items-center gap-1.5 ${isMobile ? 'text-xs' : 'text-sm justify-between'}`}
-              >
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <div
-                    className={`${isMobile ? 'w-2 h-2' : 'w-3 h-3'} rounded-full flex-shrink-0`}
-                    style={{ background: getStatusColor(entry.name) }}
-                  />
-                  <span className="font-medium text-foreground truncate">{entry.name}</span>
-                </div>
-                {!isMobile ? (
-                  <span className="font-semibold text-foreground bg-muted px-2 py-0.5 rounded-md text-xs flex-shrink-0">
-                    {entry.value}
-                  </span>
-                ) : (
-                  <span className="text-xs font-semibold text-foreground flex-shrink-0">{entry.value}</span>
-                )}
-              </div>
-            ))}
-          </div>
+        <CardContent className={`${isMobile ? 'p-3' : 'p-6'} w-full`}>
+          <StatusSquares data={statusDistribution} />
         </CardContent>
       </Card>
 
