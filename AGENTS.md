@@ -8,3 +8,5 @@
 - Keep endorsement document classification separate from issuance status so document grouping never grants coverage to a proposal or calculation.
 - Use IconAction for view/edit/delete row actions and ChoiceBlock for checkbox options in dialogs so icons, labels and selected states stay consistent.
 - Draw dashboard charts with theme tokens through the shared tone scale (charts/tones) rather than hard-coded hex colours so light and dark themes match.
+- Load Three.js scenes (src/three) only through dynamic import from their React wrappers, with a static fallback when WebGL is missing and dispose on unmount, so 3D never weighs on the main bundle or leaks GPU memory.
+- Render the brand through BrandLogo and theme colours through the semantic tokens (primary, soft, track, ok, warn, bad) rather than palette classes so light, dark and the always-light public pages stay consistent.

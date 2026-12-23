@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { VehicleSpotInfo, VehicleViewerHandle } from '@/three/vehicleViewer';
 import { getVehicleIllustrationKind } from '@/utils/vehicleIllustration';
-import { VehicleThumbnail } from './VehicleThumbnail';
+import { vehicleImages } from './VehicleThumbnail';
 
 interface Vehicle3DStageProps {
   /** Categoria cadastrada do veículo; define o modelo exibido (caminhão, carro ou moto). */
@@ -49,7 +49,7 @@ export function Vehicle3DStage({ categoria }: Vehicle3DStageProps) {
       {state !== 'ready' && (
         <div className="absolute inset-0 grid place-items-center">
           <div className={state === 'loading' ? 'animate-pulse motion-reduce:animate-none' : undefined}>
-            <VehicleThumbnail category={categoria} className="h-40 w-40 bg-transparent sm:h-52 sm:w-52" />
+            <img src={vehicleImages[kind]} alt="" className="h-40 w-40 object-contain sm:h-52 sm:w-52" />
           </div>
         </div>
       )}

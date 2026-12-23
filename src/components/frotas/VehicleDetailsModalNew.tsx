@@ -58,6 +58,8 @@ interface VehicleDetailsModalNewProps {
   defaultTab?: string;
 }
 
+import { Vehicle3DStage } from './Vehicle3DStage';
+
 export function VehicleDetailsModalNew({ 
   veiculo, 
   open, 
@@ -249,7 +251,7 @@ export function VehicleDetailsModalNew({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[95vw] max-w-6xl h-[95vh] max-h-[95vh] overflow-hidden flex flex-col p-0">
-        <DialogHeader className="shrink-0 pb-4 px-6 pt-5 border-b bg-gradient-to-b from-muted/30 to-background">
+        <DialogHeader className="shrink-0 pb-4 px-6 pt-5 border-b border-border">
           <DialogTitle className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
               <div className="p-2.5 bg-primary/10 rounded-xl shrink-0">
@@ -357,6 +359,8 @@ export function VehicleDetailsModalNew({
 
             <div className="flex-1 overflow-y-auto px-4 md:px-6 py-5 bg-muted/20">
               <LazyTabContent activeValue={activeTab} value="veiculo" className="mt-0 space-y-5">
+                {/* Veículo 3D da categoria — só existe com o modal aberto nesta aba */}
+                {open && <Vehicle3DStage categoria={formData.categoria || veiculo.categoria} />}
                 {/* Bloco: Identificação */}
                 <div className="bg-card rounded-2xl border border-border/60 p-5 md:p-6 shadow-sm">
                   <div className="flex items-center justify-between mb-5">

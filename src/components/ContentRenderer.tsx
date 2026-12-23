@@ -103,7 +103,7 @@ export function ContentRenderer({
   // Para administradores, sempre mostrar dashboard administrativo na home e relatórios
   if (user?.role === 'administrador' && (activeSection === 'home' || activeSection === 'reports')) {
     return (
-      <div className="p-6">
+      <div>
         <AdminDashboardNew 
           policies={extractedPolicies}
           allUsers={allUsers}
@@ -115,7 +115,7 @@ export function ContentRenderer({
   // Para clientes, mostrar dashboard normal na home
   if (activeSection === 'home') {
     return (
-      <div className="p-6">
+      <div>
         <DynamicDashboard 
           policies={extractedPolicies}
           viewMode="client"
@@ -143,7 +143,7 @@ export function ContentRenderer({
   switch (activeSection) {
     case 'policies':
       return (
-        <div className="p-6">
+        <div>
           <MyPolicies
             initialStatusFilter={uploadViewState?.initialStatusFilter}
             highlightPolicyId={uploadViewState?.highlightPolicyId}
@@ -154,7 +154,7 @@ export function ContentRenderer({
 
     case 'upload':
       return (
-        <div className="p-6">
+        <div>
           <EnhancedPDFUpload
             onPolicyExtracted={onPolicyExtracted}
             onUploadComplete={onUploadComplete}
@@ -164,28 +164,28 @@ export function ContentRenderer({
 
     case 'clients':
       return (
-        <div className="p-6">
+        <div>
           <ClientsList />
         </div>
       );
 
     case 'users':
       return (
-        <div className="p-6">
+        <div>
           <VidasBeneficiarios allPolicies={allPolicies} />
         </div>
       );
 
     case 'contatos':
       return (
-        <div className="p-6">
+        <div>
           <ContactSection />
         </div>
       );
 
     case 'reports':
       return (
-        <div className="p-6">
+        <div>
           <ExportDashboard />
         </div>
       );
@@ -199,7 +199,7 @@ export function ContentRenderer({
 
     case 'installments':
       return (
-        <div className="p-6">
+        <div>
           <InstallmentsDashboard policies={extractedPolicies} />
           <div className="mt-8 grid gap-6">
             {extractedPolicies.map((policy, index) => (
@@ -215,21 +215,21 @@ export function ContentRenderer({
 
     case 'charts':
       return (
-        <div className="p-6">
+        <div>
           <ChartsSection detailed={true} policies={convertToChartData(extractedPolicies)} />
         </div>
       );
 
     case 'export':
       return (
-        <div className="p-6">
+        <div>
           <ExportDashboard />
         </div>
       );
 
     case 'claims':
       return (
-        <div className="p-6">
+        <div>
           <SinistrosManagement 
             allPolicies={allPolicies}
             onPolicyUpdate={onPolicyUpdate}
@@ -245,7 +245,7 @@ export function ContentRenderer({
 
     case 'veiculos':
       return (
-        <div className="p-6">
+        <div>
           <VeiculosManagement 
             allPolicies={allPolicies}
             onPolicyUpdate={onPolicyUpdate}
@@ -256,14 +256,14 @@ export function ContentRenderer({
 
     case 'regional-metrics':
       return (
-        <div className="p-6">
+        <div>
           <RegionalMetrics />
         </div>
       );
 
     case 'n8n-data-tester':
       return (
-        <div className="p-6">
+        <div>
           <N8NDataTester />
         </div>
       );
@@ -285,7 +285,7 @@ export function ContentRenderer({
 
     default:
       return (
-        <div className="p-6">
+        <div>
           <DynamicDashboard 
             policies={extractedPolicies}
             viewMode={user?.role === 'administrador' ? 'admin' : 'client'}
