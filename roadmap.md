@@ -18,3 +18,6 @@
 - [x] (e) Upload de apólices em etapas (enviar, leitura, resultado). Etapa "conferir dados antes de salvar" e "usar um exemplo" ficaram de fora: não existem no sistema.
 - [x] (f) Veículo 3D só no modal do veículo, pela categoria, com fallback sem WebGL e descarte ao fechar; miniaturas da lista geradas dos mesmos modelos.
 - [ ] Conferir as telas internas com login real (sem sessão de teste disponível).
+# Tela única de entrada (tela-unica.zip)
+- [x] Rota inicial e rota de login na mesma tela, com cadastro no mesmo painel e botão Voltar.
+- [x] Cena 3D portada por inteiro, animando sempre, com pausar/retomar, carga sob demanda, fallback sem WebGL e descarte ao sair.

@@ -3,21 +3,16 @@ import type { OperationSceneHandle } from '@/three/operationScene';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { cn } from '@/lib/utils';
 
-/** Paradas do passeio da câmera, na mesma ordem da cena. */
-export const OPERATION_STOPS = [
-  { kind: 'Visão geral', title: 'Sua operação em um painel' },
-  { kind: 'Frota', title: 'Veículos no pátio' },
-  { kind: 'Apólice', title: 'Galpão segurado' },
-  { kind: 'Colaboradores', title: 'Equipe e benefícios' },
-] as const;
-
 export interface OperationArtHandle {
+  /** Leva a câmera até a parada indicada. */
   go: (index: number) => void;
+  /** Pausa (true) ou retoma (false) a animação. */
+  pause: (paused: boolean) => void;
 }
 
 interface OperationArtProps {
   className?: string;
-  /** Chamado quando a câmera muda de parada. */
+  /** Chamado quando a câmera parte para outra parada. */
   onStopChange?: (index: number) => void;
   /** Avisado quando a cena 3D está no ar (false no fallback sem WebGL). */
   onReady?: (ready: boolean) => void;
@@ -25,8 +20,10 @@ interface OperationArtProps {
 }
 
 /**
- * Área da cena 3D das páginas públicas. O Three.js é baixado sob demanda; sem WebGL
+ * Área da cena 3D da tela de entrada. O Three.js é baixado sob demanda; sem WebGL
  * (ou se o download falhar) fica um fundo estático com o símbolo da marca.
+ * Esta cena anima sempre, inclusive com "reduzir movimento" ligado (decisão do produto,
+ * válida só aqui): o controle de quem usa é o botão de pausar da tela.
  */
 export const OperationArt = forwardRef<OperationArtHandle, OperationArtProps>(
   ({ className, onStopChange, onReady, children }, ref) => {
@@ -36,16 +33,21 @@ export const OperationArt = forwardRef<OperationArtHandle, OperationArtProps>(
     const callbacks = useRef({ onStopChange, onReady });
     callbacks.current = { onStopChange, onReady };
 
-    useImperativeHandle(ref, () => ({ go: (index) => scene.current?.go(index) }), []);
+    useImperativeHandle(
+      ref,
+      () => ({
+        go: (index) => scene.current?.go(index),
+        pause: (paused) => scene.current?.pause(paused),
+      }),
+      [],
+    );
 
     useEffect(() => {
       let cancelled = false;
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       import('@/three/operationScene')
         .then(({ mountOperationScene }) => {
           if (cancelled || !host.current) return;
           const handle = mountOperationScene(host.current, {
-            calm,
             onStop: (index) => callbacks.current.onStopChange?.(index),
           });
           scene.current = handle;
@@ -65,11 +67,10 @@ export const OperationArt = forwardRef<OperationArtHandle, OperationArtProps>(
     }, []);
 
     return (
-      <div
+      <aside
         ref={host}
         className={cn('relative overflow-hidden bg-public-bg [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full [&>canvas]:cursor-grab', className)}
         aria-label="Animação 3D da operação: sede, frota, galpão e equipe"
-        role="img"
       >
         {failed && (
           <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
@@ -77,7 +78,7 @@ export const OperationArt = forwardRef<OperationArtHandle, OperationArtProps>(
           </div>
         )}
         {children}
-      </div>
+      </aside>
     );
   },
 );

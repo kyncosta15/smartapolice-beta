@@ -3,24 +3,39 @@ import { AuthPage } from '@/components/AuthPage';
 import { Link, useNavigate } from 'react-router-dom';
 import { BootProgressBar } from '@/components/BootLoader';
 import { useAuth } from '@/contexts/AuthContext';
-import { ClientsSocialProof } from '@/components/auth/ClientsSocialProof';
-import { OperationArt, OPERATION_STOPS, type OperationArtHandle } from '@/components/brand/OperationArt';
-import { cn } from '@/lib/utils';
+import { OperationArt, type OperationArtHandle } from '@/components/brand/OperationArt';
+import { BrandIcon } from '@/components/ui/brand-icon';
 
-const features = [
-  'Apólices e renovações',
-  'Gestão de frotas e veículos',
-  'Colaboradores e benefícios',
-  'Documentos centralizados',
-  'Dashboards e relatórios',
+const line = { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+const TruckIcon = () => (
+  <span aria-hidden="true" className="inline-flex size-5 shrink-0">
+    <svg {...line} strokeWidth="1.5" className="h-full w-full">
+      <path d="M3 6h11v10H9M14 10h4l3 3v3h-2M5 16H3V6" />
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+    </svg>
+  </span>
+);
+
+// Cada botão leva a câmera a uma parada da cena.
+const POINTS = [
+  { label: 'Reduza custos', stop: 0, icon: <BrandIcon name="chart" /> },
+  { label: 'Centralize documentos', stop: 2, icon: <BrandIcon name="document" /> },
+  { label: 'Gerencie seus ativos', stop: 1, icon: <TruckIcon /> },
 ];
 
-const SmartApoliceAuthContent = () => {
+const pointButton =
+  'group flex h-[42px] items-center gap-2 rounded-full bg-white/95 pl-[13px] pr-4 text-[13px] font-medium text-foreground shadow-[0_6px_18px_rgba(20,40,100,.1)] transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground max-[860px]:w-[42px] max-[860px]:justify-center max-[860px]:px-0';
+
+/** Tela única de entrada: cena 3D ao lado e, no mesmo painel, entrar ou criar conta. */
+const SmartApoliceAuth = () => {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
   const art = useRef<OperationArtHandle>(null);
   const [stop, setStop] = useState(0);
   const [sceneReady, setSceneReady] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (user && profile) {
@@ -34,57 +49,66 @@ const SmartApoliceAuthContent = () => {
 
   const showLoadingOverlay = !!user;
   const loadingMessage = !profile ? 'Carregando seu perfil...' : 'Redirecionando...';
-  const current = OPERATION_STOPS[stop];
+
+  const togglePause = () => {
+    const next = !paused;
+    setPaused(next);
+    art.current?.pause(next);
+  };
 
   return (
-    <div className="sc-light bg-public-bg text-foreground">
-      <main className="grid min-h-screen grid-cols-1 grid-rows-[auto_1fr] min-[861px]:grid-cols-2 min-[861px]:grid-rows-1">
+    <div className="sc-light bg-card text-foreground">
+      <main className="grid min-h-screen grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] min-[861px]:grid-cols-[minmax(0,1.35fr)_minmax(400px,1fr)] min-[861px]:grid-rows-1">
         <OperationArt
           ref={art}
           onStopChange={setStop}
           onReady={setSceneReady}
-          className="h-[300px] w-full min-[861px]:sticky min-[861px]:top-0 min-[861px]:h-screen min-[861px]:w-[calc(100%+40px)] min-[861px]:after:pointer-events-none min-[861px]:after:absolute min-[861px]:after:inset-x-0 min-[861px]:after:bottom-0 min-[861px]:after:h-[210px] min-[861px]:after:bg-gradient-to-b min-[861px]:after:from-transparent min-[861px]:after:to-public-bg"
+          className="h-[300px] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-[1] before:h-[100px] before:bg-gradient-to-b before:from-public-bg/95 before:from-35% before:to-transparent after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-[1] after:h-20 after:bg-gradient-to-b after:from-transparent after:to-public-bg/95 min-[861px]:sticky min-[861px]:top-0 min-[861px]:h-screen min-[861px]:before:h-[190px] min-[861px]:after:h-[130px]"
         >
-          {sceneReady && (
-            <>
-              <div className="absolute left-6 top-6 z-[2] hidden w-[264px] rounded-[14px] bg-white/95 px-[18px] py-4 shadow-[0_10px_30px_rgba(20,40,100,.12)] min-[861px]:block" aria-live="polite">
-                <small className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-primary">{current.kind}</small>
-                <b className="mt-1 block text-base font-semibold tracking-[-0.01em]">{current.title}</b>
-              </div>
-              <div className="absolute bottom-[30px] left-10 z-[2] hidden gap-1.5 min-[861px]:flex">
-                {OPERATION_STOPS.map((item, index) => (
-                  <button
-                    key={item.kind}
-                    type="button"
-                    aria-label={`Ver ${item.kind}`}
-                    aria-current={index === stop}
-                    onClick={() => art.current?.go(index)}
-                    className="group relative h-4 w-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <span className={cn('absolute inset-x-0 top-1.5 h-[3px] rounded-sm transition-colors motion-reduce:transition-none', index === stop ? 'bg-primary' : 'bg-[#c3cbe0]')} />
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-          <p className="pointer-events-none absolute bottom-[62px] left-10 right-20 z-[2] hidden text-[clamp(22px,2.1vw,30px)] font-semibold leading-[1.2] tracking-[-0.025em] min-[861px]:block">
+          <p className="pointer-events-none absolute left-5 right-5 top-[18px] z-[2] text-xl font-semibold leading-[1.14] tracking-[-0.03em] min-[861px]:left-9 min-[861px]:right-9 min-[861px]:top-[34px] min-[861px]:text-[clamp(24px,2.4vw,34px)]">
             Transforme a gestão
             <br />
             da sua empresa.
           </p>
+          {sceneReady && (
+            <div className="absolute inset-x-3 bottom-3 z-[2] flex justify-center gap-2 min-[861px]:inset-x-9 min-[861px]:bottom-7 min-[861px]:flex-wrap min-[861px]:justify-start">
+              {POINTS.map((point) => (
+                <button
+                  key={point.label}
+                  type="button"
+                  aria-pressed={point.stop === stop}
+                  aria-label={point.label}
+                  title={point.label}
+                  onClick={() => art.current?.go(point.stop)}
+                  className={pointButton}
+                >
+                  <span className="inline-flex text-primary group-aria-pressed:text-primary-foreground">{point.icon}</span>
+                  <span className="max-[860px]:hidden">{point.label}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-pressed={paused}
+                aria-label={paused ? 'Retomar animação' : 'Pausar animação'}
+                title={paused ? 'Retomar animação' : 'Pausar animação'}
+                onClick={togglePause}
+                className={`${pointButton} w-[42px] justify-center !px-0 min-[861px]:ml-auto`}
+              >
+                <svg width="16" height="16" {...line} strokeWidth="2" aria-hidden="true">
+                  <path d={paused ? 'M8 5l11 7-11 7z' : 'M9 6v12M15 6v12'} />
+                </svg>
+              </button>
+            </div>
+          )}
         </OperationArt>
 
-        <section className="relative z-[1] -mt-8 flex flex-col items-center rounded-t-[32px] bg-card px-6 pb-5 pt-7 min-[861px]:mt-0 min-[861px]:rounded-l-[36px] min-[861px]:rounded-tr-none min-[861px]:px-8 min-[861px]:pb-6 min-[861px]:pt-9">
+        <section className="flex flex-col items-center justify-start px-6 pb-6 pt-7 min-[861px]:min-h-screen min-[861px]:justify-center min-[861px]:px-8 min-[861px]:pt-10">
           <AuthPage />
-
-          <div className="w-full max-w-[420px] text-center">
-            <ClientsSocialProof />
-            <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">{features.join(' · ')}</p>
-          </div>
-
-          <footer className="mt-5 flex flex-wrap justify-center gap-[18px] text-xs text-muted-foreground">
+          <footer className="mt-auto flex w-full max-w-[340px] justify-between pt-7 text-xs text-muted-foreground min-[861px]:mt-7 min-[861px]:pt-0">
             <span>© {new Date().getFullYear()} RCorp</span>
-            <Link to="/status" className="hover:text-foreground">Status do sistema</Link>
+            <Link to="/status" className="rounded-sm hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Status do sistema
+            </Link>
           </footer>
         </section>
       </main>
@@ -103,10 +127,6 @@ const SmartApoliceAuthContent = () => {
       )}
     </div>
   );
-};
-
-const SmartApoliceAuth = () => {
-  return <SmartApoliceAuthContent />;
 };
 
 export default SmartApoliceAuth;

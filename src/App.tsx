@@ -14,7 +14,6 @@ import PointerEventsGuard from '@/components/PointerEventsGuard';
 import AuthGuard from '@/components/AuthGuard';
 import BootLoader from '@/components/BootLoader';
 
-const LandingPage = lazy(() => import('@/components/LandingPage').then((module) => ({ default: module.LandingPage })));
 const SystemSelection = lazy(() => import('@/components/SystemSelection'));
 const SmartApoliceAuth = lazy(() => import('@/components/SmartApoliceAuth'));
 const SmartBeneficiosAuthFunctional = lazy(() => import('@/components/SmartBeneficiosAuthFunctional'));
@@ -119,7 +118,8 @@ const App = () => {
                 <BrowserRouter>
                   <Suspense fallback={<RouteFallback />}>
                     <Routes>
-                      <Route path="/" element={<LandingPage />} />
+                      {/* Tela única de entrada: a página inicial e o login mostram a mesma tela. */}
+                      <Route path="/" element={<SmartApoliceAuth />} />
                       <Route path="/status" element={<SystemStatusPage />} />
                       <Route path="/system-selection" element={<SystemSelection />} />
                       <Route path="/auth" element={<SystemSelection />} />

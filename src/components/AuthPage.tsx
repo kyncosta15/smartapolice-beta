@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CheckCircle, XCircle, Loader2, AlertTriangle, WifiOff } from 'lucide-react';
 import { useAuth, UserRole } from '@/contexts/AuthContext';
@@ -11,14 +10,15 @@ import { useClienteLookup } from '@/hooks/useClienteLookup';
 import { translateAuthError } from '@/lib/authErrorMessages';
 import { useSystemStatus } from '@/hooks/useSystemStatus';
 import { BrandLogo } from '@/components/brand/BrandLogo';
+import { BrandIcon, type BrandIconName } from '@/components/ui/brand-icon';
 import { cn } from '@/lib/utils';
 
 const fieldBox =
-  'peer h-[52px] w-full rounded-[10px] border border-input bg-card px-3.5 pb-0.5 pt-[18px] text-[15px] text-foreground outline-none transition-colors focus:border-primary motion-reduce:transition-none';
+  'peer h-[52px] w-full rounded-[14px] border border-input bg-card px-3.5 pb-0.5 pt-[18px] text-[15px] text-foreground outline-none transition-colors focus:border-primary motion-reduce:transition-none';
 const floatLabel =
   'pointer-events-none absolute left-[15px] top-[17px] text-sm text-muted-foreground transition-all duration-200 peer-focus:top-[7px] peer-focus:text-[11px] peer-[:not(:placeholder-shown)]:top-[7px] peer-[:not(:placeholder-shown)]:text-[11px] motion-reduce:transition-none';
 const goButton =
-  'mt-3 inline-flex h-[50px] w-full items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none';
+  'mt-2 inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-primary text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none';
 
 /** Campo com rótulo flutuante, como no novo login. */
 function FloatField({ label, className, children, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
@@ -31,13 +31,16 @@ function FloatField({ label, className, children, ...props }: React.InputHTMLAtt
   );
 }
 
-const EyeIcon = ({ off }: { off: boolean }) => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-    <circle cx="12" cy="12" r="3" />
-    {off && <path d="M4 4l16 16" />}
-  </svg>
-);
+/** Campo da tela de entrar: ícone à esquerda e destaque azul no foco. */
+function IconField({ icon, children, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { icon: BrandIconName }) {
+  return (
+    <div className="flex h-[52px] items-center gap-3 rounded-[14px] border border-input bg-card px-3.5 text-muted-foreground transition-[border-color,box-shadow,color] duration-200 focus-within:border-primary focus-within:text-primary focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)] motion-reduce:transition-none">
+      <BrandIcon name={icon} />
+      <input className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground" {...props} />
+      {children}
+    </div>
+  );
+}
 
 export const AuthPage = () => {
   const { login, register, isLoading } = useAuth();
@@ -255,45 +258,31 @@ export const AuthPage = () => {
     else setMode('login');
   };
 
-  const backClass =
-    'absolute left-4 top-3.5 z-10 inline-flex h-[42px] items-center gap-2 rounded-full border border-input bg-card pl-3.5 pr-[18px] text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary min-[861px]:left-6 min-[861px]:top-[22px] motion-reduce:transition-none';
-  const backIcon = (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  );
-
   return (
     <>
-      {isRegister ? (
-        <button type="button" onClick={goBack} className={backClass}>
-          {backIcon}
-          <span>Voltar</span>
-        </button>
-      ) : (
-        <Link to="/" className={backClass}>
-          {backIcon}
-          <span>Voltar</span>
-        </Link>
-      )}
-
-      <div className={cn('m-auto w-full text-center', isRegister ? 'max-w-[420px] pb-7 pt-[52px] min-[861px]:pb-6 min-[861px]:pt-14' : 'max-w-[320px] pb-7 pt-12 min-[861px]:py-6')}>
-        <div className="flex justify-center">
-          <BrandLogo tone="color" className={isRegister ? 'h-[25px]' : 'h-[34px]'} />
-        </div>
-        <h1 className={cn('text-[26px] font-semibold tracking-[-0.025em]', isRegister ? 'mt-6' : 'mt-7 min-[861px]:mt-10')}>
+      <div className={cn('m-auto w-full max-[860px]:mx-0 max-[860px]:mb-0 max-[860px]:mt-0', isRegister ? 'max-w-[400px]' : 'max-w-[340px]')}>
+        {isRegister && (
+          <button
+            type="button"
+            onClick={goBack}
+            className="mb-7 inline-flex h-[42px] items-center gap-2 rounded-full border border-input bg-card pl-3.5 pr-[18px] text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+          >
+            <BrandIcon name="back" className="size-[18px]" />
+            <span>Voltar</span>
+          </button>
+        )}
+        <BrandLogo tone="color" className={isRegister ? 'h-auto w-[150px]' : 'h-auto w-[200px]'} />
+        <h1 className={cn('text-2xl font-semibold tracking-[-0.025em]', isRegister ? 'mt-7' : 'mb-5 mt-10 max-[860px]:mt-7')}>
           {isRegister ? 'Crie sua conta' : 'Acesse sua conta'}
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          {!isRegister
-            ? 'Apólices, frotas e colaboradores em um só painel.'
-            : step === 1
-              ? 'Etapa 1 de 2 — quem é você'
-              : 'Etapa 2 de 2 — seu acesso'}
-        </p>
+        {isRegister && (
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            {step === 1 ? 'Etapa 1 de 2 — quem é você' : 'Etapa 2 de 2 — seu acesso'}
+          </p>
+        )}
 
         {!isRegister ? (
-          <form onSubmit={handleLogin} className="mt-7 grid gap-3 text-left animate-sc-up motion-reduce:animate-none">
+          <form onSubmit={handleLogin} className="grid gap-2.5 animate-sc-up motion-reduce:animate-none">
             {(systemStatus === 'offline' || systemStatus === 'degraded') && (
               <div
                 className={cn(
@@ -312,50 +301,53 @@ export const AuthPage = () => {
                 </div>
               </div>
             )}
-            <FloatField
+            <IconField
               id="login-email"
-              label="E-mail"
+              icon="message"
               type="email"
               autoComplete="email"
+              placeholder="E-mail"
+              aria-label="E-mail"
               value={loginData.email}
               onChange={(e) => setLoginData((prev) => ({ ...prev, email: e.target.value }))}
               required
             />
-            <FloatField
+            <IconField
               id="login-password"
-              label="Senha"
+              icon="lock"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
-              className="pr-12"
+              placeholder="Senha"
+              aria-label="Senha"
               value={loginData.password}
               onChange={(e) => setLoginData((prev) => ({ ...prev, password: e.target.value }))}
               required
             >
               <button
                 type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowPassword((v) => !v);
-                }}
+                onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                className="absolute right-2 top-[9px] grid size-[34px] place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                className="grid size-8 flex-none place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <EyeIcon off={showPassword} />
+                <BrandIcon name={showPassword ? 'hide' : 'show'} />
               </button>
-            </FloatField>
+            </IconField>
             <button type="submit" className={goButton} disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
-                  <Spinner className="mr-2 size-4" />
+                  <Spinner className="size-4" />
                   Entrando...
                 </>
               ) : (
-                'Entrar'
+                <>
+                  Entrar
+                  <BrandIcon name="arrowRight" />
+                </>
               )}
             </button>
           </form>
         ) : (
-          <form onSubmit={handleRegister} className="mt-7 grid gap-3 text-left animate-sc-up motion-reduce:animate-none">
+          <form onSubmit={handleRegister} className="mt-6 grid gap-3 animate-sc-up motion-reduce:animate-none">
             {step === 1 ? (
               <fieldset className="grid min-w-0 gap-3">
                 <div className="flex justify-center gap-6" role="group" aria-label="Tipo de Pessoa">
@@ -449,10 +441,10 @@ export const AuthPage = () => {
                   />
                 )}
 
-                <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 min-[460px]:max-[860px]:grid-cols-2 min-[1100px]:grid-cols-2">
                   <div className="relative">
                     <Select value={registerData.role} onValueChange={(value: UserRole) => setRegisterData((prev) => ({ ...prev, role: value }))}>
-                      <SelectTrigger id="register-role" aria-label="Tipo de conta" className="h-[52px] rounded-[10px] px-3.5 pb-0.5 pt-[18px] text-[15px]">
+                      <SelectTrigger id="register-role" aria-label="Tipo de conta" className="h-[52px] rounded-[14px] px-3.5 pb-0.5 pt-[18px] text-[15px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -471,7 +463,7 @@ export const AuthPage = () => {
                       value={registerData.classification}
                       onValueChange={(value: 'Corretora' | 'Gestão RH') => setRegisterData((prev) => ({ ...prev, classification: value }))}
                     >
-                      <SelectTrigger id="register-classification" aria-label="Classificação" className="h-[52px] rounded-[10px] px-3.5 pb-0.5 pt-[18px] text-[15px]">
+                      <SelectTrigger id="register-classification" aria-label="Classificação" className="h-[52px] rounded-[14px] px-3.5 pb-0.5 pt-[18px] text-[15px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -504,7 +496,7 @@ export const AuthPage = () => {
                   value={registerData.phone}
                   onChange={(e) => setRegisterData((prev) => ({ ...prev, phone: e.target.value }))}
                 />
-                <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 min-[460px]:max-[860px]:grid-cols-2 min-[1100px]:grid-cols-2">
                   <FloatField
                     id="register-password"
                     label="Senha *"
@@ -549,7 +541,7 @@ export const AuthPage = () => {
         )}
 
         {!isRegister && (
-          <p className="mt-5 text-[13px] text-muted-foreground">
+          <p className="mt-3 text-center text-[13px] text-muted-foreground">
             Ainda não tem conta?
             <button
               type="button"

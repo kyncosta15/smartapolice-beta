@@ -10,3 +10,4 @@
 - Draw dashboard charts with theme tokens through the shared tone scale (charts/tones) rather than hard-coded hex colours so light and dark themes match.
 - Load Three.js scenes (src/three) only through dynamic import from their React wrappers, with a static fallback when WebGL is missing and dispose on unmount, so 3D never weighs on the main bundle or leaks GPU memory.
 - Render the brand through BrandLogo and theme colours through the semantic tokens (primary, soft, track, ok, warn, bad) rather than palette classes so light, dark and the always-light public pages stay consistent.
+- Write page-level requirement tests as src/**/*.requirement.test.tsx run by Vitest (jsdom + Testing Library, WebGL scenes mocked), keeping the bun tests in tests/ for pure logic, so each runner only loads what it can execute.
