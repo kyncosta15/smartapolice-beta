@@ -57,7 +57,7 @@ const dotColor: Record<NormalizedStatus, string> = {
   operational: 'bg-emerald-500',
   degraded: 'bg-amber-500',
   major: 'bg-orange-500',
-  critical: 'bg-red-500',
+  critical: 'bg-destructive',
   unknown: 'bg-muted-foreground/40',
 };
 
@@ -474,7 +474,7 @@ function SectionHeader({
 function EmptyState({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
     <div className="rounded-xl border bg-card px-6 py-10 text-center">
-      <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-3">
+      <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ok-bg text-ok mb-3">
         {icon}
       </div>
       <p className="text-sm font-medium">{title}</p>
@@ -485,7 +485,7 @@ function EmptyState({ icon, title, description }: { icon: React.ReactNode; title
 
 function IncidentRow({ inc }: { inc: Incident & { source: string } }) {
   const impactColor =
-    inc.impact === 'critical' ? 'bg-red-500'
+    inc.impact === 'critical' ? 'bg-destructive'
     : inc.impact === 'major' ? 'bg-orange-500'
     : inc.impact === 'minor' ? 'bg-amber-500'
     : 'bg-muted-foreground/40';

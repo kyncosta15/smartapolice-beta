@@ -1,4 +1,5 @@
 import { BrandIcon } from '@/components/ui/brand-icon';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { cn } from '@/lib/utils';
 
 /**
@@ -45,16 +46,13 @@ export function BootLoader({
       )}
     >
       <div className="flex flex-col items-center gap-3.5">
-        <div className="animate-pulse-slow flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-primary/5 text-primary">
+        <div className="animate-pulse-slow flex h-14 w-14 items-center justify-center rounded-2xl bg-soft text-primary">
           <BrandIcon name="home" className="h-7 w-7" />
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-baseline text-xl font-semibold tracking-tight">
-            <span className="text-foreground">Smart</span>
-            <span className="text-primary">Control</span>
-          </div>
+          <BrandLogo className="h-6" />
           {badge ? (
-            <span className="rounded bg-destructive px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-destructive-foreground">
+            <span className="rounded-full bg-soft px-2 py-0.5 text-[10px] font-semibold tracking-wider text-primary">
               {badge}
             </span>
           ) : null}

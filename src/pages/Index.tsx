@@ -7,7 +7,7 @@ const Index = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+    <div className="min-h-screen bg-soft">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="w-full max-w-6xl mx-auto">
@@ -53,8 +53,8 @@ const Index = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-6 w-6 text-primary" />
               </div>
               <h3 className="font-semibold mb-2">Gestão de Colaboradores</h3>
               <p className="text-muted-foreground text-sm">
@@ -65,8 +65,8 @@ const Index = () => {
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="h-6 w-6 text-green-600" />
+              <div className="w-12 h-12 bg-ok-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="h-6 w-6 text-ok" />
               </div>
               <h3 className="font-semibold mb-2">Controle de Apólices</h3>
               <p className="text-muted-foreground text-sm">
@@ -77,8 +77,8 @@ const Index = () => {
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <BarChart3 className="h-6 w-6 text-purple-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center mx-auto mb-4">
+                <BarChart3 className="h-6 w-6 text-primary" />
               </div>
               <h3 className="font-semibold mb-2">Relatórios Inteligentes</h3>
               <p className="text-muted-foreground text-sm">
@@ -89,8 +89,8 @@ const Index = () => {
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FileText className="h-6 w-6 text-orange-600" />
+              <div className="w-12 h-12 bg-warn-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                <FileText className="h-6 w-6 text-warn" />
               </div>
               <h3 className="font-semibold mb-2">Solicitações Online</h3>
               <p className="text-muted-foreground text-sm">
@@ -101,8 +101,8 @@ const Index = () => {
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="h-6 w-6 text-red-600" />
+              <div className="w-12 h-12 bg-bad-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                <Lock className="h-6 w-6 text-bad" />
               </div>
               <h3 className="font-semibold mb-2">Sistema Seguro</h3>
               <p className="text-muted-foreground text-sm">
@@ -113,8 +113,8 @@ const Index = () => {
 
           <Card className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Heart className="h-6 w-6 text-indigo-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center mx-auto mb-4">
+                <Heart className="h-6 w-6 text-primary" />
               </div>
               <h3 className="font-semibold mb-2">Fácil de Usar</h3>
               <p className="text-muted-foreground text-sm">
@@ -126,7 +126,7 @@ const Index = () => {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t">
+      <footer className="bg-card border-t">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center text-muted-foreground">
             <p>&copy; 2025 SmartBenefícios. Todos os direitos reservados.</p>

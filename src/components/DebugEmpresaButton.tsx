@@ -55,7 +55,7 @@ export const DebugEmpresaButton = () => {
             <CardTitle>Debug Info - Empresa</CardTitle>
           </CardHeader>
           <CardContent>
-            <pre className="text-xs overflow-auto max-h-96 bg-gray-50 p-4 rounded">
+            <pre className="text-xs overflow-auto max-h-96 bg-background p-4 rounded">
               {JSON.stringify(debugData, null, 2)}
             </pre>
           </CardContent>

@@ -100,7 +100,7 @@ export function FipeSpreadsheetUpload({ onSuccess }: FipeSpreadsheetUploadProps)
             </AlertDescription>
           </Alert>
 
-          <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+          <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
             <input
               type="file"
               accept=".xlsx,.xls"
@@ -110,12 +110,12 @@ export function FipeSpreadsheetUpload({ onSuccess }: FipeSpreadsheetUploadProps)
             />
             <label htmlFor="fipe-upload" className="cursor-pointer">
               <div className="flex flex-col items-center gap-2">
-                <Upload className="h-10 w-10 text-gray-400" />
-                <p className="text-sm text-gray-600">
+                <Upload className="h-10 w-10 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">
                   {file ? file.name : 'Clique para selecionar a planilha'}
                 </p>
                 {file && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     {(file.size / 1024).toFixed(2)} KB
                   </p>
                 )}
@@ -139,36 +139,36 @@ export function FipeSpreadsheetUpload({ onSuccess }: FipeSpreadsheetUploadProps)
                 <Card>
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-green-600" />
+                      <CheckCircle2 className="h-4 w-4 text-ok" />
                       Sucesso
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-green-600">{result.success}</p>
+                    <p className="text-2xl font-bold text-ok">{result.success}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm flex items-center gap-2">
-                      <AlertCircle className="h-4 w-4 text-yellow-600" />
+                      <AlertCircle className="h-4 w-4 text-warn" />
                       Não Encontrados
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-yellow-600">{result.notFound}</p>
+                    <p className="text-2xl font-bold text-warn">{result.notFound}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm flex items-center gap-2">
-                      <XCircle className="h-4 w-4 text-red-600" />
+                      <XCircle className="h-4 w-4 text-bad" />
                       Erros
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-red-600">{result.failed}</p>
+                    <p className="text-2xl font-bold text-bad">{result.failed}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -184,10 +184,10 @@ export function FipeSpreadsheetUpload({ onSuccess }: FipeSpreadsheetUploadProps)
                         {result.errors.map((error, index) => (
                           <div
                             key={index}
-                            className="text-sm p-2 bg-gray-50 rounded border"
+                            className="text-sm p-2 bg-background rounded border"
                           >
                             <span className="font-medium">{error.placa}:</span>{' '}
-                            <span className="text-gray-600">{error.error}</span>
+                            <span className="text-muted-foreground">{error.error}</span>
                           </div>
                         ))}
                       </div>

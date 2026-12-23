@@ -91,12 +91,12 @@ const LIFECYCLE_META: Record<LifecycleStatus, { label: string; Icon: typeof Chec
   vigente: {
     label: 'Vigente',
     Icon: CheckCircle2,
-    className: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+    className: 'bg-ok-bg text-ok border-border',
   },
   renovada: {
     label: 'Renovada',
     Icon: RefreshCw,
-    className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+    className: 'bg-soft text-primary border-border',
   },
   antiga: {
     label: 'Antiga',

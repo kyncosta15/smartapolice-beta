@@ -27,39 +27,39 @@ export function MetricCard({
 }: MetricCardProps) {
   const variantStyles = {
     total: {
-      bg: 'bg-white dark:bg-gray-800',
-      border: 'border-gray-200 dark:border-gray-700',
-      icon: 'bg-blue-100 dark:bg-blue-900/30',
-      iconColor: 'text-blue-600 dark:text-blue-400',
-      valueColor: 'text-gray-900 dark:text-white'
+      bg: 'bg-card',
+      border: 'border-border',
+      icon: 'bg-soft',
+      iconColor: 'text-primary',
+      valueColor: 'text-foreground dark:text-white'
     },
     aberto: {
-      bg: 'bg-white dark:bg-gray-800',
-      border: 'border-orange-200 dark:border-orange-700',
-      icon: 'bg-orange-100 dark:bg-orange-900/30',
-      iconColor: 'text-orange-600 dark:text-orange-400',
-      valueColor: 'text-orange-600 dark:text-orange-400'
+      bg: 'bg-card',
+      border: 'border-warn/30',
+      icon: 'bg-warn-bg',
+      iconColor: 'text-warn',
+      valueColor: 'text-warn'
     },
     finalizado: {
-      bg: 'bg-white dark:bg-gray-800',
-      border: 'border-green-200 dark:border-green-700',
-      icon: 'bg-green-100 dark:bg-green-900/30',
-      iconColor: 'text-green-600 dark:text-green-400',
-      valueColor: value === 0 ? 'text-gray-400 dark:text-gray-600' : 'text-green-600 dark:text-green-400'
+      bg: 'bg-card',
+      border: 'border-ok/30',
+      icon: 'bg-ok-bg',
+      iconColor: 'text-ok',
+      valueColor: value === 0 ? 'text-muted-foreground' : 'text-ok'
     },
     negado: {
-      bg: 'bg-white dark:bg-gray-800',
-      border: 'border-red-200 dark:border-red-700',
-      icon: 'bg-red-100 dark:bg-red-900/30',
-      iconColor: 'text-red-600 dark:text-red-400',
-      valueColor: value === 0 ? 'text-gray-400 dark:text-gray-600' : 'text-red-600 dark:text-red-400'
+      bg: 'bg-card',
+      border: 'border-bad/30',
+      icon: 'bg-bad-bg',
+      iconColor: 'text-bad',
+      valueColor: value === 0 ? 'text-muted-foreground' : 'text-bad'
     },
     assistencia: {
-      bg: 'bg-white dark:bg-gray-800',
-      border: 'border-gray-200 dark:border-gray-700',
-      icon: 'bg-green-100 dark:bg-green-900/30',
-      iconColor: 'text-green-600 dark:text-green-400',
-      valueColor: 'text-gray-900 dark:text-white'
+      bg: 'bg-card',
+      border: 'border-border',
+      icon: 'bg-ok-bg',
+      iconColor: 'text-ok',
+      valueColor: 'text-foreground dark:text-white'
     },
   };
 
@@ -67,12 +67,12 @@ export function MetricCard({
 
   if (isLoading) {
     return (
-      <Card className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-2xl">
+      <Card className="border border-border bg-card rounded-2xl">
         <CardContent className="p-6">
           <div className="space-y-3">
-            <Skeleton className="h-5 w-24 bg-gray-200 dark:bg-gray-700" />
-            <Skeleton className="h-10 w-16 bg-gray-200 dark:bg-gray-700" />
-            <Skeleton className="h-4 w-32 bg-gray-200 dark:bg-gray-700" />
+            <Skeleton className="h-5 w-24 bg-secondary dark:bg-card" />
+            <Skeleton className="h-10 w-16 bg-secondary dark:bg-card" />
+            <Skeleton className="h-4 w-32 bg-secondary dark:bg-card" />
           </div>
         </CardContent>
       </Card>
@@ -106,7 +106,7 @@ export function MetricCard({
           </div>
         </div>
         <div className="space-y-2">
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+          <p className="text-sm font-medium text-muted-foreground">
             {title}
           </p>
           <p className={cn("text-3xl font-bold", style.valueColor)}>

@@ -12,8 +12,8 @@ export function RegionalMetrics() {
         {[...Array(4)].map((_, i) => (
           <Card key={i} className="animate-pulse">
             <CardContent className="p-6">
-              <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-1/2"></div>
+              <div className="h-4 bg-secondary rounded w-3/4 mb-2"></div>
+              <div className="h-8 bg-secondary rounded w-1/2"></div>
             </CardContent>
           </Card>
         ))}
@@ -25,7 +25,7 @@ export function RegionalMetrics() {
     return (
       <Card>
         <CardContent className="p-6 text-center">
-          <p className="text-red-600">Erro ao carregar dados: {error}</p>
+          <p className="text-bad">Erro ao carregar dados: {error}</p>
         </CardContent>
       </Card>
     );
@@ -38,12 +38,12 @@ export function RegionalMetrics() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Building className="h-5 w-5 text-blue-600" />
+              <div className="p-2 bg-soft rounded-lg">
+                <Building className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-600">Total de Apólices</p>
-                <p className="text-2xl font-bold text-gray-900">{metrics.totalPolicies}</p>
+                <p className="text-sm font-medium text-muted-foreground">Total de Apólices</p>
+                <p className="text-2xl font-bold text-foreground">{metrics.totalPolicies}</p>
               </div>
             </div>
           </CardContent>
@@ -52,12 +52,12 @@ export function RegionalMetrics() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <Users className="h-5 w-5 text-green-600" />
+              <div className="p-2 bg-ok-bg rounded-lg">
+                <Users className="h-5 w-5 text-ok" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-600">Clientes Únicos</p>
-                <p className="text-2xl font-bold text-gray-900">{metrics.uniqueClients}</p>
+                <p className="text-sm font-medium text-muted-foreground">Clientes Únicos</p>
+                <p className="text-2xl font-bold text-foreground">{metrics.uniqueClients}</p>
               </div>
             </div>
           </CardContent>
@@ -66,12 +66,12 @@ export function RegionalMetrics() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <TrendingUp className="h-5 w-5 text-purple-600" />
+              <div className="p-2 bg-soft rounded-lg">
+                <TrendingUp className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-600">Seguradoras</p>
-                <p className="text-2xl font-bold text-gray-900">{metrics.totalInsurors}</p>
+                <p className="text-sm font-medium text-muted-foreground">Seguradoras</p>
+                <p className="text-2xl font-bold text-foreground">{metrics.totalInsurors}</p>
               </div>
             </div>
           </CardContent>
@@ -80,12 +80,12 @@ export function RegionalMetrics() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-orange-100 rounded-lg">
-                <MapPin className="h-5 w-5 text-orange-600" />
+              <div className="p-2 bg-warn-bg rounded-lg">
+                <MapPin className="h-5 w-5 text-warn" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-600">Estados Atendidos</p>
-                <p className="text-2xl font-bold text-gray-900">{metrics.ufDistribution.length}</p>
+                <p className="text-sm font-medium text-muted-foreground">Estados Atendidos</p>
+                <p className="text-2xl font-bold text-foreground">{metrics.ufDistribution.length}</p>
               </div>
             </div>
           </CardContent>
@@ -113,7 +113,7 @@ export function RegionalMetrics() {
                     <span className="font-medium">{region.region}</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-sm text-gray-600">{region.count} apólices</span>
+                    <span className="text-sm text-muted-foreground">{region.count} apólices</span>
                     <Badge variant="secondary">{region.percentage}%</Badge>
                   </div>
                 </div>
@@ -142,7 +142,7 @@ export function RegionalMetrics() {
                         style={{ backgroundColor: uf.regionColor }}
                       ></div>
                       <span className="font-medium">{uf.uf}</span>
-                      <span className="text-sm text-gray-500">({uf.region})</span>
+                      <span className="text-sm text-muted-foreground">({uf.region})</span>
                     </div>
                     <Badge variant="outline">{uf.count}</Badge>
                   </div>
@@ -159,10 +159,10 @@ export function RegionalMetrics() {
             <CardTitle>Valor Total Mensal</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-ok">
               R$ {metrics.monthlyPremium.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Soma de todos os prêmios mensais
             </p>
           </CardContent>
@@ -173,10 +173,10 @@ export function RegionalMetrics() {
             <CardTitle>Usuários Ativos</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold text-primary">
               {metrics.activeUsers}
             </div>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Usuários com status ativo no sistema
             </p>
           </CardContent>

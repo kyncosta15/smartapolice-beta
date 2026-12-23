@@ -132,11 +132,11 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                 <p className="text-sm font-medium text-muted-foreground">Vidas Ativas</p>
                 <p className="text-2xl font-bold text-foreground">{totalVidas}</p>
               </div>
-              <Users className="h-8 w-8 text-blue-500 dark:text-blue-400" />
+              <Users className="h-8 w-8 text-primary" />
             </div>
             <div className="flex items-center space-x-1 h-2">
               <Progress value={Math.min((totalVidas / 1000) * 100, 100)} className="flex-1" />
-              <span className="text-xs text-green-600 dark:text-green-400">+{crescimentoVidas}%</span>
+              <span className="text-xs text-ok">+{crescimentoVidas}%</span>
             </div>
           </CardContent>
         </Card>
@@ -149,7 +149,7 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                 <p className="text-sm font-medium text-muted-foreground">Custo Mensal</p>
                 <p className="text-2xl font-bold text-foreground">{formatCurrency(metrics.custoMensal)}</p>
               </div>
-              <DollarSign className="h-8 w-8 text-green-500 dark:text-green-400" />
+              <DollarSign className="h-8 w-8 text-ok" />
             </div>
             <div className="flex space-x-1 h-8 items-end">
               {[...Array(6)].map((_, i) => (
@@ -171,11 +171,11 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                 <p className="text-sm font-medium text-muted-foreground">Custo Médio/Vida</p>
                 <p className="text-2xl font-bold text-foreground">{formatCurrency(custoMedioFormatted)}</p>
               </div>
-              <Heart className="h-8 w-8 text-orange-500 dark:text-orange-400" />
+              <Heart className="h-8 w-8 text-warn" />
             </div>
             <div className="flex items-center space-x-1 h-2">
               <Progress value={60} className="flex-1" />
-              <span className="text-xs text-red-600 dark:text-red-400">{variacaoCusto}%</span>
+              <span className="text-xs text-bad">{variacaoCusto}%</span>
             </div>
           </CardContent>
         </Card>
@@ -188,13 +188,13 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                 <p className="text-sm font-medium text-muted-foreground">Tickets Abertos</p>
                 <p className="text-2xl font-bold text-foreground">{metrics.ticketsAbertos}</p>
               </div>
-              <FileText className="h-8 w-8 text-red-500 dark:text-red-400" />
+              <FileText className="h-8 w-8 text-bad" />
             </div>
             <div className="flex justify-center">
               <div className="relative w-12 h-12">
-                <div className="absolute inset-0 bg-red-100 dark:bg-red-950 rounded-full"></div>
-                <div className="absolute inset-1 bg-red-500 dark:bg-red-600 rounded-full flex items-center justify-center">
-                  <span className="text-white dark:text-white text-xs font-bold">{metrics.ticketsAbertos}</span>
+                <div className="absolute inset-0 bg-bad-bg rounded-full"></div>
+                <div className="absolute inset-1 bg-destructive rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-bold">{metrics.ticketsAbertos}</span>
                 </div>
               </div>
             </div>
@@ -208,7 +208,7 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
         <Card className="bg-background/60 dark:bg-background/40 backdrop-blur-xl border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 text-foreground">
-              <Clock className="h-5 w-5 text-orange-500 dark:text-orange-400" />
+              <Clock className="h-5 w-5 text-warn" />
               Vencimentos Próximos
             </CardTitle>
           </CardHeader>
@@ -222,16 +222,16 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                   
                   return (
                     <div key={index} className={`flex items-center justify-between p-3 rounded-lg ${
-                      diffDays <= 7 ? 'bg-red-50 dark:bg-red-950/30' : diffDays <= 15 ? 'bg-yellow-50 dark:bg-yellow-950/30' : 'bg-blue-50 dark:bg-blue-950/30'
+                      diffDays <= 7 ? 'bg-bad-bg' : diffDays <= 15 ? 'bg-warn-bg' : 'bg-soft'
                     }`}>
                       <div>
                         <p className="font-medium text-sm text-foreground">{apolice.tipo_beneficio} - {apolice.seguradora}</p>
                         <p className="text-xs text-muted-foreground">Vence em {diffDays} dias</p>
                       </div>
                       <Badge className={`text-xs ${
-                        diffDays <= 7 ? 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200' : 
-                        diffDays <= 15 ? 'bg-yellow-100 dark:bg-yellow-950 text-yellow-800 dark:text-yellow-200' : 
-                        'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-200'
+                        diffDays <= 7 ? 'bg-bad-bg text-bad dark:text-red-200' : 
+                        diffDays <= 15 ? 'bg-warn-bg text-warn dark:text-yellow-200' : 
+                        'bg-soft text-primary'
                       }`}>
                         {diffDays <= 7 ? 'Urgente' : diffDays <= 15 ? 'Atenção' : 'Normal'}
                       </Badge>
@@ -268,13 +268,13 @@ export const DynamicCharts: React.FC<DynamicChartsProps> = ({
                         }).join(', ')})`
                       }}
                     />
-                    <div className="absolute inset-3 bg-white rounded-full flex items-center justify-center">
+                    <div className="absolute inset-3 bg-card rounded-full flex items-center justify-center">
                       <span className="text-lg font-bold">{totalTickets}</span>
                     </div>
                   </>
                 ) : (
-                  <div className="absolute inset-0 bg-gray-100 rounded-full flex items-center justify-center">
-                    <span className="text-lg font-bold text-gray-400">0</span>
+                  <div className="absolute inset-0 bg-secondary rounded-full flex items-center justify-center">
+                    <span className="text-lg font-bold text-muted-foreground">0</span>
                   </div>
                 )}
               </div>

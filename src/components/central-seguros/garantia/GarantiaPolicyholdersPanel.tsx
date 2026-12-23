@@ -124,10 +124,10 @@ export function GarantiaPolicyholdersPanel() {
   const getRatingBadge = (rating: string | null | undefined) => {
     if (!rating) return <Badge variant="outline" className="text-xs">—</Badge>;
     const colorMap: Record<string, string> = {
-      A: 'bg-emerald-500/15 text-emerald-700 border-emerald-200',
-      B: 'bg-blue-500/15 text-blue-700 border-blue-200',
-      C: 'bg-amber-500/15 text-amber-700 border-amber-200',
-      D: 'bg-orange-500/15 text-orange-700 border-orange-200',
+      A: 'bg-ok-bg text-ok border-ok/30',
+      B: 'bg-soft text-primary border-primary/30',
+      C: 'bg-warn-bg text-warn border-warn/30',
+      D: 'bg-warn-bg text-warn border-warn/30',
       E: 'bg-destructive/15 text-destructive border-destructive/30',
     };
     const letter = rating.charAt(0).toUpperCase();
@@ -287,21 +287,21 @@ export function GarantiaPolicyholdersPanel() {
                 </div>
               </div>
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-emerald-500/10"><Shield className="size-4 text-emerald-600" /></div>
+                <div className="p-1.5 rounded-md bg-ok-bg"><Shield className="size-4 text-ok" /></div>
                 <div>
                   <p className="text-sm font-bold text-foreground">{formatCurrency(totalLimit)}</p>
                   <p className="text-[10px] text-muted-foreground">Limite Total</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-blue-500/10"><TrendingUp className="size-4 text-blue-600" /></div>
+                <div className="p-1.5 rounded-md bg-soft"><TrendingUp className="size-4 text-primary" /></div>
                 <div>
                   <p className="text-sm font-bold text-foreground">{formatCurrency(totalAvailable)}</p>
                   <p className="text-[10px] text-muted-foreground">Disponível</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-amber-500/10"><Building2 className="size-4 text-amber-600" /></div>
+                <div className="p-1.5 rounded-md bg-warn-bg"><Building2 className="size-4 text-warn" /></div>
                 <div>
                   <p className="text-lg font-bold text-foreground">{utilizationPct}%</p>
                   <p className="text-[10px] text-muted-foreground">Utilização</p>

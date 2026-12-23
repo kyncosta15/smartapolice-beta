@@ -82,9 +82,9 @@ export function PoliciesModal({ open, onOpenChange, periodo, ano }: PoliciesModa
 
   const getStatusBadge = (cancelado: string) => {
     if (cancelado === 'S') {
-      return <span className="px-2 py-1 text-xs rounded-full bg-red-100 text-red-700">Cancelada</span>;
+      return <span className="px-2 py-1 text-xs rounded-full bg-bad-bg text-bad">Cancelada</span>;
     }
-    return <span className="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Ativa</span>;
+    return <span className="px-2 py-1 text-xs rounded-full bg-ok-bg text-ok">Ativa</span>;
   };
 
   return (
@@ -92,7 +92,7 @@ export function PoliciesModal({ open, onOpenChange, periodo, ano }: PoliciesModa
       <DialogContent className="max-w-7xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-purple-600" />
+            <Shield className="h-5 w-5 text-primary" />
             Apólices da API CorpNuvem
           </DialogTitle>
           <DialogDescription>

@@ -243,27 +243,27 @@ export function MyPolicies({
     switch (normalizedType) {
       case 'auto':
       case 'automovel':
-        return <Car className={`${iconClass} text-blue-600 dark:text-blue-400`} />;
+        return <Car className={`${iconClass} text-primary`} />;
       case 'vida':
-        return <Heart className={`${iconClass} text-red-600 dark:text-red-400`} />;
+        return <Heart className={`${iconClass} text-bad`} />;
       case 'saude':
-        return <Activity className={`${iconClass} text-green-600 dark:text-green-400`} />;
+        return <Activity className={`${iconClass} text-ok`} />;
       case 'residencial':
       case 'patrimonial':
-        return <Home className={`${iconClass} text-orange-600 dark:text-orange-400`} />;
+        return <Home className={`${iconClass} text-warn`} />;
       case 'empresarial':
-        return <Building2 className={`${iconClass} text-purple-600 dark:text-purple-400`} />;
+        return <Building2 className={`${iconClass} text-primary`} />;
       case 'acidentes_pessoais':
-        return <ShieldAlert className={`${iconClass} text-yellow-600 dark:text-yellow-400`} />;
+        return <ShieldAlert className={`${iconClass} text-warn`} />;
       case 'nautico':
         console.log('⚓ [getTypeIcon] Renderizando Anchor icon para nautico');
-        return <Anchor className={`${iconClass} text-cyan-600 dark:text-cyan-400`} />;
+        return <Anchor className={`${iconClass} text-primary`} />;
       case 'garantia':
       case 'garantia_obrigacoes':
         return <Shield className={`${iconClass} text-primary`} />;
       default:
         console.log('🛡️ [getTypeIcon] Usando Shield icon (default) para:', type);
-        return <Shield className={`${iconClass} text-gray-600 dark:text-gray-400`} />;
+        return <Shield className={`${iconClass} text-muted-foreground`} />;
     }
   };
   
@@ -797,7 +797,7 @@ export function MyPolicies({
       <div className="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
         {/* Título + Badge */}
         <div className="flex items-center gap-2">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground">Minhas Apólices</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-foreground">Minhas Apólices</h2>
           <Badge variant="secondary" className="text-xs sm:text-sm shrink-0">
             {filteredPolicies.length}
           </Badge>
@@ -956,25 +956,25 @@ export function MyPolicies({
 
       {/* Barra de ações em massa */}
       {selectedPolicies.size > 0 && (
-        <Card className="bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
+        <Card className="bg-soft border-primary/30">
           <CardContent className="py-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-4">
-                <p className="font-medium text-blue-900 dark:text-blue-100">
+                <p className="font-medium text-primary">
                   {selectedPolicies.size} apólice(s) selecionada(s)
                 </p>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setSelectedPolicies(new Set())}
-                  className="border-blue-300 dark:border-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/30"
+                  className="border-primary/30 hover:bg-soft dark:hover:bg-soft"
                 >
                   Limpar seleção
                 </Button>
               </div>
               <div className="flex items-center gap-2">
                 <Select onValueChange={(value) => handleBulkStatusChange(value as PolicyStatus)}>
-                  <SelectTrigger className="w-[180px] h-9 bg-white dark:bg-gray-800">
+                  <SelectTrigger className="w-[180px] h-9 bg-card">
                     <RefreshCw className="h-4 w-4 mr-2" />
                     <SelectValue placeholder="Alterar status" />
                   </SelectTrigger>
@@ -1037,10 +1037,10 @@ export function MyPolicies({
                 ? 'bg-destructive'
                 : 'bg-amber-500';
             const pillTone = isVigenteCard
-              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+              ? 'bg-ok-bg text-ok border-border'
               : isVencidaCard
                 ? 'bg-destructive/15 text-destructive border-destructive/30'
-                : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+                : 'bg-warn-bg text-warn border-border';
 
             return (
               <Card
@@ -1067,7 +1067,7 @@ export function MyPolicies({
                       <div className="flex items-start gap-1.5">
                         {originalPolicy?.documento && isDependentCPF(originalPolicy.documento) && (
                           <div title="Apólice de dependente" className="shrink-0 mt-0.5">
-                            <Link className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 dark:text-blue-400" />
+                            <Link className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
                           </div>
                         )}
                         <CardTitle className="text-sm sm:text-base md:text-lg leading-tight break-words dark:text-foreground">
@@ -1101,7 +1101,7 @@ export function MyPolicies({
                       );
                     })()}
                   </div>
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-muted-foreground truncate">
+                  <p className="text-xs sm:text-sm text-muted-foreground truncate">
                     {toText(policy.insurer)}
                   </p>
                   {policy.type && ['auto', 'automovel'].includes(policy.type.toLowerCase()) && (() => {
@@ -1122,14 +1122,14 @@ export function MyPolicies({
                     const veiculoText = [marca, modeloVal].filter(Boolean).join(' ');
 
                     return veiculoText ? (
-                      <p className="text-xs sm:text-sm font-bold text-gray-900 dark:text-foreground truncate">
+                      <p className="text-xs sm:text-sm font-bold text-foreground truncate">
                         {veiculoText}
                       </p>
                     ) : null;
                   })()}
                   {/* Nome do Plano de Saúde */}
                   {policy.nome_plano_saude && String(policy.nome_plano_saude).trim() !== '' && policy.nome_plano_saude !== 'Não informado' && policy.nome_plano_saude !== 'N/A' && (
-                    <p className="text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 truncate font-medium">
+                    <p className="text-xs sm:text-sm text-ok truncate font-medium">
                       Plano: {policy.nome_plano_saude}
                     </p>
                   )}
@@ -1139,11 +1139,11 @@ export function MyPolicies({
                   <div className="space-y-2 sm:space-y-3">
                     <div className="flex justify-between items-start gap-2">
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] sm:text-xs text-gray-500 dark:text-muted-foreground mb-0.5 sm:mb-1">Número</p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5 sm:mb-1">Número</p>
                         <p className="font-medium text-xs sm:text-sm dark:text-foreground break-all leading-tight">{policy.policyNumber}</p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[10px] sm:text-xs text-gray-500 dark:text-muted-foreground mb-0.5 sm:mb-1">Valor Mensal</p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5 sm:mb-1">Valor Mensal</p>
                         {/* Editor de valor mensal para apólices de saúde */}
                         {(policy.type?.toLowerCase().includes('saude') || policy.type?.toLowerCase().includes('saúde')) ? (
                           <MonthlyValueEditor
@@ -1152,7 +1152,7 @@ export function MyPolicies({
                             onUpdate={updatePolicy}
                           />
                         ) : (
-                          <p className="font-semibold text-xs sm:text-sm text-green-600 dark:text-green-400 whitespace-nowrap">
+                          <p className="font-semibold text-xs sm:text-sm text-ok whitespace-nowrap">
                             {moedaBR(policy.monthlyAmount)}
                           </p>
                         )}
@@ -1161,15 +1161,15 @@ export function MyPolicies({
                     
                     <div className="flex justify-between items-start gap-2">
                       <div>
-                        <p className="text-[10px] sm:text-xs text-gray-500 dark:text-muted-foreground mb-0.5 sm:mb-1">Parcelas</p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5 sm:mb-1">Parcelas</p>
                         <p className="font-medium text-xs sm:text-sm dark:text-foreground">{installmentsCount}x</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-[10px] sm:text-xs text-gray-500 dark:text-muted-foreground mb-0.5 sm:mb-1">Vencimento</p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5 sm:mb-1">Vencimento</p>
                         <p className={`font-medium text-xs sm:text-sm whitespace-nowrap ${
                           isDatePast(policy.expirationDate || policy.endDate) 
-                            ? 'text-red-600 dark:text-red-400' 
-                            : 'text-gray-900 dark:text-foreground'
+                            ? 'text-bad' 
+                            : 'text-foreground'
                         }`}>
                           {formatDatePtBrSafe(policy.expirationDate || policy.endDate)}
                         </p>
@@ -1336,7 +1336,7 @@ export function MyPolicies({
                                 className="shrink-0" 
                                 title="Apólice de dependente"
                               >
-                                <Link className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                                <Link className="w-4 h-4 text-primary" />
                               </div>
                             );
                           }
@@ -1347,7 +1347,7 @@ export function MyPolicies({
                     </TableCell>
                     <TableCell>{toText(policy.insurer)}</TableCell>
                     <TableCell className="font-mono text-sm">{policy.policyNumber}</TableCell>
-                    <TableCell className="text-right font-semibold text-green-600">
+                    <TableCell className="text-right font-semibold text-ok">
                       {moedaBR(policy.monthlyAmount)}
                     </TableCell>
                     <TableCell>
@@ -1376,7 +1376,7 @@ export function MyPolicies({
                     <TableCell>
                       <span className={
                         isDatePast(policy.expirationDate || policy.endDate)
-                          ? 'text-red-600 font-medium'
+                          ? 'text-bad font-medium'
                           : ''
                       }>
                         {formatDatePtBrSafe(policy.expirationDate || policy.endDate)}

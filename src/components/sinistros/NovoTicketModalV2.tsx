@@ -263,8 +263,8 @@ export function NovoTicketModalV2({ trigger, onTicketCreated, initialTipo = 'sin
             ) : relatedPolicy ? (
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-600" />
-                  <Badge variant="default" className="bg-green-100 text-green-800 border-green-300">
+                  <CheckCircle className="h-4 w-4 text-ok" />
+                  <Badge variant="default" className="bg-ok-bg text-ok border-ok/30">
                     Apólice encontrada
                   </Badge>
                 </div>
@@ -276,8 +276,8 @@ export function NovoTicketModalV2({ trigger, onTicketCreated, initialTipo = 'sin
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-600" />
-                <Badge variant="outline" className="border-amber-300 text-amber-700">
+                <AlertTriangle className="h-4 w-4 text-warn" />
+                <Badge variant="outline" className="border-warn/30 text-warn">
                   Não encontrada
                 </Badge>
               </div>
@@ -447,9 +447,9 @@ export function NovoTicketModalV2({ trigger, onTicketCreated, initialTipo = 'sin
       title={
         <div className="flex items-center gap-2">
           {tipoTicket === 'sinistro' ? (
-            <Car className="h-5 w-5 text-red-600" />
+            <Car className="h-5 w-5 text-bad" />
           ) : (
-            <Wrench className="h-5 w-5 text-blue-600" />
+            <Wrench className="h-5 w-5 text-primary" />
           )}
           Novo Ticket - {tipoTicket === 'sinistro' ? 'Sinistro' : 'Assistência'}
         </div>

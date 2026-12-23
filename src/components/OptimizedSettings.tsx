@@ -89,11 +89,11 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-foreground mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <User className="h-5 w-5 mr-2" />
                 Meu Perfil
               </h3>
-              <p className="text-gray-600 dark:text-muted-foreground mb-6">Gerencie suas informações pessoais</p>
+              <p className="text-muted-foreground mb-6">Gerencie suas informações pessoais</p>
             </div>
             <UserProfile />
           </div>
@@ -103,11 +103,11 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-foreground mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <Bell className="h-5 w-5 mr-2" />
                 Preferências de Notificação
               </h3>
-              <p className="text-gray-600 dark:text-muted-foreground mb-6">Configure como e quando receber notificações</p>
+              <p className="text-muted-foreground mb-6">Configure como e quando receber notificações</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -119,7 +119,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="email-notifications" className="dark:text-foreground">E-mail</Label>
-                      <p className="text-sm text-gray-500 dark:text-muted-foreground">Receber notificações por e-mail</p>
+                      <p className="text-sm text-muted-foreground">Receber notificações por e-mail</p>
                     </div>
                     <Switch
                       id="email-notifications"
@@ -130,7 +130,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="push-notifications" className="dark:text-foreground">Push</Label>
-                      <p className="text-sm text-gray-500 dark:text-muted-foreground">Notificações do navegador</p>
+                      <p className="text-sm text-muted-foreground">Notificações do navegador</p>
                     </div>
                     <Switch
                       id="push-notifications"
@@ -141,7 +141,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="sms-notifications" className="dark:text-foreground">SMS</Label>
-                      <p className="text-sm text-gray-500 dark:text-muted-foreground">Mensagens de texto</p>
+                      <p className="text-sm text-muted-foreground">Mensagens de texto</p>
                     </div>
                     <Switch
                       id="sms-notifications"
@@ -178,7 +178,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="renovacao-alerts">Alertas de renovação</Label>
-                      <p className="text-sm text-gray-500">Notificar sobre renovações</p>
+                      <p className="text-sm text-muted-foreground">Notificar sobre renovações</p>
                     </div>
                     <Switch
                       id="renovacao-alerts"
@@ -191,7 +191,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
             </div>
             
             <div className="pt-4 border-t">
-              <Button onClick={() => handleSave('notificações')} className="bg-blue-600 hover:bg-blue-700">
+              <Button onClick={() => handleSave('notificações')} className="bg-primary hover:bg-primary-hover">
                 Salvar Configurações
               </Button>
             </div>
@@ -202,11 +202,11 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <Palette className="h-5 w-5 mr-2" />
                 Personalização da Interface
               </h3>
-              <p className="text-gray-600 mb-6">Customize a aparência do sistema</p>
+              <p className="text-muted-foreground mb-6">Customize a aparência do sistema</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -259,7 +259,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="compact-view">Visualização compacta</Label>
-                      <p className="text-sm text-gray-500">Interface mais densa</p>
+                      <p className="text-sm text-muted-foreground">Interface mais densa</p>
                     </div>
                     <Switch
                       id="compact-view"
@@ -272,7 +272,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
             </div>
             
             <div className="pt-4 border-t">
-              <Button onClick={() => handleSave('aparência')} className="bg-blue-600 hover:bg-blue-700">
+              <Button onClick={() => handleSave('aparência')} className="bg-primary hover:bg-primary-hover">
                 Salvar Configurações
               </Button>
             </div>
@@ -333,11 +333,11 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <Monitor className="h-5 w-5 mr-2" />
                 Configurações do Sistema
               </h3>
-              <p className="text-gray-600 mb-6">Gerencie as configurações gerais do sistema</p>
+              <p className="text-muted-foreground mb-6">Gerencie as configurações gerais do sistema</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -349,14 +349,14 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label>Cache automático</Label>
-                      <p className="text-sm text-gray-500">Melhorar velocidade de carregamento</p>
+                      <p className="text-sm text-muted-foreground">Melhorar velocidade de carregamento</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <Label>Compressão de imagens</Label>
-                      <p className="text-sm text-gray-500">Otimizar tamanho das imagens</p>
+                      <p className="text-sm text-muted-foreground">Otimizar tamanho das imagens</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -371,14 +371,14 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label>Log de atividades</Label>
-                      <p className="text-sm text-gray-500">Registrar ações dos usuários</p>
+                      <p className="text-sm text-muted-foreground">Registrar ações dos usuários</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <Label>Log de erros</Label>
-                      <p className="text-sm text-gray-500">Registrar erros do sistema</p>
+                      <p className="text-sm text-muted-foreground">Registrar erros do sistema</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -387,7 +387,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
             </div>
 
             <div className="pt-4 border-t">
-              <Button onClick={() => handleSave('sistema')} className="bg-blue-600 hover:bg-blue-700">
+              <Button onClick={() => handleSave('sistema')} className="bg-primary hover:bg-primary-hover">
                 Salvar Configurações
               </Button>
             </div>
@@ -398,11 +398,11 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <Database className="h-5 w-5 mr-2" />
                 Backup e Integração
               </h3>
-              <p className="text-gray-600 mb-6">Configure backups e integrações externas</p>
+              <p className="text-muted-foreground mb-6">Configure backups e integrações externas</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -414,7 +414,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Label htmlFor="auto-sync">Sincronização automática</Label>
-                      <p className="text-sm text-gray-500">Sincronizar dados automaticamente</p>
+                      <p className="text-sm text-muted-foreground">Sincronizar dados automaticamente</p>
                     </div>
                     <Switch
                       id="auto-sync"
@@ -481,7 +481,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
             </div>
             
             <div className="pt-4 border-t">
-              <Button onClick={() => handleSave('integração')} className="bg-blue-600 hover:bg-blue-700">
+              <Button onClick={() => handleSave('integração')} className="bg-primary hover:bg-primary-hover">
                 Salvar Configurações
               </Button>
             </div>
@@ -492,20 +492,20 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
         return (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4 flex items-center">
+              <h3 className="text-lg font-medium text-foreground mb-4 flex items-center">
                 <CreditCard className="h-5 w-5 mr-2" />
                 Plano e Cobrança
               </h3>
-              <p className="text-gray-600 mb-6">Gerencie seu plano e informações de pagamento</p>
+              <p className="text-muted-foreground mb-6">Gerencie seu plano e informações de pagamento</p>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg border border-blue-200">
+            <div className="bg-soft p-6 rounded-lg border border-primary/30">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold text-blue-800 text-lg">Plano Atual: Profissional</h3>
-                  <p className="text-blue-700 text-sm mt-1">R$ 99/mês • Próxima cobrança: 20/01/2025</p>
+                  <h3 className="font-semibold text-primary text-lg">Plano Atual: Profissional</h3>
+                  <p className="text-primary text-sm mt-1">R$ 99/mês • Próxima cobrança: 20/01/2025</p>
                 </div>
-                <div className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                <div className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium">
                   Ativo
                 </div>
               </div>
@@ -517,7 +517,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
                   <CardTitle className="text-base">Recursos Inclusos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-3 text-sm text-gray-600">
+                  <ul className="space-y-3 text-sm text-muted-foreground">
                     <li className="flex items-center">
                       <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
                       Apólices ilimitadas
@@ -571,14 +571,14 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-background">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Header */}
         <div className="mb-4 sm:mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground">Configurações</h1>
-              <p className="text-sm text-gray-600 dark:text-muted-foreground mt-1">Gerencie suas preferências e configurações do sistema</p>
+              <h1 className="text-xl sm:text-2xl font-bold text-foreground">Configurações</h1>
+              <p className="text-sm text-muted-foreground mt-1">Gerencie suas preferências e configurações do sistema</p>
             </div>
             {onBackToHome && (
               <Button variant="ghost" onClick={onBackToHome} className="gap-2 self-start sm:self-auto h-9 px-2 sm:px-3">
@@ -606,7 +606,7 @@ export function OptimizedSettings({ onBackToHome }: OptimizedSettingsProps) {
             </TabsList>
           </div>
 
-          <div className="bg-white dark:bg-card rounded-lg shadow-sm border dark:border-border min-h-[400px] sm:min-h-[600px]">
+          <div className="bg-card rounded-lg shadow-sm border dark:border-border min-h-[400px] sm:min-h-[600px]">
             {sections.map((section) => (
               <TabsContent key={section.value} value={section.value} className="p-3 sm:p-6 lg:p-8 mt-0">
                 {renderContent()}

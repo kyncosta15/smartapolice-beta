@@ -28,11 +28,11 @@ export function PolicyHeader({ policies, selectedPolicyId, onPolicyChange }: Pol
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'ativa':
-        return <Badge className="bg-green-100 text-green-800 border-green-200">Ativa</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Ativa</Badge>;
       case 'vencida':
-        return <Badge className="bg-red-100 text-red-800 border-red-200">Vencida</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30">Vencida</Badge>;
       case 'cancelada':
-        return <Badge className="bg-gray-100 text-gray-800 border-gray-200">Cancelada</Badge>;
+        return <Badge className="bg-secondary text-foreground border-border">Cancelada</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -80,7 +80,7 @@ export function PolicyHeader({ policies, selectedPolicyId, onPolicyChange }: Pol
           {selectedPolicy && (
             <div className="flex flex-col sm:flex-row gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-blue-600" />
+                <Shield className="h-4 w-4 text-primary" />
                 <div>
                   <div className="font-medium">{selectedPolicy.seguradora}</div>
                   <div className="text-muted-foreground">Nº {selectedPolicy.numero_apolice}</div>
@@ -88,7 +88,7 @@ export function PolicyHeader({ policies, selectedPolicyId, onPolicyChange }: Pol
               </div>
 
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-green-600" />
+                <Calendar className="h-4 w-4 text-ok" />
                 <div>
                   <div className="font-medium">Vigência</div>
                   <div className="text-muted-foreground">
@@ -99,7 +99,7 @@ export function PolicyHeader({ policies, selectedPolicyId, onPolicyChange }: Pol
               </div>
 
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-purple-600" />
+                <FileText className="h-4 w-4 text-primary" />
                 <div>
                   <div className="font-medium">Tipo</div>
                   <div className="text-muted-foreground">{selectedPolicy.tipo_beneficio}</div>

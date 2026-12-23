@@ -250,8 +250,8 @@ export function EditTicketModal({ ticket, open, onOpenChange, onSuccess }: EditT
               onValueChange={(value) => setFormData({ ...formData, status: value as TicketStatus })}
             >
               <SelectTrigger className={cn(
-                formData.status === 'finalizado' && 'border-green-500 bg-green-50 dark:bg-green-950/20',
-                formData.status === 'cancelado' && 'border-red-500 bg-red-50 dark:bg-red-950/20'
+                formData.status === 'finalizado' && 'border-ok/30 bg-ok-bg',
+                formData.status === 'cancelado' && 'border-bad/30 bg-bad-bg'
               )}>
                 <SelectValue />
               </SelectTrigger>
@@ -452,9 +452,9 @@ export function EditTicketModal({ ticket, open, onOpenChange, onSuccess }: EditT
                     onValueChange={(value) => setFormData({ ...formData, status_indenizacao: value })}
                   >
                     <SelectTrigger className={cn(
-                      formData.status_indenizacao === 'indenizado' && 'border-green-500 bg-green-50 dark:bg-green-950/20',
-                      formData.status_indenizacao === 'negado' && 'border-red-500 bg-red-50 dark:bg-red-950/20',
-                      formData.status_indenizacao === 'pendente' && 'border-yellow-500 bg-yellow-50 dark:bg-yellow-950/20'
+                      formData.status_indenizacao === 'indenizado' && 'border-ok/30 bg-ok-bg',
+                      formData.status_indenizacao === 'negado' && 'border-bad/30 bg-bad-bg',
+                      formData.status_indenizacao === 'pendente' && 'border-warn/30 bg-warn-bg'
                     )}>
                       <SelectValue />
                     </SelectTrigger>

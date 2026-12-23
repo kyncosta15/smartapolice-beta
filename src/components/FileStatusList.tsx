@@ -14,13 +14,13 @@ export function FileStatusList({ fileStatuses, activeFiles }: FileStatusListProp
     switch (status) {
       case 'uploading':
       case 'processing':
-        return <RefreshCw className="h-4 w-4 animate-spin text-blue-500" />;
+        return <RefreshCw className="h-4 w-4 animate-spin text-primary" />;
       case 'completed':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
+        return <CheckCircle className="h-4 w-4 text-ok" />;
       case 'failed':
-        return <AlertCircle className="h-4 w-4 text-red-500" />;
+        return <AlertCircle className="h-4 w-4 text-bad" />;
       default:
-        return <File className="h-4 w-4 text-gray-500" />;
+        return <File className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -38,26 +38,26 @@ export function FileStatusList({ fileStatuses, activeFiles }: FileStatusListProp
 
   return (
     <div className="mt-6 space-y-4">
-      <h4 className="text-sm font-medium text-gray-700">
+      <h4 className="text-sm font-medium text-foreground">
         Status do Processamento ({activeFiles.length})
       </h4>
       
       {activeFiles.map((fileName) => {
         const fileStatus = fileStatuses[fileName];
         return (
-          <div key={fileName} className="border border-gray-200 rounded-lg p-4 bg-white">
+          <div key={fileName} className="border border-border rounded-lg p-4 bg-card">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center space-x-3">
                 {getStatusIcon(fileStatus.status)}
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{fileName}</p>
+                  <p className="text-sm font-medium text-foreground">{fileName}</p>
                   {shouldShowSubtitle(fileStatus.status, fileStatus.message) && (
-                    <p className="text-xs text-gray-500">{fileStatus.message}</p>
+                    <p className="text-xs text-muted-foreground">{fileStatus.message}</p>
                   )}
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xs text-gray-500">{fileStatus.progress}%</p>
+                <p className="text-xs text-muted-foreground">{fileStatus.progress}%</p>
               </div>
             </div>
             <Progress value={fileStatus.progress} className="mt-2" />

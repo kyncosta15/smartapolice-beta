@@ -275,12 +275,12 @@ export function AdminAccessLogs() {
             <Card>
               <CardContent className="pt-6">
                 <div className="flex items-center gap-4">
-                  <div className="bg-green-100 dark:bg-green-900/30 rounded-full p-3">
-                    <Wifi className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  <div className="bg-ok-bg rounded-full p-3">
+                    <Wifi className="h-5 w-5 text-ok" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Online Agora</p>
-                    <p className="text-2xl font-bold text-green-600">{onlineCount}</p>
+                    <p className="text-2xl font-bold text-ok">{onlineCount}</p>
                   </div>
                 </div>
               </CardContent>
@@ -289,8 +289,8 @@ export function AdminAccessLogs() {
             <Card>
               <CardContent className="pt-6">
                 <div className="flex items-center gap-4">
-                  <div className="bg-gray-100 dark:bg-gray-800 rounded-full p-3">
-                    <WifiOff className="h-5 w-5 text-gray-500" />
+                  <div className="bg-secondary dark:bg-card rounded-full p-3">
+                    <WifiOff className="h-5 w-5 text-muted-foreground" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Offline</p>
@@ -395,7 +395,7 @@ export function AdminAccessLogs() {
                       open={expandedUsers.has(user.userId)}
                       onOpenChange={() => toggleExpanded(user.userId)}
                     >
-                      <div className={`border rounded-lg ${user.isOnline ? 'border-green-200 dark:border-green-900' : ''}`}>
+                      <div className={`border rounded-lg ${user.isOnline ? 'border-ok/30' : ''}`}>
                         <CollapsibleTrigger asChild>
                           <div className="flex items-center gap-4 p-4 cursor-pointer hover:bg-muted/50 transition-colors">
                             {/* Status indicator */}

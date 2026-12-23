@@ -112,7 +112,7 @@ export function VehicleTheftSection({ vehicleId, empresaId, isStolen, stolenDate
         className={
           isStolen
             ? 'border-destructive/50 bg-destructive/5'
-            : 'border-emerald-500/30 bg-emerald-500/10 dark:border-emerald-400/30 dark:bg-emerald-400/10'
+            : 'border-border bg-ok-bg dark:border-border dark:bg-emerald-400/10'
         }
       >
         <CardContent className="p-4">
@@ -121,7 +121,7 @@ export function VehicleTheftSection({ vehicleId, empresaId, isStolen, stolenDate
               {isStolen ? (
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               ) : (
-                <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck className="h-6 w-6 text-ok" />
               )}
               <div>
                 <p className="font-semibold text-foreground">

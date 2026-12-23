@@ -76,7 +76,7 @@ export const InsurerDistributionChart = ({ policies = [] }: InsurerDistributionC
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-white rounded-lg shadow-lg border border-border/50 px-4 py-3">
+        <div className="bg-card rounded-lg shadow-lg border border-border/50 px-4 py-3">
           <p className="font-semibold text-foreground text-sm mb-1">{data.insurer}</p>
           <p className="text-primary font-bold text-base">
             R$ {data.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}

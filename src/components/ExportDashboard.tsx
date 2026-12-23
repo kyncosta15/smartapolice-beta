@@ -207,7 +207,7 @@ export function ExportDashboard() {
               <Button 
                 variant="outline" 
                 size="default"
-                className="rounded-xl border-gray-200 shadow-sm w-full sm:w-auto"
+                className="rounded-xl border-border shadow-sm w-full sm:w-auto"
                 onClick={() => setIsEmailModalOpen(true)}
               >
                 <Mail className="w-4 h-4 mr-2" />
@@ -222,7 +222,7 @@ export function ExportDashboard() {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
-            <FileText className="h-5 w-5 text-green-600" />
+            <FileText className="h-5 w-5 text-ok" />
             Histórico de Exportações
           </CardTitle>
           
@@ -231,7 +231,7 @@ export function ExportDashboard() {
               variant="outline"
               size="sm"
               onClick={clearHistory}
-              className="text-red-600 hover:text-red-700 w-full sm:w-auto"
+              className="text-bad hover:text-bad w-full sm:w-auto"
               disabled={isLoading}
             >
               <Trash2 className="h-4 w-4 mr-1" />
@@ -242,14 +242,14 @@ export function ExportDashboard() {
         <CardContent>
           {isLoading ? (
             <div className="text-center py-8">
-              <div className="animate-spin h-8 w-8 border-2 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-              <p className="text-gray-500">Carregando histórico...</p>
+              <div className="animate-spin h-8 w-8 border-2 border-primary/30 border-t-transparent rounded-full mx-auto mb-4"></div>
+              <p className="text-muted-foreground">Carregando histórico...</p>
             </div>
           ) : exportHistory.length === 0 ? (
             <div className="text-center py-8">
-              <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 mb-2">Nenhuma exportação realizada ainda</p>
-              <p className="text-sm text-gray-400">
+              <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground mb-2">Nenhuma exportação realizada ainda</p>
+              <p className="text-sm text-muted-foreground">
                 Seus dashboards exportados aparecerão aqui
               </p>
             </div>
@@ -258,17 +258,17 @@ export function ExportDashboard() {
               {exportHistory.map((record) => (
                 <div
                   key={record.id}
-                  className="flex items-start gap-2 md:gap-3 p-2.5 md:p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="flex items-start gap-2 md:gap-3 p-2.5 md:p-4 border border-border rounded-lg hover:bg-background transition-colors"
                 >
-                  <div className="p-1.5 md:p-2 bg-blue-50 rounded-lg flex-shrink-0 mt-0.5">
-                    <FileText className="h-3.5 w-3.5 md:h-5 md:w-5 text-blue-600" />
+                  <div className="p-1.5 md:p-2 bg-soft rounded-lg flex-shrink-0 mt-0.5">
+                    <FileText className="h-3.5 w-3.5 md:h-5 md:w-5 text-primary" />
                   </div>
                   
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-gray-900 text-xs md:text-base leading-tight truncate pr-2">
+                    <h4 className="font-medium text-foreground text-xs md:text-base leading-tight truncate pr-2">
                       {record.file_name}
                     </h4>
-                    <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-0.5 text-[10px] md:text-sm text-gray-500 mt-0.5 md:mt-1">
+                    <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-0.5 text-[10px] md:text-sm text-muted-foreground mt-0.5 md:mt-1">
                       <span className="flex items-center gap-0.5 md:gap-1 whitespace-nowrap">
                         <Calendar className="h-2.5 w-2.5 md:h-3 md:w-3 flex-shrink-0" />
                         <span>{formatDate(record.export_date)}</span>
@@ -285,7 +285,7 @@ export function ExportDashboard() {
                     variant="ghost"
                     size="sm"
                     onClick={() => removeExportRecord(record.id)}
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50 flex-shrink-0 h-7 w-7 md:h-8 md:w-8 p-0"
+                    className="text-bad hover:text-bad hover:bg-bad-bg flex-shrink-0 h-7 w-7 md:h-8 md:w-8 p-0"
                     disabled={isLoading}
                   >
                     <Trash2 className="h-3.5 w-3.5 md:h-4 md:w-4" />
@@ -300,7 +300,7 @@ export function ExportDashboard() {
       {/* Informações adicionais */}
       <Card>
         <CardContent className="pt-4 md:pt-6">
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 md:p-4">
+          <div className="bg-soft border border-primary/30 rounded-lg p-3 md:p-4">
             <h4 className="font-medium mb-2 flex items-center gap-2 text-sm md:text-base">
               <AlertCircle className="h-4 w-4 flex-shrink-0" />
               Sobre os Relatórios

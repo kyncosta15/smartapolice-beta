@@ -70,7 +70,7 @@ export const FinancialCardV2: React.FC<Props> = ({ policy }) => {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 text-emerald-500" />
+          <DollarSign className="h-4 w-4 text-ok" />
           <h3 className="text-sm font-semibold text-foreground">Financeiro</h3>
         </div>
         <span className="text-xs text-muted-foreground">{total}x parcelas</span>

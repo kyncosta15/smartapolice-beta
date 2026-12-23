@@ -133,7 +133,7 @@ export function TabsRCorp({
                     // Desktop: mais espaçoso  
                     'md:px-4 md:py-3 md:text-sm md:min-h-[48px] md:gap-2',
                     selected
-                      ? 'bg-white text-primary shadow-lg shadow-primary/20 ring-1 ring-primary/30 font-bold scale-[1.02] z-10'
+                      ? 'bg-card text-primary shadow-lg shadow-primary/20 ring-1 ring-primary/30 font-bold scale-[1.02] z-10'
                       : 'text-primary/80 hover:bg-white/70 hover:text-primary hover:shadow-md hover:scale-[1.01] active:scale-[0.99]',
                     // Melhor feedback visual
                     'transform-gpu will-change-transform'

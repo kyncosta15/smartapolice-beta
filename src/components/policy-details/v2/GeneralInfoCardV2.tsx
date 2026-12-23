@@ -25,7 +25,7 @@ export const GeneralInfoCardV2: React.FC<Props> = ({ policy, onEdit }) => {
         {
           label: 'Estado (UF)',
           value: uf || (
-            <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1.5 text-warn">
               <AlertTriangle className="h-3.5 w-3.5" />
               Não informado
             </span>
@@ -35,7 +35,7 @@ export const GeneralInfoCardV2: React.FC<Props> = ({ policy, onEdit }) => {
               size="sm"
               variant="outline"
               onClick={onEdit}
-              className="h-7 px-2.5 text-xs border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+              className="h-7 px-2.5 text-xs border-border text-warn hover:bg-warn-bg"
             >
               Completar
             </Button>

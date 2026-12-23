@@ -27,7 +27,7 @@ export function UpcomingInstallmentsList({ upcomingInstallments }: UpcomingInsta
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center">
-          <Clock className="h-5 w-5 mr-2 text-blue-500" />
+          <Clock className="h-5 w-5 mr-2 text-primary" />
           Próximas Parcelas
         </CardTitle>
       </CardHeader>
@@ -38,18 +38,18 @@ export function UpcomingInstallmentsList({ upcomingInstallments }: UpcomingInsta
             .slice(0, 8)
             .map((installment, index) => (
             <div key={`upcoming-${index}`} 
-                 className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                 className="flex items-center justify-between p-3 bg-soft rounded-lg">
               <div className="flex-1">
                 <p className="font-medium text-sm">Parcela {installment.numero || 'N/A'}</p>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-muted-foreground">
                   {installment.policyName} • {installment.insurer}
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-blue-600">
+                <p className="font-semibold text-primary">
                   {formatCurrency(installment.valor)}
                 </p>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-muted-foreground">
                   {new Date(installment.data).toLocaleDateString('pt-BR')}
                 </p>
               </div>
@@ -57,7 +57,7 @@ export function UpcomingInstallmentsList({ upcomingInstallments }: UpcomingInsta
           ))}
         </div>
         {upcomingInstallments.length > 8 && (
-          <p className="text-sm text-gray-500 mt-3 text-center">
+          <p className="text-sm text-muted-foreground mt-3 text-center">
             +{upcomingInstallments.length - 8} parcelas adicionais
           </p>
         )}

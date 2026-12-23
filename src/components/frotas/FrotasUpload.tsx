@@ -502,24 +502,24 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
 
   const getFileIcon = (file: File) => {
     if (file.type.startsWith('image/')) {
-      return <Image className="h-8 w-8 text-blue-600" />;
+      return <Image className="h-8 w-8 text-primary" />;
     } else if (file.type.includes('pdf')) {
-      return <FileText className="h-8 w-8 text-red-600" />;
+      return <FileText className="h-8 w-8 text-bad" />;
     } else if (file.type.includes('sheet') || file.type.includes('csv')) {
-      return <FileSpreadsheet className="h-8 w-8 text-green-600" />;
+      return <FileSpreadsheet className="h-8 w-8 text-ok" />;
     }
-    return <FileText className="h-8 w-8 text-gray-600" />;
+    return <FileText className="h-8 w-8 text-muted-foreground" />;
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'uploading':
       case 'processing':
-        return <RefreshCw className="h-4 w-4 animate-spin text-blue-500" />;
+        return <RefreshCw className="h-4 w-4 animate-spin text-primary" />;
       case 'completed':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
+        return <CheckCircle className="h-4 w-4 text-ok" />;
       case 'error':
-        return <AlertCircle className="h-4 w-4 text-red-500" />;
+        return <AlertCircle className="h-4 w-4 text-bad" />;
       default:
         return null;
     }
@@ -589,10 +589,10 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
 
       {/* Header */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900">
+        <h2 className="text-xl font-semibold text-foreground">
           Upload & Extração de Dados
         </h2>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Faça upload de documentos PDF, planilhas Excel/CSV para importar dados da frota
         </p>
       </div>
@@ -606,32 +606,32 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
             className={`
               border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors
               ${isDragActive 
-                ? 'border-blue-400 bg-blue-50' 
-                : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
+                ? 'border-primary/30 bg-soft' 
+                : 'border-border hover:border-gray-400 hover:bg-background'
               }
             `}
           >
             <input {...getInputProps()} />
-            <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+            <Upload className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
             
             {isDragActive ? (
               <div>
-                <p className="text-lg font-medium text-blue-600 mb-2">
+                <p className="text-lg font-medium text-primary mb-2">
                   Solte os arquivos aqui
                 </p>
-                <p className="text-sm text-blue-500">
+                <p className="text-sm text-primary">
                   Os arquivos serão adicionados à lista de processamento
                 </p>
               </div>
             ) : (
               <div>
-                <p className="text-lg font-medium text-gray-900 mb-2">
+                <p className="text-lg font-medium text-foreground mb-2">
                   Arraste arquivos aqui ou clique para selecionar
                 </p>
-                <p className="text-sm text-gray-500 mb-4">
+                <p className="text-sm text-muted-foreground mb-4">
                   Suporte para XLSX, CSV e PDF (máximo 20MB cada)
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-muted-foreground">
                   Máximo 5 arquivos, 20MB cada
                 </p>
               </div>
@@ -671,11 +671,11 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
             </div>
             
             {totalFiles > 0 && (
-              <div className="flex gap-4 text-sm text-gray-600">
+              <div className="flex gap-4 text-sm text-muted-foreground">
                 <span>Total: {totalFiles}</span>
-                <span className="text-green-600">Concluídos: {completedFiles}</span>
+                <span className="text-ok">Concluídos: {completedFiles}</span>
                 {errorFiles > 0 && (
-                  <span className="text-red-600">Erros: {errorFiles}</span>
+                  <span className="text-bad">Erros: {errorFiles}</span>
                 )}
               </div>
             )}
@@ -686,24 +686,24 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
               {files.map((fileItem) => (
                 <div
                   key={fileItem.id}
-                  className="flex items-center gap-4 p-4 border border-gray-200 rounded-lg"
+                  className="flex items-center gap-4 p-4 border border-border rounded-lg"
                 >
                   {getFileIcon(fileItem.file)}
                   
                   <div className="flex-1 space-y-2">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium text-gray-900">
+                        <p className="font-medium text-foreground">
                           {fileItem.file.name}
                         </p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-muted-foreground">
                           {formatFileSize(fileItem.file.size)}
                         </p>
                       </div>
                       
                       <div className="flex items-center gap-2">
                         {getStatusIcon(fileItem.status)}
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-muted-foreground">
                           {getStatusText(fileItem.status)}
                         </span>
                         
@@ -712,7 +712,7 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
                             variant="ghost"
                             size="sm"
                             onClick={() => removeFile(fileItem.id)}
-                            className="h-8 w-8 p-0 text-gray-400 hover:text-red-600"
+                            className="h-8 w-8 p-0 text-muted-foreground hover:text-bad"
                           >
                             <X className="h-4 w-4" />
                           </Button>
@@ -725,13 +725,13 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
                     )}
                     
                     {fileItem.error && (
-                      <div className="text-sm text-red-600 bg-red-50 p-2 rounded border">
+                      <div className="text-sm text-bad bg-bad-bg p-2 rounded border">
                         {fileItem.error}
                       </div>
                     )}
                     
                     {fileItem.result && (
-                      <div className="text-sm text-green-600 bg-green-50 p-3 rounded border space-y-2">
+                      <div className="text-sm text-ok bg-ok-bg p-3 rounded border space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="font-semibold">📊 Resultado do Processamento:</div>
                           <Button
@@ -745,7 +745,7 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
                                 description: "A lista de veículos foi recarregada",
                               });
                             }}
-                            className="flex items-center gap-2 text-green-700 border-green-300 hover:bg-green-100"
+                            className="flex items-center gap-2 text-ok border-ok/30 hover:bg-ok-bg"
                           >
                             <RefreshCw className="h-3 w-3" />
                             Atualizar Lista
@@ -754,13 +754,13 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
                          <div className="grid grid-cols-2 gap-4 text-xs">
                            <div>
                              <span className="font-medium">Total de Veículos:</span>
-                             <div className="text-lg font-bold text-green-700">
+                             <div className="text-lg font-bold text-ok">
                                {fileItem.result.detalhes?.total_recebidos ?? fileItem.result.metrics?.totalVeiculos ?? 0}
                              </div>
                            </div>
                            <div>
                              <span className="font-medium">Inseridos:</span>
-                             <div className="text-lg font-bold text-blue-700">
+                             <div className="text-lg font-bold text-primary">
                                {fileItem.result.detalhes?.veiculos_inseridos ?? 0}
                              </div>
                            </div>
@@ -800,7 +800,7 @@ export function FrotasUpload({ onSuccess }: FrotasUploadProps) {
                         )}
                         
                         {fileItem.result.metrics?.processadoEm && (
-                          <div className="text-xs text-gray-600">
+                          <div className="text-xs text-muted-foreground">
                             Processado em: {new Date(fileItem.result.metrics.processadoEm).toLocaleString('pt-BR')}
                           </div>
                         )}

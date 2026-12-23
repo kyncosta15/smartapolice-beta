@@ -78,7 +78,7 @@ export function GarantiaPoliciesPanel() {
   const getStatusBadge = (p: Policy) => {
     if (p.cancellationAt) return <Badge variant="secondary"><XCircle className="mr-1 size-3" />Cancelada</Badge>;
     if (p.terminationDate) return <Badge className="bg-muted text-muted-foreground border-border"><AlertTriangle className="mr-1 size-3" />Baixada</Badge>;
-    return <Badge className="bg-emerald-500/15 text-emerald-700 border-emerald-200"><CheckCircle2 className="mr-1 size-3" />Ativa</Badge>;
+    return <Badge className="bg-ok-bg text-ok border-ok/30"><CheckCircle2 className="mr-1 size-3" />Ativa</Badge>;
   };
 
   const formatCurrency = (value: number | null) => {
@@ -128,7 +128,7 @@ export function GarantiaPoliciesPanel() {
           {hasSynced && (
             <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 pt-2 border-t border-border">
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-emerald-500/10"><CheckCircle2 className="size-4 text-emerald-600" /></div>
+                <div className="p-1.5 rounded-md bg-ok-bg"><CheckCircle2 className="size-4 text-ok" /></div>
                 <div><p className="text-lg font-bold text-foreground">{ativas.length}</p><p className="text-[10px] text-muted-foreground">Ativas</p></div>
               </div>
               <div className="flex items-center gap-3 p-2">

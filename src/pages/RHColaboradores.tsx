@@ -97,8 +97,8 @@ export default function RHColaboradores() {
   if (error) {
     return (
       <div className="container mx-auto p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800">{error}</p>
+        <div className="bg-bad-bg border border-bad/30 rounded-lg p-4">
+          <p className="text-bad">{error}</p>
         </div>
       </div>
     );
@@ -223,7 +223,7 @@ export default function RHColaboradores() {
                         <Button 
                           variant="link" 
                           size="sm" 
-                          className="p-0 h-auto text-xs text-blue-600"
+                          className="p-0 h-auto text-xs text-primary"
                           onClick={() => {
                             // Navigate to company page
                             window.open(`/rh/empresas/${employee.company_id}`, '_blank');

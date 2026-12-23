@@ -178,7 +178,7 @@ export function ConfirmedFieldsManager({
     <Card className="w-full">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Shield className="h-5 w-5 text-blue-600" />
+          <Shield className="h-5 w-5 text-primary" />
           Campos Confirmados
         </CardTitle>
         <CardDescription>
@@ -191,7 +191,7 @@ export function ConfirmedFieldsManager({
         {/* Campos Críticos */}
         <div>
           <h4 className="font-semibold text-sm text-muted-foreground mb-3 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-orange-500" />
+            <AlertTriangle className="h-4 w-4 text-warn" />
             Campos Críticos
           </h4>
           
@@ -206,7 +206,7 @@ export function ConfirmedFieldsManager({
                   <div 
                     key={field.key} 
                     className={`flex items-center justify-between p-3 rounded-md border ${
-                      isConfirmed ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200'
+                      isConfirmed ? 'bg-ok-bg border-ok/30' : 'bg-background border-border'
                     }`}
                   >
                     <div className="flex-1">
@@ -271,11 +271,11 @@ export function ConfirmedFieldsManager({
                 return (
                   <div 
                     key={field.key} 
-                    className="flex items-center justify-between p-2 rounded-md hover:bg-gray-50"
+                    className="flex items-center justify-between p-2 rounded-md hover:bg-background"
                   >
                     <div className="flex items-center gap-2 flex-1">
                       {isConfirmed ? (
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <CheckCircle className="h-4 w-4 text-ok" />
                       ) : (
                         <div className="h-4 w-4" />
                       )}
@@ -317,11 +317,11 @@ export function ConfirmedFieldsManager({
         </div>
 
         {/* Resumo */}
-        <div className="mt-4 p-3 bg-blue-50 rounded-md">
-          <p className="text-sm text-blue-700">
+        <div className="mt-4 p-3 bg-soft rounded-md">
+          <p className="text-sm text-primary">
             <strong>{confirmedFields.length}</strong> campos confirmados de <strong>{confirmableFields.length}</strong> disponíveis
           </p>
-          <p className="text-xs text-blue-600 mt-1">
+          <p className="text-xs text-primary mt-1">
             Campos confirmados são preservados mesmo quando novos dados são extraídos dos PDFs
           </p>
         </div>

@@ -16,33 +16,33 @@ const SmartBeneficiosGuardContent = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-soft flex items-center justify-center">
         <div className="text-center space-y-6">
           <div className="relative">
             <div className="absolute inset-0 animate-ping">
               <Heart className="h-16 w-16 text-green-600/20 mx-auto" />
             </div>
-            <Heart className="h-16 w-16 text-green-600 mx-auto animate-pulse" />
+            <Heart className="h-16 w-16 text-ok mx-auto animate-pulse" />
           </div>
           
           <div className="space-y-2">
             <div className="flex items-center justify-center gap-2">
-              <h2 className="text-xl font-semibold text-gray-800">SmartBenefícios</h2>
+              <h2 className="text-xl font-semibold text-foreground">SmartBenefícios</h2>
               <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded tracking-wider">
                 MVP
               </span>
             </div>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Carregando seu portal de benefícios...
             </p>
           </div>
           
           <div className="flex items-center justify-center space-x-2">
-            <Loader2 className="h-4 w-4 text-green-600 animate-spin" />
+            <Loader2 className="h-4 w-4 text-ok animate-spin" />
             <div className="flex space-x-1">
-              <div className="w-2 h-2 bg-green-600 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
-              <div className="w-2 h-2 bg-green-600 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-              <div className="w-2 h-2 bg-green-600 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
+              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
             </div>
           </div>
         </div>

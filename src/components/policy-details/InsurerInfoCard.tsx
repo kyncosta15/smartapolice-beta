@@ -36,10 +36,10 @@ export const InsurerInfoCard = ({
   };
 
   return (
-    <Card className="flex flex-col h-full border-0 shadow-lg rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 overflow-hidden">
-      <CardHeader className="bg-white/80 backdrop-blur-sm border-b border-blue-200 pb-4">
-        <CardTitle className="flex items-center text-xl font-bold text-blue-900 font-sf-pro">
-          <Building2 className="h-6 w-6 mr-3 text-blue-600" />
+    <Card className="flex flex-col h-full border-0 shadow-lg rounded-xl bg-soft overflow-hidden">
+      <CardHeader className="bg-white/80 backdrop-blur-sm border-b border-primary/30 pb-4">
+        <CardTitle className="flex items-center text-xl font-bold text-primary font-sf-pro">
+          <Building2 className="h-6 w-6 mr-3 text-primary" />
           Seguradora
         </CardTitle>
       </CardHeader>
@@ -47,10 +47,10 @@ export const InsurerInfoCard = ({
       <CardContent className="p-6 space-y-4">
         {/* Nome da Seguradora */}
         <div className="flex items-start gap-3">
-          <Star className="h-5 w-5 text-blue-500 mt-1 flex-shrink-0" />
+          <Star className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
           <div>
-            <p className="text-sm font-medium text-blue-600 mb-1">Nome da Seguradora</p>
-            <p className="text-base font-semibold text-gray-800 font-sf-pro">
+            <p className="text-sm font-medium text-primary mb-1">Nome da Seguradora</p>
+            <p className="text-base font-semibold text-foreground font-sf-pro">
               {insurerName || 'Seguradora não informada'}
             </p>
           </div>
@@ -58,10 +58,10 @@ export const InsurerInfoCard = ({
 
         {/* Tipo de Seguro */}
         <div className="flex items-start gap-3">
-          <Shield className="h-5 w-5 text-blue-500 mt-1 flex-shrink-0" />
+          <Shield className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
           <div>
-            <p className="text-sm font-medium text-blue-600 mb-1">Tipo de Seguro</p>
-            <p className="text-base font-semibold text-gray-800 font-sf-pro">
+            <p className="text-sm font-medium text-primary mb-1">Tipo de Seguro</p>
+            <p className="text-base font-semibold text-foreground font-sf-pro">
               {getInsuranceTypeLabel(type)}
             </p>
           </div>

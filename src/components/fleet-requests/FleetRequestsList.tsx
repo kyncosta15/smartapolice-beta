@@ -136,7 +136,7 @@ export function FleetRequestsList() {
           {/* Filtros */}
           <div className="flex flex-col sm:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Buscar por placa, chassi ou ID..."
                 value={searchTerm}
@@ -177,11 +177,11 @@ export function FleetRequestsList() {
           {/* Tabela */}
           {filteredRequests.length === 0 ? (
             <div className="text-center py-12">
-              <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">
+              <FileText className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+              <h3 className="text-lg font-medium text-foreground mb-2">
                 Nenhuma solicitação encontrada
               </h3>
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 {searchTerm || statusFilter || tipoFilter
                   ? 'Tente ajustar os filtros para ver mais resultados'
                   : 'Ainda não há solicitações de alteração'
@@ -210,7 +210,7 @@ export function FleetRequestsList() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <Car className="h-4 w-4 text-gray-400" />
+                          <Car className="h-4 w-4 text-muted-foreground" />
                           <span className="text-sm">{getTipoLabel(request.tipo)}</span>
                         </div>
                       </TableCell>
@@ -220,12 +220,12 @@ export function FleetRequestsList() {
                             <div className="font-mono font-medium">{request.placa}</div>
                           )}
                           {request.chassi && (
-                            <div className="text-gray-500 text-xs">
+                            <div className="text-muted-foreground text-xs">
                               Chassi: {request.chassi.substring(0, 8)}...
                             </div>
                           )}
                           {!request.placa && !request.chassi && (
-                            <span className="text-gray-400 text-sm">N/A</span>
+                            <span className="text-muted-foreground text-sm">N/A</span>
                           )}
                         </div>
                       </TableCell>
@@ -236,7 +236,7 @@ export function FleetRequestsList() {
                         {getPrioridadeBadge(request.prioridade)}
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-1 text-sm text-gray-500">
+                        <div className="flex items-center gap-1 text-sm text-muted-foreground">
                           <Calendar className="h-3 w-3" />
                           {format(new Date(request.created_at), 'dd/MM/yyyy', { locale: ptBR })}
                         </div>

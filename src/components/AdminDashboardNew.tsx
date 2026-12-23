@@ -62,7 +62,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
 
       {/* Cards Resumo - Usando dados reais */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white">
+        <Card className="bg-primary text-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium opacity-90">Total de Apólices</CardTitle>
             <FileText className="h-5 w-5 opacity-80" />
@@ -92,7 +92,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white">
+        <Card className="bg-primary text-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium opacity-90">Seguradoras</CardTitle>
             <Building2 className="h-5 w-5 opacity-80" />
@@ -131,7 +131,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-ok">
               {isLoading ? (
                 <Skeleton className="h-8 w-32" />
               ) : (
@@ -150,7 +150,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold text-primary">
               {isLoading ? (
                 <Skeleton className="h-8 w-32" />
               ) : (
@@ -169,7 +169,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-600">
+            <div className="text-2xl font-bold text-primary">
               {isLoading ? (
                 <Skeleton className="h-8 w-32" />
               ) : (
@@ -322,7 +322,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
               ))}
             </div>
           ) : metrics.recentPolicies.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">Nenhuma apólice recente encontrada</p>
+            <p className="text-muted-foreground text-center py-8">Nenhuma apólice recente encontrada</p>
           ) : (
             <div className="space-y-3">
               {metrics.recentPolicies.map((policy) => (
@@ -332,7 +332,7 @@ export function AdminDashboardNew({ policies, allUsers }: AdminDashboardNewProps
                     <p className="text-sm text-muted-foreground">{renderValueAsString(policy.seguradora)} • {policy.tipo_seguro}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium text-green-600 dark:text-green-400">
+                    <p className="font-medium text-ok">
                       {formatCurrency(policy.custo_mensal)}/mês
                     </p>
                     <p className="text-xs text-muted-foreground">

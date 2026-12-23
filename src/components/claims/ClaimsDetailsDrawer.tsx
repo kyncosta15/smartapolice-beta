@@ -55,11 +55,11 @@ export function ClaimsDetailsDrawer({ claim, open, onOpenChange }: ClaimsDetails
 
   const getStatusColor = (status: ClaimStatus) => {
     const colors = {
-      'aberto': 'bg-blue-100 text-blue-800 border-blue-200',
-      'em_regulacao': 'bg-yellow-100 text-yellow-800 border-yellow-200',
-      'finalizado': 'bg-green-100 text-green-800 border-green-200'
+      'aberto': 'bg-soft text-primary border-primary/30',
+      'em_regulacao': 'bg-warn-bg text-warn border-warn/30',
+      'finalizado': 'bg-ok-bg text-ok border-ok/30'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800 border-gray-200';
+    return colors[status] || 'bg-secondary text-foreground border-border';
   };
 
   const getStatusLabel = (status: ClaimStatus) => {
@@ -86,15 +86,15 @@ export function ClaimsDetailsDrawer({ claim, open, onOpenChange }: ClaimsDetails
 
   const getEventColor = (tipo: ClaimEventType) => {
     const colors = {
-      'abertura': 'text-blue-600',
-      'analise': 'text-yellow-600',
-      'documentacao': 'text-purple-600',
-      'regulacao': 'text-orange-600',
-      'pagamento': 'text-green-600',
-      'encerramento': 'text-gray-600',
-      'outro': 'text-gray-600'
+      'abertura': 'text-primary',
+      'analise': 'text-warn',
+      'documentacao': 'text-primary',
+      'regulacao': 'text-warn',
+      'pagamento': 'text-ok',
+      'encerramento': 'text-muted-foreground',
+      'outro': 'text-muted-foreground'
     };
-    return colors[tipo] || 'text-gray-600';
+    return colors[tipo] || 'text-muted-foreground';
   };
 
   if (!claim) return null;

@@ -438,7 +438,7 @@ export function TicketsListV2({
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full flex-shrink-0",
-                item.type === 'sinistro' ? "bg-red-500" : "bg-blue-500"
+                item.type === 'sinistro' ? "bg-destructive" : "bg-primary"
               )} />
               <span className="font-mono font-bold text-sm tracking-tight">
                 {item.ticketNumber}
@@ -451,9 +451,9 @@ export function TicketsListV2({
             )}
             <div className="flex items-center gap-1.5 pl-4">
               {item.type === 'sinistro' ? (
-                <AlertTriangle className="h-3.5 w-3.5 text-red-600 flex-shrink-0" />
+                <AlertTriangle className="h-3.5 w-3.5 text-bad flex-shrink-0" />
               ) : (
-                <Wrench className="h-3.5 w-3.5 text-blue-600 flex-shrink-0" />
+                <Wrench className="h-3.5 w-3.5 text-primary flex-shrink-0" />
               )}
               <Badge 
                 variant={item.type === 'sinistro' ? 'destructive' : 'default'}
@@ -473,8 +473,8 @@ export function TicketsListV2({
           return (
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
-                <User className="h-3.5 w-3.5 text-purple-500 flex-shrink-0" />
-                <Badge variant="outline" className="text-xs border-purple-300 text-purple-700 dark:text-purple-300">
+                <User className="h-3.5 w-3.5 text-primary flex-shrink-0" />
+                <Badge variant="outline" className="text-xs border-primary/30 text-primary">
                   Beneficiário
                 </Badge>
               </div>
@@ -488,8 +488,8 @@ export function TicketsListV2({
         if (isBeneficiario) {
           return (
             <div className="flex items-center gap-2 min-w-0">
-              <User className="h-3.5 w-3.5 text-purple-500 flex-shrink-0" />
-              <Badge variant="outline" className="text-xs border-purple-300 text-purple-700 dark:text-purple-300">
+              <User className="h-3.5 w-3.5 text-primary flex-shrink-0" />
+              <Badge variant="outline" className="text-xs border-primary/30 text-primary">
                 Beneficiário
               </Badge>
             </div>
@@ -545,7 +545,7 @@ export function TicketsListV2({
             variant="outline"
             className={
               isFuneral
-                ? 'font-medium text-xs border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300'
+                ? 'font-medium text-xs border-border bg-soft text-primary'
                 : 'font-medium text-xs border-primary/30 bg-primary/5 text-foreground'
             }
           >
@@ -556,10 +556,10 @@ export function TicketsListV2({
 
       case 'status':
         const statusColors: Record<string, string> = {
-          'aberto': 'border-red-500 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300',
-          'em_regulacao': 'border-yellow-500 bg-yellow-50 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300',
-          'em_analise': 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
-          'finalizado': 'border-green-500 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300',
+          'aberto': 'border-bad/30 bg-bad-bg text-bad dark:bg-bad-bg dark:text-bad',
+          'em_regulacao': 'border-warn/30 bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn',
+          'em_analise': 'border-primary/30 bg-soft text-primary dark:bg-soft dark:text-primary',
+          'finalizado': 'border-ok/30 bg-ok-bg text-ok dark:bg-ok-bg dark:text-ok',
         };
 
         const isBeneficiarioStatus = !item.veiculo.placa || item.veiculo.placa === 'N/A';
@@ -567,9 +567,9 @@ export function TicketsListV2({
         
         if (isBeneficiarioStatus && statusIndenizacao) {
           const indenizacaoColors: Record<string, string> = {
-            'indenizado': 'border-green-500 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300',
-            'pendente': 'border-yellow-500 bg-yellow-50 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300',
-            'negado': 'border-red-500 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300',
+            'indenizado': 'border-ok/30 bg-ok-bg text-ok dark:bg-ok-bg dark:text-ok',
+            'pendente': 'border-warn/30 bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn',
+            'negado': 'border-bad/30 bg-bad-bg text-bad dark:bg-bad-bg dark:text-bad',
           };
           const indenizacaoLabels: Record<string, string> = {
             'indenizado': 'Indenizado',
@@ -580,7 +580,7 @@ export function TicketsListV2({
             <Badge 
               className={cn(
                 "font-semibold border-2 shadow-sm",
-                indenizacaoColors[statusIndenizacao] || "border-gray-500 bg-gray-50 text-gray-700"
+                indenizacaoColors[statusIndenizacao] || "border-gray-500 bg-background text-foreground"
               )}
             >
               {indenizacaoLabels[statusIndenizacao] || statusIndenizacao}
@@ -592,7 +592,7 @@ export function TicketsListV2({
           <Badge 
             className={cn(
               "font-semibold border-2 shadow-sm",
-              statusColors[item.status] || "border-gray-500 bg-gray-50 text-gray-700"
+              statusColors[item.status] || "border-gray-500 bg-background text-foreground"
             )}
           >
             {item.displayStatus}
@@ -609,11 +609,11 @@ export function TicketsListV2({
             <div className="flex items-center gap-2 min-w-0">
               <div className={cn(
                 "p-1.5 rounded-md flex-shrink-0",
-                valorPago ? "bg-blue-100 dark:bg-blue-950" : "bg-green-100 dark:bg-green-950"
+                valorPago ? "bg-soft" : "bg-ok-bg"
               )}>
                 <span className={cn(
                   "text-xs font-bold",
-                  valorPago ? "text-blue-600 dark:text-blue-400" : "text-green-600 dark:text-green-400"
+                  valorPago ? "text-primary" : "text-ok"
                 )}>R$</span>
               </div>
               <span className="font-bold text-sm tabular-nums truncate">

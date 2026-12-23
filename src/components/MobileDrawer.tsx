@@ -33,7 +33,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTenant } from '@/contexts/TenantContext';
 import { supabase } from '@/integrations/supabase/client';
-import smartControlShield from '@/assets/smartcontrol-shield.png';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 // (prop legada `navigation` é ignorada — sections agora são construídas internamente
 // para manter paridade visual com a AppSidebar desktop)
@@ -243,18 +243,8 @@ export function MobileDrawer({
         )}
       >
         {/* ===== Header: Logo SmartControl + close ===== */}
-        <div className="flex items-center justify-between border-b border-sidebar-border px-3 py-4 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <img
-              src={smartControlShield}
-              alt="SmartControl"
-              className="w-9 h-9 object-contain shrink-0"
-            />
-            <div className="flex items-baseline leading-none">
-              <span className="text-lg font-bold tracking-tight text-foreground">Smart</span>
-              <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-[hsl(190,100%,50%)] via-[hsl(220,100%,55%)] to-[hsl(280,100%,55%)] bg-clip-text text-transparent">Control</span>
-            </div>
-          </div>
+        <div className="flex items-center justify-between px-3 pb-2.5 pt-4 shrink-0">
+          <BrandLogo className="ml-2 h-6" />
           <Button
             variant="ghost"
             size="sm"
@@ -273,7 +263,7 @@ export function MobileDrawer({
             <div className="mb-2 px-1">
               <Button
                 onClick={() => { navigate('/admin'); onClose(); }}
-                className="w-full justify-start gap-2 font-medium bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm rounded-lg px-3 py-2 h-9"
+                className="w-full justify-start gap-2 rounded-[10px] px-2.5 h-[38px]"
               >
                 <Crown className="size-4 shrink-0" />
                 <span>Painel Admin</span>
@@ -301,28 +291,21 @@ export function MobileDrawer({
                       aria-current={isActive ? 'page' : undefined}
                       className={cn(
                         'group flex items-center gap-2.5 w-full text-sm font-medium text-left',
-                        'rounded-lg px-3 py-2 h-9 transition-colors duration-150',
+                        'rounded-[10px] px-2.5 h-[38px] transition-colors duration-200 motion-reduce:transition-none',
                         isActive
-                          ? 'bg-primary/15 text-foreground hover:bg-primary/20 dark:bg-primary/25 dark:text-primary-foreground'
-                          : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-muted-foreground hover:bg-background hover:text-foreground'
                       )}
                     >
-                      <item.icon
-                        className={cn(
-                          'size-[18px] shrink-0 transition-colors',
-                          isActive
-                            ? 'text-primary dark:text-primary-foreground'
-                            : 'text-muted-foreground group-hover:text-sidebar-foreground'
-                        )}
-                      />
+                      <item.icon className="size-[19px] shrink-0" />
                       <span className="truncate flex-1">{item.title}</span>
                       {item.badge === 'docs' && docCount > 0 && (
-                        <span className="text-[10px] font-semibold bg-sidebar-accent/80 text-muted-foreground rounded-md px-1.5 py-0.5 min-w-[20px] text-center">
+                        <span className={cn("text-[11px] rounded-full px-2 py-px", isActive ? "bg-white/20 text-primary-foreground" : "bg-soft text-primary")}>
                           {docCount}
                         </span>
                       )}
                       {item.badge === 'sinistros' && sinistrosCount > 0 && (
-                        <span className="text-[10px] font-semibold bg-destructive text-destructive-foreground rounded-md px-1.5 py-0.5 min-w-[20px] text-center">
+                        <span className={cn("text-[11px] rounded-full px-2 py-px", isActive ? "bg-white/20 text-primary-foreground" : "bg-bad-bg text-bad")}>
                           {sinistrosCount}
                         </span>
                       )}

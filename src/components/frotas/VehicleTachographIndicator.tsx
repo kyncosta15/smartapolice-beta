@@ -86,8 +86,8 @@ export function VehicleTachographIndicator({
     status.status === 'expired'
       ? 'text-destructive'
       : status.status === 'attention'
-        ? 'text-yellow-500'
-        : 'text-emerald-600 dark:text-emerald-400';
+        ? 'text-warn'
+        : 'text-ok';
 
   const statusLabel =
     status.status === 'expired'

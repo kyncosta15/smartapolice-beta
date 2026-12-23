@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import smartControlShield from '@/assets/smartcontrol-shield.png';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { useAuth } from '@/contexts/AuthContext';
 
 const SystemSelection = () => {
@@ -66,20 +66,8 @@ const SystemSelection = () => {
             <div className="bg-card/60 backdrop-blur-sm rounded-2xl border border-border/60 hover:border-primary/40 shadow-sm hover:shadow-xl transition-all duration-300 p-8">
               {/* Brand row */}
               <div className="flex items-center gap-4 mb-6">
-                <img
-                  src={smartControlShield}
-                  alt="SmartControl"
-                  className="h-12 w-12 object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="eager"
-                  fetchPriority="high"
-                />
                 <div className="flex-1 min-w-0">
-                  <h2 className="text-xl font-semibold tracking-tight leading-none">
-                    <span className="text-foreground">Smart</span>
-                    <span className="bg-gradient-to-r from-[hsl(190,100%,50%)] via-[hsl(230,100%,55%)] to-[hsl(280,100%,55%)] bg-clip-text text-transparent">
-                      Control
-                    </span>
-                  </h2>
+                  <BrandLogo className="h-7" />
                   <p className="text-xs text-muted-foreground mt-1.5">
                     Gestão de Ativos Inteligente
                   </p>

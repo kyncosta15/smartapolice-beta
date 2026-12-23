@@ -79,7 +79,7 @@ export const EmployeesListNew = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Users className="h-8 w-8 text-blue-600" />
+              <Users className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.colaboradores}</p>
                 <p className="text-sm text-muted-foreground">Colaboradores Ativos</p>
@@ -91,7 +91,7 @@ export const EmployeesListNew = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Users className="h-8 w-8 text-green-600" />
+              <Users className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{stats.dependentes}</p>
                 <p className="text-sm text-muted-foreground">Dependentes Ativos</p>
@@ -103,7 +103,7 @@ export const EmployeesListNew = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-purple-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{formatCurrency(stats.custoTotal)}</p>
                 <p className="text-sm text-muted-foreground">Custo Mensal Total</p>
@@ -141,7 +141,7 @@ export const EmployeesListNew = () => {
                   {isAdmin ? (
                     // Admin: Cadastro direto
                     <ColaboradorModal>
-                      <Button className="bg-green-600 hover:bg-green-700">
+                      <Button className="bg-primary hover:bg-primary-hover">
                         <Plus className="h-4 w-4 mr-2" />
                         Cadastrar Colaborador
                       </Button>
@@ -150,7 +150,7 @@ export const EmployeesListNew = () => {
                     // RH: Solicitação para aprovação
                     <Button
                       onClick={() => setIsRequestFormOpen(true)}
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-primary hover:bg-primary-hover"
                     >
                       <UserPlus className="h-4 w-4 mr-2" />
                       Solicitar Colaborador
@@ -249,7 +249,7 @@ export const EmployeesListNew = () => {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="text-red-600 border-red-300 hover:bg-red-50"
+                                className="text-bad border-bad/30 hover:bg-bad-bg"
                               >
                                 <Trash2 className="h-4 w-4 mr-1" />
                                 Excluir Colaborador
@@ -283,7 +283,7 @@ export const EmployeesListNew = () => {
                 {isAdmin ? (
                   // Admin: Cadastro direto de dependente
                   <IncluirDependenteModal>
-                    <Button className="bg-blue-600 hover:bg-blue-700">
+                    <Button className="bg-primary hover:bg-primary-hover">
                       <Plus className="h-4 w-4 mr-2" />
                       Cadastrar Dependente
                     </Button>
@@ -293,7 +293,7 @@ export const EmployeesListNew = () => {
                   <Button
                     disabled
                     variant="outline"
-                    className="bg-gray-100 text-gray-500 cursor-not-allowed"
+                    className="bg-secondary text-muted-foreground cursor-not-allowed"
                   >
                     <Plus className="h-4 w-4 mr-2" />
                     Solicitar Dependente (Em desenvolvimento)

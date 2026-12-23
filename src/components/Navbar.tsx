@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogOut, ChevronDown, Menu, ChevronLeft, ChevronRight, Moon, Sun, Monitor, RefreshCw, Settings } from 'lucide-react';
+import { LogOut, ChevronDown, PanelLeft, Moon, Sun, Monitor, RefreshCw, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -93,35 +93,29 @@ export function Navbar({ onMobileMenuToggle, isMobileMenuOpen = false, onRefresh
 
   return (
     <header className="sticky top-0 z-20 bg-background border-b border-border">
-      <div className="h-16 flex items-center justify-between px-6">
+      <div className="flex items-center justify-between gap-2.5 px-4 py-2.5 md:px-7 md:py-3">
         {/* Left side - Toggle buttons */}
         <div className="flex items-center gap-2">
           {/* Desktop Sidebar Toggle */}
-          <SidebarTrigger className="hidden lg:flex items-center justify-center p-2 text-foreground/70 hover:text-foreground hover:bg-accent transition-all duration-300 rounded-lg">
-            {open ? (
-              <ChevronLeft className="w-5 h-5" />
-            ) : (
-              <ChevronRight className="w-5 h-5" />
-            )}
+          <SidebarTrigger className="hidden lg:grid place-items-center h-[38px] w-[38px] rounded-[10px] border border-border bg-card text-foreground hover:bg-secondary transition-colors motion-reduce:transition-none [&_svg]:size-[19px]" aria-label={open ? 'Recolher menu' : 'Expandir menu'}>
+            <PanelLeft strokeWidth={1.5} />
           </SidebarTrigger>
           
           {/* Mobile Menu Toggle */}
           <Button
-            variant="ghost"
-            size="sm"
+            variant="outline"
+            size="icon"
             onClick={onMobileMenuToggle}
-            className="lg:hidden p-2 text-foreground/70 hover:text-foreground hover:bg-accent transition-all duration-300 rounded-lg"
+            className="lg:hidden h-[38px] w-[38px] rounded-[10px] border border-border bg-card text-foreground hover:bg-secondary [&_svg]:size-[19px]"
             aria-label="Abrir menu"
+            aria-expanded={isMobileMenuOpen}
           >
-            <Menu className={cn(
-              "w-5 h-5 transition-all duration-300 ease-out",
-              isMobileMenuOpen && "rotate-90 scale-110"
-            )} />
+            <PanelLeft strokeWidth={1.5} />
           </Button>
         </div>
 
         {/* Centro: Breadcrumb dinâmico (esquerda) + busca global (direita do centro) */}
-        <div className="flex-1 flex items-center gap-4 min-w-0 px-2 md:px-4">
+        <div className="flex-1 flex items-center gap-3 min-w-0 px-1 md:px-2">
           <HeaderBreadcrumb
             activeSection={activeSection}
             onNavigateSection={onNavigateSection}
@@ -133,7 +127,7 @@ export function Navbar({ onMobileMenuToggle, isMobileMenuOpen = false, onRefresh
         </div>
 
         {/* Right side - Notifications, Refresh, Dark Mode Toggle and User Menu */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {/* Notifications bell */}
           <NotificationsBell onNavigateSection={onNavigateSection} />
 
@@ -144,11 +138,11 @@ export function Navbar({ onMobileMenuToggle, isMobileMenuOpen = false, onRefresh
               size="icon"
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="h-10 w-10 rounded-xl border-border hover:bg-accent"
+              className="hidden sm:inline-flex h-[38px] w-[38px] rounded-[10px] border border-border bg-card text-foreground hover:bg-secondary"
               title="Atualizar apólices"
             >
-              <RefreshCw className={cn(
-                "h-5 w-5 text-muted-foreground",
+              <RefreshCw strokeWidth={1.5} className={cn(
+                "!size-[19px]",
                 isRefreshing && "animate-spin"
               )} />
               <span className="sr-only">Atualizar dados</span>
@@ -161,21 +155,21 @@ export function Navbar({ onMobileMenuToggle, isMobileMenuOpen = false, onRefresh
               <Button
                 variant="outline"
                 size="icon"
-                className="h-10 w-10 rounded-xl border-border hover:bg-accent"
+                className="h-[38px] w-[38px] rounded-[10px] border border-border bg-card text-foreground hover:bg-secondary"
               >
-                {theme === 'light' && <Sun className="h-5 w-5 text-amber-500" />}
-                {theme === 'dark' && <Moon className="h-5 w-5 text-blue-500" />}
-                {theme === 'system' && <Monitor className="h-5 w-5 text-muted-foreground" />}
+                {theme === 'light' && <Sun strokeWidth={1.5} className="!size-[19px]" />}
+                {theme === 'dark' && <Moon strokeWidth={1.5} className="!size-[19px]" />}
+                {theme === 'system' && <Monitor strokeWidth={1.5} className="!size-[19px]" />}
                 <span className="sr-only">Alternar tema</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
               <DropdownMenuItem onClick={() => setTheme('light')} className="cursor-pointer">
-                <Sun className="mr-2 h-4 w-4 text-amber-500" />
+                <Sun className="mr-2 h-4 w-4" />
                 <span>Claro</span>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setTheme('dark')} className="cursor-pointer">
-                <Moon className="mr-2 h-4 w-4 text-blue-500" />
+                <Moon className="mr-2 h-4 w-4" />
                 <span>Escuro</span>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setTheme('system')} className="cursor-pointer">

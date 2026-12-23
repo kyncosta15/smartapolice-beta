@@ -16,10 +16,10 @@ interface DocumentStatus {
 }
 
 const STATUS_MAP: Record<number, { label: string; icon: React.ReactNode; color: string }> = {
-  1: { label: 'Proposta recebida', icon: <Clock className="size-4" />, color: 'bg-blue-500/10 text-blue-600 border-blue-500/30' },
-  2: { label: 'Análise iniciada', icon: <FileSearch className="size-4" />, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30' },
-  4: { label: 'Aprovação enviada por e-mail', icon: <Mail className="size-4" />, color: 'bg-purple-500/10 text-purple-600 border-purple-500/30' },
-  5: { label: 'Análise concluída: Apólice emitida', icon: <CheckCircle2 className="size-4" />, color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' },
+  1: { label: 'Proposta recebida', icon: <Clock className="size-4" />, color: 'bg-soft text-primary border-border' },
+  2: { label: 'Análise iniciada', icon: <FileSearch className="size-4" />, color: 'bg-warn-bg text-warn border-border' },
+  4: { label: 'Aprovação enviada por e-mail', icon: <Mail className="size-4" />, color: 'bg-soft text-primary border-border' },
+  5: { label: 'Análise concluída: Apólice emitida', icon: <CheckCircle2 className="size-4" />, color: 'bg-ok-bg text-ok border-border' },
   6: { label: 'Análise concluída: Proposta não aprovada', icon: <XCircle className="size-4" />, color: 'bg-destructive/10 text-destructive border-destructive/30' },
 };
 

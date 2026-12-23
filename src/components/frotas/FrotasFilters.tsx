@@ -229,7 +229,7 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* Search Input */}
         <div className="relative flex-1 min-w-0">
-          <Search className={`absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 ${searchLoading ? 'text-primary animate-pulse' : 'text-gray-400 dark:text-muted-foreground'}`} />
+          <Search className={`absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 ${searchLoading ? 'text-primary animate-pulse' : 'text-muted-foreground'}`} />
           <Input
             placeholder="Buscar por placa, chassi, renavam, marca, modelo, CNPJ/CPF, proprietário, responsável ou obra..."
             value={filters.search}
@@ -247,7 +247,7 @@ export function FrotasFilters({ filters, onFilterChange, loading, searchLoading 
           {filters.search && !searchLoading && (
             <button
               onClick={() => handleSearchChange('')}
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-muted-foreground hover:text-gray-600 dark:hover:text-foreground transition-colors"
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground transition-colors"
               aria-label="Limpar busca"
               disabled={loading}
             >

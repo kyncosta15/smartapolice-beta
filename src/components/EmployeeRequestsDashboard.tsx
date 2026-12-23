@@ -221,7 +221,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground">Total</p>
@@ -233,7 +233,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground">Pendentes</p>
@@ -245,7 +245,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Eye className="h-8 w-8 text-purple-600" />
+              <Eye className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.em_analise}</p>
                 <p className="text-sm text-muted-foreground">Em Análise</p>
@@ -257,7 +257,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <ArrowRight className="h-8 w-8 text-blue-600" />
+              <ArrowRight className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.aprovados}</p>
                 <p className="text-sm text-muted-foreground">Aprovados</p>
@@ -269,7 +269,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+              <CheckCircle className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{stats.concluidos}</p>
                 <p className="text-sm text-muted-foreground">Concluídos</p>
@@ -281,7 +281,7 @@ export const EmployeeRequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <XCircle className="h-8 w-8 text-red-600" />
+              <XCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{stats.recusados}</p>
                 <p className="text-sm text-muted-foreground">Recusados</p>

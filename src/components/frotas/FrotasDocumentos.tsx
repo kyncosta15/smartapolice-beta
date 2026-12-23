@@ -118,12 +118,12 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
 
   const getTipoBadge = (tipo: string) => {
     const colors = {
-      nf: 'bg-blue-100 text-blue-800 border-blue-200',
-      crlv: 'bg-green-100 text-green-800 border-green-200',
-      termo_responsabilidade: 'bg-orange-100 text-orange-800 border-orange-200',
-      termo_devolucao: 'bg-purple-100 text-purple-800 border-purple-200',
-      contrato: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-      outro: 'bg-gray-100 text-gray-800 border-gray-200',
+      nf: 'bg-soft text-primary border-primary/30',
+      crlv: 'bg-ok-bg text-ok border-ok/30',
+      termo_responsabilidade: 'bg-warn-bg text-warn border-warn/30',
+      termo_devolucao: 'bg-soft text-primary border-primary/30',
+      contrato: 'bg-warn-bg text-warn border-warn/30',
+      outro: 'bg-secondary text-foreground border-border',
     };
 
     return (
@@ -137,14 +137,14 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
     const extension = fileName.split('.').pop()?.toLowerCase();
     
     if (mimeType?.startsWith('image/') || ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(extension || '')) {
-      return <FileImage className="h-4 w-4 text-blue-600" />;
+      return <FileImage className="h-4 w-4 text-primary" />;
     }
     
     if (['xls', 'xlsx', 'csv'].includes(extension || '')) {
-      return <FileSpreadsheet className="h-4 w-4 text-green-600" />;
+      return <FileSpreadsheet className="h-4 w-4 text-ok" />;
     }
     
-    return <File className="h-4 w-4 text-gray-600" />;
+    return <File className="h-4 w-4 text-muted-foreground" />;
   };
 
   const formatFileSize = (bytes?: number) => {
@@ -156,7 +156,7 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
 
   const getOrigemBadge = (origem: string) => {
     return origem === 'extracao' ? (
-      <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-200">
+      <Badge variant="outline" className="text-xs bg-soft text-primary border-primary/30">
         IA
       </Badge>
     ) : (
@@ -389,16 +389,16 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
       <div className="space-y-6">
         <Card className="border-0 shadow-sm">
           <CardHeader>
-            <div className="h-6 bg-gray-200 rounded w-48 animate-pulse"></div>
+            <div className="h-6 bg-secondary rounded w-48 animate-pulse"></div>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className="animate-pulse flex space-x-4 p-4 border rounded-lg">
-                  <div className="rounded bg-gray-200 h-10 w-10"></div>
+                  <div className="rounded bg-secondary h-10 w-10"></div>
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                    <div className="h-3 bg-gray-200 rounded w-1/2"></div>
+                    <div className="h-4 bg-secondary rounded w-3/4"></div>
+                    <div className="h-3 bg-secondary rounded w-1/2"></div>
                   </div>
                 </div>
               ))}
@@ -414,10 +414,10 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
       {/* Header com botão de upload */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div className="flex-1">
-          <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
+          <h2 className="text-lg sm:text-xl font-semibold text-foreground">
             Documentos da Frota
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Gerencie todos os documentos dos veículos
           </p>
         </div>
@@ -439,7 +439,7 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Buscar por placa, nome do arquivo ou veículo..."
                   value={searchTerm}
@@ -496,11 +496,11 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
         <CardContent>
           {filteredDocuments.length === 0 ? (
             <div className="text-center py-12">
-              <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              <FileText className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 Nenhum documento encontrado
               </h3>
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 Não há documentos que correspondam aos filtros aplicados.
               </p>
             </div>
@@ -520,16 +520,16 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
                 </TableHeader>
                 <TableBody>
                   {filteredDocuments.map((item) => (
-                    <TableRow key={item.id} className="hover:bg-gray-50">
+                    <TableRow key={item.id} className="hover:bg-background">
                       <TableCell>
                         <div className="flex items-center gap-3">
                           {getFileIcon(item.documento.nome_arquivo, item.documento.tipo_mime)}
                           <div>
-                            <div className="font-medium text-gray-900">
+                            <div className="font-medium text-foreground">
                               {item.documento.nome_arquivo}
                             </div>
                             {item.documento.tipo_mime && (
-                              <div className="text-xs text-gray-500">
+                              <div className="text-xs text-muted-foreground">
                                 {item.documento.tipo_mime}
                               </div>
                             )}
@@ -539,10 +539,10 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
 
                       <TableCell>
                         <div className="space-y-1">
-                          <div className="font-medium text-gray-900">
+                          <div className="font-medium text-foreground">
                             {item.veiculo.placa}
                           </div>
-                          <div className="text-sm text-gray-500">
+                          <div className="text-sm text-muted-foreground">
                             {item.veiculo.marca} {item.veiculo.modelo}
                           </div>
                         </div>
@@ -553,7 +553,7 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
                       </TableCell>
 
                       <TableCell>
-                        <div className="text-sm text-gray-600">
+                        <div className="text-sm text-muted-foreground">
                           {formatFileSize(item.documento.tamanho_arquivo)}
                         </div>
                       </TableCell>
@@ -563,7 +563,7 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
                       </TableCell>
 
                       <TableCell>
-                        <div className="text-sm text-gray-600">
+                        <div className="text-sm text-muted-foreground">
                           {format(new Date(item.documento.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                         </div>
                       </TableCell>
@@ -591,7 +591,7 @@ export function FrotasDocumentos({ veiculos, loading }: FrotasDocumentosProps) {
                           <Button 
                             variant="ghost" 
                             size="sm" 
-                            className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                            className="h-8 w-8 p-0 text-bad hover:text-bad hover:bg-bad-bg"
                             onClick={() => handleDeleteDocument(item.documento)}
                             title="Excluir documento"
                           >

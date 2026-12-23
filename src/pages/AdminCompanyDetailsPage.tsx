@@ -174,13 +174,13 @@ export default function AdminCompanyDetailsPage() {
 
   const getStatusColor = (status: string) => {
     const statusMap: Record<string, string> = {
-      ativa: 'bg-green-500/10 text-green-700',
-      vigente: 'bg-green-500/10 text-green-700',
-      vencida: 'bg-red-500/10 text-red-700',
-      pendente_analise: 'bg-yellow-500/10 text-yellow-700',
-      aguardando_emissao: 'bg-blue-500/10 text-blue-700',
+      ativa: 'bg-ok-bg text-ok',
+      vigente: 'bg-ok-bg text-ok',
+      vencida: 'bg-bad-bg text-bad',
+      pendente_analise: 'bg-warn-bg text-warn',
+      aguardando_emissao: 'bg-soft text-primary',
     };
-    return statusMap[status] || 'bg-gray-500/10 text-gray-700';
+    return statusMap[status] || 'bg-gray-500/10 text-foreground';
   };
 
   return (
@@ -206,7 +206,7 @@ export default function AdminCompanyDetailsPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-blue-600" />
+                <Users className="h-4 w-4 text-primary" />
                 <CardTitle className="text-sm">Usuários</CardTitle>
               </div>
             </CardHeader>
@@ -218,7 +218,7 @@ export default function AdminCompanyDetailsPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-purple-600" />
+                <FileText className="h-4 w-4 text-primary" />
                 <CardTitle className="text-sm">Apólices</CardTitle>
               </div>
             </CardHeader>
@@ -231,7 +231,7 @@ export default function AdminCompanyDetailsPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <Car className="h-4 w-4 text-green-600" />
+                <Car className="h-4 w-4 text-ok" />
                 <CardTitle className="text-sm">Veículos</CardTitle>
               </div>
             </CardHeader>
@@ -243,7 +243,7 @@ export default function AdminCompanyDetailsPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-red-600" />
+                <AlertCircle className="h-4 w-4 text-bad" />
                 <CardTitle className="text-sm">Sinistros</CardTitle>
               </div>
             </CardHeader>
@@ -256,7 +256,7 @@ export default function AdminCompanyDetailsPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-orange-600" />
+                <AlertCircle className="h-4 w-4 text-warn" />
                 <CardTitle className="text-sm">Assistências</CardTitle>
               </div>
             </CardHeader>

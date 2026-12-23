@@ -84,7 +84,7 @@ export const ClientsSocialProof = () => {
   }, []);
 
   return (
-    <div className="flex items-center gap-3 mt-8 pt-6 border-t border-border/40">
+    <div className="mt-6 flex items-center justify-center gap-3 border-t border-border pt-5">
       <div className="flex -space-x-2">
         {previews.map((client, i) => (
           <div

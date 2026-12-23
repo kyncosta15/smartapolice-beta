@@ -76,7 +76,7 @@ export function AdminApprovalsPage() {
   const statusBadge = (status: string) => {
     if (status === 'pending') return <Badge className="bg-yellow-500 text-xs">Pendente</Badge>;
     if (status === 'approved') return <Badge className="bg-green-500 text-xs">Aprovada</Badge>;
-    return <Badge className="bg-red-500 text-xs">Rejeitada</Badge>;
+    return <Badge className="bg-destructive text-xs">Rejeitada</Badge>;
   };
 
   if (loading) {
@@ -104,15 +104,15 @@ export function AdminApprovalsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Pendentes</CardTitle></CardHeader>
-          <CardContent><div className="text-3xl font-bold text-yellow-600">{pendingRequests.length}</div></CardContent>
+          <CardContent><div className="text-3xl font-bold text-warn">{pendingRequests.length}</div></CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Aprovadas</CardTitle></CardHeader>
-          <CardContent><div className="text-3xl font-bold text-green-600">{requests.filter(r => r.status === 'approved').length}</div></CardContent>
+          <CardContent><div className="text-3xl font-bold text-ok">{requests.filter(r => r.status === 'approved').length}</div></CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Rejeitadas</CardTitle></CardHeader>
-          <CardContent><div className="text-3xl font-bold text-red-600">{requests.filter(r => r.status === 'rejected').length}</div></CardContent>
+          <CardContent><div className="text-3xl font-bold text-bad">{requests.filter(r => r.status === 'rejected').length}</div></CardContent>
         </Card>
       </div>
 
@@ -125,9 +125,9 @@ export function AdminApprovalsPage() {
         <TabsContent value="pending" className="space-y-4">
           {/* Bulk actions bar */}
           {selectedPendingCount > 0 && (
-            <Card className="border-2 border-blue-200 bg-blue-50">
+            <Card className="border-2 border-primary/30 bg-soft">
               <CardContent className="p-3 flex flex-wrap items-center gap-3">
-                <span className="text-sm font-medium text-blue-900">
+                <span className="text-sm font-medium text-primary">
                   {selectedPendingCount} selecionada(s)
                 </span>
                 <div className="flex gap-2 ml-auto">
@@ -216,7 +216,7 @@ export function AdminApprovalsPage() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 w-7 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="h-7 w-7 p-0 text-bad hover:text-bad hover:bg-bad-bg"
                         onClick={() => { setSelectedRequest(request); setDecisionType('reject'); }}
                       >
                         <XCircle className="h-4 w-4" />
@@ -224,7 +224,7 @@ export function AdminApprovalsPage() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 w-7 p-0 text-green-600 hover:text-green-700 hover:bg-green-50"
+                        className="h-7 w-7 p-0 text-ok hover:text-ok hover:bg-ok-bg"
                         onClick={() => { setSelectedRequest(request); setDecisionType('approve'); }}
                       >
                         <CheckCircle className="h-4 w-4" />

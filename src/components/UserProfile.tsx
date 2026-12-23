@@ -512,7 +512,7 @@ export function UserProfile() {
                   size="sm"
                   onClick={handleRemoveAvatar}
                   disabled={isUploading}
-                  className="flex items-center gap-2 text-red-600 hover:text-red-700"
+                  className="flex items-center gap-2 text-bad hover:text-bad"
                 >
                   <Trash2 className="w-4 h-4" />
                   Remover
@@ -559,7 +559,7 @@ export function UserProfile() {
                   const label = role === 'admin' ? 'Admin' : role === 'owner' ? 'Owner' : 'Membro';
                   const colorClass =
                     role === 'owner'
-                      ? 'bg-amber-500/20 text-amber-600 border-amber-500/30 hover:bg-amber-500/30 dark:text-amber-400'
+                      ? 'bg-warn-bg text-warn border-border hover:bg-warn-bg dark:text-warn'
                       : role === 'admin'
                       ? 'bg-primary/20 text-primary border-primary/30 hover:bg-primary/30'
                       : 'bg-muted text-muted-foreground border-border';
@@ -664,7 +664,7 @@ export function UserProfile() {
                     <div key={membership.empresa_id} className="flex items-center justify-between p-3 border rounded-lg">
                       <div>
                         <div className="font-medium">{membership.empresa?.nome}</div>
-                        <div className="text-sm text-gray-500">ID: {membership.empresa_id}</div>
+                        <div className="text-sm text-muted-foreground">ID: {membership.empresa_id}</div>
                       </div>
                       <Badge variant={membership.role === 'admin' ? 'default' : 'secondary'}>
                         {membership.role === 'admin' ? 'Admin' : membership.role === 'owner' ? 'Owner' : 'Membro'}

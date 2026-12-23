@@ -141,11 +141,11 @@ export default function ConsultoriaClientesPremiumPage() {
                     <TableCell className="font-medium">{row.empresa_nome}</TableCell>
                     <TableCell>
                       {row.premium_ativo && !expirado ? (
-                        <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20">
+                        <Badge className="bg-ok-bg text-ok border-border">
                           Premium ativo
                         </Badge>
                       ) : expirado ? (
-                        <Badge variant="outline" className="text-amber-700 border-amber-500/40">Expirado</Badge>
+                        <Badge variant="outline" className="text-warn border-border">Expirado</Badge>
                       ) : (
                         <Badge variant="outline" className="text-muted-foreground">Inativo</Badge>
                       )}

@@ -168,8 +168,8 @@ export function AdminAccessStats({ logs, isLoading }: AdminAccessStatsProps) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-green-100 dark:bg-green-900/30 rounded-full p-3">
-                <Globe className="h-6 w-6 text-green-600 dark:text-green-400" />
+              <div className="bg-ok-bg rounded-full p-3">
+                <Globe className="h-6 w-6 text-ok" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">IPs Únicos</p>
@@ -182,8 +182,8 @@ export function AdminAccessStats({ logs, isLoading }: AdminAccessStatsProps) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-blue-100 dark:bg-blue-900/30 rounded-full p-3">
-                <Activity className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+              <div className="bg-soft rounded-full p-3">
+                <Activity className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total de Acessos</p>
@@ -196,8 +196,8 @@ export function AdminAccessStats({ logs, isLoading }: AdminAccessStatsProps) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-orange-100 dark:bg-orange-900/30 rounded-full p-3">
-                <TrendingUp className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+              <div className="bg-warn-bg rounded-full p-3">
+                <TrendingUp className="h-6 w-6 text-warn" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Média Dispositivos/Usuário</p>
@@ -319,11 +319,11 @@ export function AdminAccessStats({ logs, isLoading }: AdminAccessStatsProps) {
             <div className="space-y-4">
               <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                 <span className="text-sm">Acessos Pendentes de Identificação</span>
-                <span className="font-bold text-yellow-600">{stats.pendingAccesses}</span>
+                <span className="font-bold text-warn">{stats.pendingAccesses}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                 <span className="text-sm">Acessos Identificados</span>
-                <span className="font-bold text-green-600">{stats.totalAccesses - stats.pendingAccesses}</span>
+                <span className="font-bold text-ok">{stats.totalAccesses - stats.pendingAccesses}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                 <span className="text-sm">Taxa de Identificação</span>

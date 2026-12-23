@@ -72,8 +72,8 @@ export const PolicyOverviewHeader: React.FC<PolicyOverviewHeaderProps> = ({
   const statusTone = expired
     ? 'bg-destructive/15 text-destructive border-destructive/30'
     : expiringSoon
-      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
-      : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+      ? 'bg-warn-bg text-warn border-border'
+      : 'bg-ok-bg text-ok border-border';
 
   const dotTone = expired
     ? 'bg-destructive'
@@ -166,8 +166,8 @@ export const PolicyOverviewHeader: React.FC<PolicyOverviewHeaderProps> = ({
                 expired
                   ? 'text-destructive'
                   : expiringSoon
-                    ? 'text-amber-600 dark:text-amber-400'
-                    : 'text-emerald-600 dark:text-emerald-400',
+                    ? 'text-warn'
+                    : 'text-ok',
               )}
             >
               {expired ? `Vencida há ${Math.abs(remaining || 0)} dias` : `${elapsed} dias decorridos`}

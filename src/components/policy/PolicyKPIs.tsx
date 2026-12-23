@@ -33,9 +33,9 @@ interface KpiProps {
 
 const toneMap: Record<KpiProps['tone'], string> = {
   primary: 'text-primary bg-primary/10',
-  emerald: 'text-emerald-500 bg-emerald-500/10',
-  amber: 'text-amber-500 bg-amber-500/10',
-  sky: 'text-sky-500 bg-sky-500/10',
+  emerald: 'text-ok bg-ok-bg',
+  amber: 'text-warn bg-warn-bg',
+  sky: 'text-primary bg-sky-500/10',
 };
 
 const Kpi: React.FC<KpiProps> = ({ label, value, hint, icon: Icon, tone }) => (

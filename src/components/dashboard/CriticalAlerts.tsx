@@ -1,5 +1,4 @@
-import { AlertTriangle, CalendarClock, Archive, ArrowRight } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { AlertTriangle, CalendarClock, Archive } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/utils/currencyFormatter';
 import {
@@ -84,49 +83,31 @@ export function CriticalAlerts({ policies, antigas, onSectionChange }: CriticalA
   if (alerts.length === 0) return null;
 
   return (
-    <Card className="rounded-2xl border-amber-300/50 bg-amber-50/70 p-4 dark:border-amber-500/25 dark:bg-amber-500/10">
-      <div className="mb-3 flex items-center gap-2">
-        <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
-        <h2 className="text-sm font-semibold text-foreground">Alertas críticos</h2>
-        <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-          {alerts.length}
-        </span>
-      </div>
-
-      <ul className="space-y-2">
-        {alerts.slice(0, 4).map((a) => {
-          const Icon = a.icon;
-          const critical = a.severity === 'critical';
-          return (
-            <li
-              key={a.id}
-              className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${
-                critical
-                  ? 'border-rose-300/60 bg-rose-50/80 dark:border-rose-500/25 dark:bg-rose-500/10'
-                  : 'border-border bg-background/60'
-              }`}
-            >
-              <div className="flex min-w-0 items-start gap-2">
-                <Icon
-                  className={`mt-0.5 size-4 shrink-0 ${
-                    critical ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'
-                  }`}
-                />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">{a.title}</p>
-                  <p className="text-xs text-muted-foreground">→ {a.cta}</p>
-                </div>
-              </div>
-              {a.action && (
-                <Button size="sm" variant="outline" className="shrink-0 self-start sm:self-auto" onClick={a.action}>
-                  Ver apólices
-                  <ArrowRight className="ml-1 size-3.5" />
-                </Button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </Card>
+    <section aria-label="Alertas críticos" className="space-y-2">
+      {alerts.slice(0, 4).map((a, index) => {
+        const Icon = a.icon;
+        const critical = a.severity === 'critical';
+        return (
+          <div
+            key={a.id}
+            className={`flex flex-wrap items-center gap-3.5 rounded-[14px] px-3.5 py-3 ${critical ? 'bg-bad-bg' : 'bg-warn-bg'}`}
+          >
+            <Icon className={`size-[19px] shrink-0 ${critical ? 'text-bad' : 'text-warn'}`} strokeWidth={1.5} />
+            <p className="min-w-[180px] flex-1 text-sm text-foreground">
+              <b className="block font-semibold">
+                {index === 0 ? `Alertas críticos (${alerts.length}) · ` : ''}
+                {a.title}
+              </b>
+              <small className="text-xs text-muted-foreground">{a.cta}</small>
+            </p>
+            {a.action && (
+              <Button size="sm" className="h-9 shrink-0 px-4" onClick={a.action}>
+                Ver apólices
+              </Button>
+            )}
+          </div>
+        );
+      })}
+    </section>
   );
 }

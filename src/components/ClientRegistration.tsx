@@ -68,11 +68,11 @@ export function ClientRegistration({ onSuccess }: ClientRegistrationProps) {
     <div className="max-w-4xl mx-auto p-4 md:p-6">
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-gray-900 flex items-center justify-center">
+          <CardTitle className="text-2xl font-bold text-foreground flex items-center justify-center">
             <UserPlus className="h-6 w-6 mr-2" />
             Cadastro de Cliente
           </CardTitle>
-          <p className="text-gray-600">Registre um novo cliente no sistema</p>
+          <p className="text-muted-foreground">Registre um novo cliente no sistema</p>
         </CardHeader>
         
         <CardContent>
@@ -93,7 +93,7 @@ export function ClientRegistration({ onSuccess }: ClientRegistrationProps) {
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail *</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
@@ -109,7 +109,7 @@ export function ClientRegistration({ onSuccess }: ClientRegistrationProps) {
               <div className="space-y-2">
                 <Label htmlFor="phone">Telefone *</Label>
                 <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="phone"
                     value={formData.phone}
@@ -124,7 +124,7 @@ export function ClientRegistration({ onSuccess }: ClientRegistrationProps) {
               <div className="space-y-2">
                 <Label htmlFor="company">Empresa</Label>
                 <div className="relative">
-                  <Building className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Building className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="company"
                     value={formData.company}
@@ -164,7 +164,7 @@ export function ClientRegistration({ onSuccess }: ClientRegistrationProps) {
 
             {/* Endereço */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 flex items-center">
+              <h3 className="text-lg font-semibold text-foreground flex items-center">
                 <MapPin className="h-5 w-5 mr-2" />
                 Endereço
               </h3>

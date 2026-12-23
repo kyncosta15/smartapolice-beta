@@ -543,7 +543,7 @@ export function AdminEmailSettings() {
                       {send.empresas?.nome} • {format(new Date(send.sent_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                     </p>
                     {send.error_message && (
-                      <p className="text-xs text-red-500 mt-1">{send.error_message}</p>
+                      <p className="text-xs text-bad mt-1">{send.error_message}</p>
                     )}
                   </div>
                 </div>

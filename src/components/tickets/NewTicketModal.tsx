@@ -195,11 +195,11 @@ export function NewTicketModal({
     switch (status) {
       case 'segurado':
       case 'com_seguro':
-        return <ShieldCheck className="h-4 w-4 text-green-600" />;
+        return <ShieldCheck className="h-4 w-4 text-ok" />;
       case 'sem_seguro':
-        return <Shield className="h-4 w-4 text-red-600" />;
+        return <Shield className="h-4 w-4 text-bad" />;
       default:
-        return <AlertTriangle className="h-4 w-4 text-yellow-600" />;
+        return <AlertTriangle className="h-4 w-4 text-warn" />;
     }
   };
 
@@ -219,11 +219,11 @@ export function NewTicketModal({
     switch (status) {
       case 'segurado':
       case 'com_seguro':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+        return 'bg-ok-bg text-ok dark:bg-ok-bg dark:text-ok';
       case 'sem_seguro':
-        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+        return 'bg-bad-bg text-bad dark:bg-bad-bg dark:text-bad';
       default:
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+        return 'bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn';
     }
   };
 
@@ -245,7 +245,7 @@ export function NewTicketModal({
             <div className="space-y-2">
               <Label>Localizar Veículo</Label>
               <div className="relative">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Digite a placa, marca ou modelo..."
                   value={searchTerm}
@@ -260,17 +260,17 @@ export function NewTicketModal({
                   {vehicles.map((vehicle) => (
                     <div
                       key={vehicle.id}
-                      className="p-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer border-b last:border-b-0"
+                      className="p-3 hover:bg-background dark:hover:bg-card cursor-pointer border-b last:border-b-0"
                       onClick={() => handleVehicleSelect(vehicle)}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <Car className="h-4 w-4 text-slate-400" />
+                          <Car className="h-4 w-4 text-muted-foreground" />
                           <div>
                             <div className="font-medium">
                               {vehicle.placa} - {vehicle.marca} {vehicle.modelo}
                             </div>
-                            <div className="text-sm text-slate-500">
+                            <div className="text-sm text-muted-foreground">
                               Categoria: {vehicle.categoria || 'Não definida'}
                             </div>
                           </div>
@@ -288,7 +288,7 @@ export function NewTicketModal({
               )}
 
               {searching && (
-                <div className="text-center py-4 text-slate-500">
+                <div className="text-center py-4 text-muted-foreground">
                   Buscando veículos...
                 </div>
               )}
@@ -299,12 +299,12 @@ export function NewTicketModal({
               <Card className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Car className="h-5 w-5 text-slate-400" />
+                    <Car className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <div className="font-medium">
                         {selectedVehicle.placa} - {selectedVehicle.marca} {selectedVehicle.modelo}
                       </div>
-                      <div className="text-sm text-slate-500">
+                      <div className="text-sm text-muted-foreground">
                         Categoria: {selectedVehicle.categoria || 'Não definida'}
                       </div>
                     </div>

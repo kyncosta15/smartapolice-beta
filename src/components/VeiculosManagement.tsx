@@ -198,21 +198,21 @@ export function VeiculosManagement({
       return {
         variant: 'destructive' as const,
         icon: AlertTriangle,
-        color: 'text-red-700 bg-red-100',
+        color: 'text-bad bg-bad-bg',
         label: `Vencido há ${Math.abs(daysUntil)} dias`
       };
     } else if (daysUntil <= 30) {
       return {
         variant: 'secondary' as const,
         icon: Clock,
-        color: 'text-yellow-700 bg-yellow-100',
+        color: 'text-warn bg-warn-bg',
         label: `Vence em ${daysUntil} dias`
       };
     } else {
       return {
         variant: 'default' as const,
         icon: CheckCircle,
-        color: 'text-green-700 bg-green-100',
+        color: 'text-ok bg-ok-bg',
         label: 'Em dia'
       };
     }
@@ -222,9 +222,9 @@ export function VeiculosManagement({
     if (!sinalizador) return <Badge variant="outline">N/A</Badge>;
 
     const config = {
-      'A_VISTA': { variant: 'default' as const, label: 'À Vista', color: 'bg-green-100 text-green-700' },
-      'FINAN': { variant: 'secondary' as const, label: 'Financiamento', color: 'bg-blue-100 text-blue-700' },
-      'CONSORCIO': { variant: 'outline' as const, label: 'Consórcio', color: 'bg-orange-100 text-orange-700' }
+      'A_VISTA': { variant: 'default' as const, label: 'À Vista', color: 'bg-ok-bg text-ok' },
+      'FINAN': { variant: 'secondary' as const, label: 'Financiamento', color: 'bg-soft text-primary' },
+      'CONSORCIO': { variant: 'outline' as const, label: 'Consórcio', color: 'bg-warn-bg text-warn' }
     };
 
     const sinalizadorConfig = config[sinalizador as keyof typeof config];
@@ -239,9 +239,9 @@ export function VeiculosManagement({
   const getValorizacaoIcon = (percent: number | null) => {
     if (!percent) return null;
     return percent >= 0 ? (
-      <TrendingUp className="h-4 w-4 text-green-600" />
+      <TrendingUp className="h-4 w-4 text-ok" />
     ) : (
-      <TrendingDown className="h-4 w-4 text-red-600" />
+      <TrendingDown className="h-4 w-4 text-bad" />
     );
   };
 
@@ -281,12 +281,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <Car className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center">
+                <Car className="h-6 w-6 text-primary" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Total Veículos</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.total}</p>
+                <p className="text-sm font-medium text-muted-foreground">Total Veículos</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.total}</p>
               </div>
             </div>
           </CardContent>
@@ -295,12 +295,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                <AlertTriangle className="h-6 w-6 text-red-600" />
+              <div className="w-12 h-12 bg-bad-bg rounded-full flex items-center justify-center">
+                <AlertTriangle className="h-6 w-6 text-bad" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Emplacamento Vencido</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.vencidos}</p>
+                <p className="text-sm font-medium text-muted-foreground">Emplacamento Vencido</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.vencidos}</p>
               </div>
             </div>
           </CardContent>
@@ -309,12 +309,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
-                <Clock className="h-6 w-6 text-yellow-600" />
+              <div className="w-12 h-12 bg-warn-bg rounded-full flex items-center justify-center">
+                <Clock className="h-6 w-6 text-warn" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Próximo Vencimento</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.proximoVencimento}</p>
+                <p className="text-sm font-medium text-muted-foreground">Próximo Vencimento</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.proximoVencimento}</p>
               </div>
             </div>
           </CardContent>
@@ -323,12 +323,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                <AlertTriangle className="h-6 w-6 text-orange-600" />
+              <div className="w-12 h-12 bg-warn-bg rounded-full flex items-center justify-center">
+                <AlertTriangle className="h-6 w-6 text-warn" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Sem Seguro</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.semSeguro}</p>
+                <p className="text-sm font-medium text-muted-foreground">Sem Seguro</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.semSeguro}</p>
               </div>
             </div>
           </CardContent>
@@ -346,11 +346,11 @@ export function VeiculosManagement({
         <CardContent>
           {filteredVehicles.length === 0 ? (
             <div className="text-center py-12">
-              <Car className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">
+              <Car className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-foreground mb-2">
                 Nenhum veículo encontrado
               </h3>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Importe apólices com informações de veículos para visualizar a gestão
               </p>
             </div>
@@ -377,10 +377,10 @@ export function VeiculosManagement({
                       <TableRow key={vehicle.id}>
                         <TableCell>
                           <div className="flex items-center">
-                            <Car className="h-4 w-4 mr-3 text-gray-400" />
+                            <Car className="h-4 w-4 mr-3 text-muted-foreground" />
                             <div>
                               <p className="font-medium">{vehicle.marca} {vehicle.modelo}</p>
-                              <p className="text-sm text-gray-500">
+                              <p className="text-sm text-muted-foreground">
                                 {vehicle.ano_modelo} - {vehicle.cor}
                               </p>
                             </div>
@@ -394,7 +394,7 @@ export function VeiculosManagement({
                         <TableCell>
                           <div>
                             <p className="font-medium">{vehicle.proprietario}</p>
-                            <p className="text-sm text-gray-500 font-mono">
+                            <p className="text-sm text-muted-foreground font-mono">
                               {vehicle.documento_tipo}: {vehicle.documento_proprietario}
                             </p>
                           </div>
@@ -402,14 +402,14 @@ export function VeiculosManagement({
                         <TableCell>
                           <div className="space-y-1">
                             <div className="flex items-center">
-                              <MapPin className="h-4 w-4 mr-1 text-gray-400" />
+                              <MapPin className="h-4 w-4 mr-1 text-muted-foreground" />
                               <span className="text-sm">{vehicle.emplacamento.uf}</span>
                             </div>
                             <Badge variant={emplacamentoStatus.variant} className={emplacamentoStatus.color}>
                               <IconComponent className="h-3 w-3 mr-1" />
                               {emplacamentoStatus.label}
                             </Badge>
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-muted-foreground">
                               Vence: {formatDate(vehicle.emplacamento.vencimento)}
                             </p>
                           </div>
@@ -420,7 +420,7 @@ export function VeiculosManagement({
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center text-sm text-gray-600">
+                          <div className="flex items-center text-sm text-muted-foreground">
                             <Calendar className="h-4 w-4 mr-1" />
                             {formatDate(vehicle.ultima_atualizacao)}
                           </div>
@@ -461,12 +461,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                <DollarSign className="h-6 w-6 text-green-600" />
+              <div className="w-12 h-12 bg-ok-bg rounded-full flex items-center justify-center">
+                <DollarSign className="h-6 w-6 text-ok" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">À Vista</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.aVista}</p>
+                <p className="text-sm font-medium text-muted-foreground">À Vista</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.aVista}</p>
               </div>
             </div>
           </CardContent>
@@ -475,12 +475,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <Calculator className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center">
+                <Calculator className="h-6 w-6 text-primary" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Financiamento</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.financiamento}</p>
+                <p className="text-sm font-medium text-muted-foreground">Financiamento</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.financiamento}</p>
               </div>
             </div>
           </CardContent>
@@ -489,12 +489,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                <Car className="h-6 w-6 text-orange-600" />
+              <div className="w-12 h-12 bg-warn-bg rounded-full flex items-center justify-center">
+                <Car className="h-6 w-6 text-warn" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Consórcio</p>
-                <p className="text-2xl font-semibold text-gray-900">{stats.consorcio}</p>
+                <p className="text-sm font-medium text-muted-foreground">Consórcio</p>
+                <p className="text-2xl font-semibold text-foreground">{stats.consorcio}</p>
               </div>
             </div>
           </CardContent>
@@ -503,12 +503,12 @@ export function VeiculosManagement({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                <TrendingUp className="h-6 w-6 text-purple-600" />
+              <div className="w-12 h-12 bg-soft rounded-full flex items-center justify-center">
+                <TrendingUp className="h-6 w-6 text-primary" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Valorização Média</p>
-                <p className="text-2xl font-semibold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Valorização Média</p>
+                <p className="text-2xl font-semibold text-foreground">
                   {formatPercent(
                     vehiclesWithFipe
                       .filter(v => v.valorizacaoPercent !== null)
@@ -562,10 +562,10 @@ export function VeiculosManagement({
                 <TableRow key={vehicle.id}>
                   <TableCell>
                     <div className="flex items-center">
-                      <Car className="h-4 w-4 mr-2 text-gray-400" />
+                      <Car className="h-4 w-4 mr-2 text-muted-foreground" />
                       <div>
                         <p className="font-medium">{vehicle.marca} {vehicle.modelo}</p>
-                        <p className="text-sm text-gray-500">{vehicle.ano_modelo}</p>
+                        <p className="text-sm text-muted-foreground">{vehicle.ano_modelo}</p>
                       </div>
                     </div>
                   </TableCell>
@@ -581,10 +581,10 @@ export function VeiculosManagement({
                   <TableCell>
                     <span className={`font-medium ${
                       (vehicle.tabelaPercent || 0) >= 95 
-                        ? 'text-green-600' 
+                        ? 'text-ok' 
                         : (vehicle.tabelaPercent || 0) >= 70 
-                        ? 'text-blue-600' 
-                        : 'text-orange-600'
+                        ? 'text-primary' 
+                        : 'text-warn'
                     }`}>
                       {formatPercent(vehicle.tabelaPercent)}
                     </span>
@@ -593,7 +593,7 @@ export function VeiculosManagement({
                     <div className="flex items-center space-x-1">
                       {getValorizacaoIcon(vehicle.valorizacaoPercent)}
                       <span className={`font-medium ${
-                        (vehicle.valorizacaoPercent || 0) >= 0 ? 'text-green-600' : 'text-red-600'
+                        (vehicle.valorizacaoPercent || 0) >= 0 ? 'text-ok' : 'text-bad'
                       }`}>
                         {formatPercent(vehicle.valorizacaoPercent)}
                       </span>
@@ -631,11 +631,11 @@ export function VeiculosManagement({
           </CardTitle>
         </CardHeader>
         <CardContent className="text-center py-12">
-          <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">
+          <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-medium text-foreground mb-2">
             Gestão de Documentos
           </h3>
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             Funcionalidade para gestão de CNH, termos e documentos relacionados aos veículos
           </p>
           <Button>
@@ -668,25 +668,25 @@ export function VeiculosManagement({
                   <div 
                     key={vehicle.id} 
                     className={`flex items-center justify-between p-4 rounded-lg border ${
-                      isOverdue ? 'bg-red-50 border-red-200' : 
-                      daysUntil <= 30 ? 'bg-yellow-50 border-yellow-200' : 
-                      'bg-gray-50 border-gray-200'
+                      isOverdue ? 'bg-bad-bg border-bad/30' : 
+                      daysUntil <= 30 ? 'bg-warn-bg border-warn/30' : 
+                      'bg-background border-border'
                     }`}
                   >
                     <div className="flex items-center">
                       <AlertTriangle className={`h-5 w-5 mr-3 ${
-                        isOverdue ? 'text-red-600' : 
-                        daysUntil <= 30 ? 'text-yellow-600' : 
-                        'text-gray-600'
+                        isOverdue ? 'text-bad' : 
+                        daysUntil <= 30 ? 'text-warn' : 
+                        'text-muted-foreground'
                       }`} />
                       <div>
                         <p className="font-medium">
                           {vehicle.placa} - {vehicle.marca} {vehicle.modelo}
                         </p>
                         <p className={`text-sm ${
-                          isOverdue ? 'text-red-600' : 
-                          daysUntil <= 30 ? 'text-yellow-600' : 
-                          'text-gray-600'
+                          isOverdue ? 'text-bad' : 
+                          daysUntil <= 30 ? 'text-warn' : 
+                          'text-muted-foreground'
                         }`}>
                           UF: {vehicle.emplacamento.uf} | 
                           {isOverdue 
@@ -713,8 +713,8 @@ export function VeiculosManagement({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Gestão de Veículos</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Gestão de Veículos</h1>
+          <p className="text-muted-foreground mt-1">
             Controle completo de veículos, FIPE e documentação
           </p>
         </div>
@@ -737,13 +737,13 @@ export function VeiculosManagement({
           <div className="flex items-center space-x-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Buscar por placa, marca, modelo ou proprietário..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md"
+                  className="w-full pl-10 pr-4 py-2 border border-border rounded-md"
                 />
               </div>
             </div>
@@ -752,7 +752,7 @@ export function VeiculosManagement({
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md"
+                className="px-3 py-2 border border-border rounded-md"
               >
                 <option value="all">Todas Categorias</option>
                 <option value="PASSEIO">Passeio</option>
@@ -786,8 +786,8 @@ export function VeiculosManagement({
                 onClick={() => setActiveTab(tab.id)}
                 className={`${
                   activeTab === tab.id
-                    ? 'border-blue-500 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    ? 'border-primary/30 text-primary'
+                    : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                 } whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm flex items-center space-x-2`}
               >
                 <IconComponent className="h-4 w-4" />

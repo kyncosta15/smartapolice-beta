@@ -317,13 +317,13 @@ export function VehicleFinanceTab({ vehicleId, empresaId, fipeAtual }: VehicleFi
           <Card className="p-3">
             <div className="flex items-center gap-2 mb-1">
               {isQuitado ? (
-                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                <CheckCircle2 className="h-4 w-4 text-ok" />
               ) : (
-                <Clock className="h-4 w-4 text-amber-600" />
+                <Clock className="h-4 w-4 text-warn" />
               )}
               <span className="text-xs text-muted-foreground font-medium">Status</span>
             </div>
-            <Badge className={isQuitado ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}>
+            <Badge className={isQuitado ? 'bg-ok-bg text-ok' : 'bg-warn-bg text-warn'}>
               {isQuitado ? 'Quitado' : 'Em andamento'}
             </Badge>
             <p className="text-xs text-muted-foreground mt-1">
@@ -333,7 +333,7 @@ export function VehicleFinanceTab({ vehicleId, empresaId, fipeAtual }: VehicleFi
 
           <Card className="p-3">
             <div className="flex items-center gap-2 mb-1">
-              <DollarSign className="h-4 w-4 text-blue-600" />
+              <DollarSign className="h-4 w-4 text-primary" />
               <span className="text-xs text-muted-foreground font-medium">Parcela Mensal</span>
             </div>
             <p className="text-lg font-bold">{formatCurrency(finance.installment_value)}</p>
@@ -344,7 +344,7 @@ export function VehicleFinanceTab({ vehicleId, empresaId, fipeAtual }: VehicleFi
 
           <Card className="p-3">
             <div className="flex items-center gap-2 mb-1">
-              <TrendingUp className="h-4 w-4 text-purple-600" />
+              <TrendingUp className="h-4 w-4 text-primary" />
               <span className="text-xs text-muted-foreground font-medium">Total Estimado</span>
             </div>
             <p className="text-lg font-bold">{formatCurrency(totalEstimated)}</p>
@@ -355,7 +355,7 @@ export function VehicleFinanceTab({ vehicleId, empresaId, fipeAtual }: VehicleFi
 
           <Card className="p-3">
             <div className="flex items-center gap-2 mb-1">
-              <Landmark className="h-4 w-4 text-emerald-600" />
+              <Landmark className="h-4 w-4 text-ok" />
               <span className="text-xs text-muted-foreground font-medium">FIPE Atual</span>
             </div>
             <p className="text-lg font-bold">{fipeAtual ? formatCurrency(fipeAtual) : 'N/D'}</p>

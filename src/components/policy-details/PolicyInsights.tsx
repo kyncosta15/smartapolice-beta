@@ -32,7 +32,7 @@ export function PolicyInsights({ policy, installmentsSummary, totalPortfolioCost
     const pct = Math.round((pagas / total) * 100);
     if (pct >= 75) {
       insights.push({
-        icon: <TrendingDown className="h-4 w-4 text-emerald-500" />,
+        icon: <TrendingDown className="h-4 w-4 text-ok" />,
         text: `Você já pagou ${pct}% das parcelas. Faltam apenas ${total - pagas}.`,
         type: 'success',
       });
@@ -47,7 +47,7 @@ export function PolicyInsights({ policy, installmentsSummary, totalPortfolioCost
     const daysLeft = Math.ceil((end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
     if (daysLeft > 0 && daysLeft <= 30) {
       insights.push({
-        icon: <CalendarRange className="h-4 w-4 text-amber-500" />,
+        icon: <CalendarRange className="h-4 w-4 text-warn" />,
         text: `A vigência desta apólice encerra em ${daysLeft} dia${daysLeft > 1 ? 's' : ''}. Considere a renovação.`,
         type: 'warning',
       });
@@ -71,7 +71,7 @@ export function PolicyInsights({ policy, installmentsSummary, totalPortfolioCost
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-        <Lightbulb className="h-4 w-4 text-amber-400" />
+        <Lightbulb className="h-4 w-4 text-warn" />
         Insights da apólice
       </h3>
       <div className="space-y-2">
@@ -80,9 +80,9 @@ export function PolicyInsights({ policy, installmentsSummary, totalPortfolioCost
             key={i}
             className={`flex items-start gap-3 p-3 rounded-xl border ${
               insight.type === 'warning'
-                ? 'bg-amber-500/5 border-amber-200'
+                ? 'bg-warn-bg border-warn/30'
                 : insight.type === 'success'
-                  ? 'bg-emerald-500/5 border-emerald-200'
+                  ? 'bg-ok-bg border-ok/30'
                   : 'bg-primary/5 border-primary/20'
             }`}
           >

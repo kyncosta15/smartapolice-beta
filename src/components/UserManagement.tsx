@@ -43,11 +43,11 @@ export function UserManagement({ users, onUserUpdate, onUserDelete, isLoading = 
             </div>
             <div className="flex items-center space-x-2">
               <div className="flex items-center space-x-1">
-                <Wifi className="h-4 w-4 text-green-500" />
-                <span className="text-xs text-green-600">Sincronizado</span>
+                <Wifi className="h-4 w-4 text-ok" />
+                <span className="text-xs text-ok">Sincronizado</span>
               </div>
               {isLoading && (
-                <span className="text-xs text-gray-500">Carregando...</span>
+                <span className="text-xs text-muted-foreground">Carregando...</span>
               )}
             </div>
           </CardTitle>
@@ -55,7 +55,7 @@ export function UserManagement({ users, onUserUpdate, onUserDelete, isLoading = 
         <CardContent>
           <div className="flex justify-between items-center mb-6">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
                 placeholder="Buscar usuários..."
                 value={searchTerm}
@@ -73,7 +73,7 @@ export function UserManagement({ users, onUserUpdate, onUserDelete, isLoading = 
             {isLoading ? (
               // Skeleton loading
               [...Array(3)].map((_, i) => (
-                <div key={i} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div key={i} className="flex items-center justify-between p-4 bg-background rounded-lg">
                   <div className="flex items-center space-x-4">
                     <Skeleton className="w-10 h-10 rounded-full" />
                     <div className="space-y-2">
@@ -92,17 +92,17 @@ export function UserManagement({ users, onUserUpdate, onUserDelete, isLoading = 
               ))
             ) : (
               filteredUsers.map((user) => (
-                <div key={user.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div key={user.id} className="flex items-center justify-between p-4 bg-background rounded-lg">
                   <div className="flex items-center space-x-4">
-                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                      <span className="text-blue-600 font-semibold">
+                    <div className="w-10 h-10 bg-soft rounded-full flex items-center justify-center">
+                      <span className="text-primary font-semibold">
                         {user.name.charAt(0).toUpperCase()}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-medium text-gray-900">{user.name}</h3>
-                      <p className="text-sm text-gray-500">{user.email}</p>
-                      <p className="text-sm text-gray-500">{user.company}</p>
+                      <h3 className="font-medium text-foreground">{user.name}</h3>
+                      <p className="text-sm text-muted-foreground">{user.email}</p>
+                      <p className="text-sm text-muted-foreground">{user.company}</p>
                     </div>
                   </div>
                   
@@ -126,7 +126,7 @@ export function UserManagement({ users, onUserUpdate, onUserDelete, isLoading = 
           </div>
 
           {!isLoading && filteredUsers.length === 0 && (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               Nenhum usuário encontrado
             </div>
           )}

@@ -79,7 +79,7 @@ export function MiniStepperV2(props: MiniStepperProps) {
                 <div className={cn(
                   "w-3 h-3 rounded-full transition-all duration-300",
                   isCompleted && "bg-green-500 shadow-sm shadow-green-500/25",
-                  isCurrent && "bg-blue-500 animate-pulse shadow-sm shadow-blue-500/25 ring-2 ring-blue-500/20",
+                  isCurrent && "bg-primary animate-pulse shadow-sm shadow-blue-500/25 ring-2 ring-blue-500/20",
                   isPending && "bg-muted-foreground/30"
                 )} />
               </TooltipRCorp>
@@ -148,7 +148,7 @@ export function ClaimsTimelineCard({
         <CardTitle className="flex items-center gap-2 text-lg">
           <div className={cn(
             "w-2 h-2 rounded-full animate-pulse",
-            claimType === 'sinistro' ? "bg-red-500" : "bg-blue-500"
+            claimType === 'sinistro' ? "bg-destructive" : "bg-primary"
           )} />
           Timeline - {claimType === 'sinistro' ? 'Sinistro' : 'Assistência'}
           <Badge variant="outline" className="ml-auto text-xs">
@@ -216,8 +216,8 @@ export function MobileTimeline({
                 >
                   <div className={cn(
                     "w-4 h-4 rounded-full transition-all duration-300 border-2",
-                    index < currentStepIndex && "bg-green-500 border-green-500",
-                    index === currentStepIndex && "bg-blue-500 border-blue-500 animate-pulse",
+                    index < currentStepIndex && "bg-green-500 border-ok/30",
+                    index === currentStepIndex && "bg-primary border-primary/30 animate-pulse",
                     index > currentStepIndex && "bg-muted border-muted-foreground/30"
                   )} />
                 </TooltipRCorp>
@@ -232,7 +232,7 @@ export function MobileTimeline({
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-blue-500 to-green-500 rounded-full transition-all duration-500"
+                  className="h-full bg-primary rounded-full transition-all duration-500"
                   style={{ width: `${((currentStepIndex + 1) / steps.length) * 100}%` }}
                 />
               </div>

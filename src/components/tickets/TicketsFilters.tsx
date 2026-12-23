@@ -81,7 +81,7 @@ export function TicketsFilters({ filters, onFiltersChange }: TicketsFiltersProps
       <div className="flex flex-wrap gap-4 items-center">
         {/* Busca */}
         <div className="relative min-w-64">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Buscar por placa, descrição..."
             value={filters.busca || ''}
@@ -195,7 +195,7 @@ export function TicketsFilters({ filters, onFiltersChange }: TicketsFiltersProps
                 {getFilterLabel(key, value)}
                 <button
                   onClick={() => removeFilter(key as keyof TicketFilters)}
-                  className="ml-1 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-full p-0.5"
+                  className="ml-1 hover:bg-secondary dark:hover:bg-slate-600 rounded-full p-0.5"
                 >
                   <X className="h-3 w-3" />
                 </button>

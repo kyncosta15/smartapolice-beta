@@ -20,11 +20,11 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'recebida':
-        return <Badge className="bg-blue-100 text-blue-800"><Clock className="h-3 w-3 mr-1" />Recebida</Badge>;
+        return <Badge className="bg-soft text-primary"><Clock className="h-3 w-3 mr-1" />Recebida</Badge>;
       case 'processada':
-        return <Badge className="bg-green-100 text-green-800"><CheckCircle2 className="h-3 w-3 mr-1" />Processada</Badge>;
+        return <Badge className="bg-ok-bg text-ok"><CheckCircle2 className="h-3 w-3 mr-1" />Processada</Badge>;
       case 'erro':
-        return <Badge className="bg-red-100 text-red-800"><AlertCircle className="h-3 w-3 mr-1" />Erro</Badge>;
+        return <Badge className="bg-bad-bg text-bad"><AlertCircle className="h-3 w-3 mr-1" />Erro</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -63,7 +63,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Ticket className="h-8 w-8 text-blue-500" />
+              <Ticket className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.total}</p>
                 <p className="text-sm text-muted-foreground">Total de Protocolos</p>
@@ -75,7 +75,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-orange-500" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.recebidas}</p>
                 <p className="text-sm text-muted-foreground">Recebidas</p>
@@ -87,7 +87,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-8 w-8 text-green-500" />
+              <CheckCircle2 className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.processadas}</p>
                 <p className="text-sm text-muted-foreground">Processadas</p>
@@ -99,7 +99,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertCircle className="h-8 w-8 text-red-500" />
+              <AlertCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.erros}</p>
                 <p className="text-sm text-muted-foreground">Com Erro</p>
@@ -120,7 +120,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
         <CardContent>
           {protocolosRecentes.length === 0 ? (
             <div className="text-center py-8">
-              <Ticket className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <Ticket className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Nenhum protocolo gerado ainda</p>
             </div>
           ) : (
@@ -131,7 +131,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
                     <div className="flex items-center justify-between">
                       <div className="space-y-2">
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-lg font-bold text-blue-600">
+                          <span className="font-mono text-lg font-bold text-primary">
                             {submissao.numero_protocolo}
                           </span>
                           {getStatusBadge(submissao.status)}
@@ -139,14 +139,14 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
                         
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                           <div className="flex items-center gap-2">
-                            <User className="h-4 w-4 text-gray-500" />
+                            <User className="h-4 w-4 text-muted-foreground" />
                             <span className="font-medium">
                               {submissao.dados_preenchidos?.nome || 'Nome não informado'}
                             </span>
                           </div>
                           
                           <div className="flex items-center gap-2">
-                            <Calendar className="h-4 w-4 text-gray-500" />
+                            <Calendar className="h-4 w-4 text-muted-foreground" />
                             <span>
                               {new Date(submissao.created_at).toLocaleString('pt-BR')}
                             </span>
@@ -154,7 +154,7 @@ export const ProtocolosDashboard = ({ submissoes, isLoading }: ProtocolosDashboa
 
                           {submissao.dados_preenchidos?.cpf && (
                             <div className="flex items-center gap-2">
-                              <span className="text-xs bg-gray-100 px-2 py-1 rounded">
+                              <span className="text-xs bg-secondary px-2 py-1 rounded">
                                 CPF: {submissao.dados_preenchidos.cpf}
                               </span>
                             </div>

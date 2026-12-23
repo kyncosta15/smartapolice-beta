@@ -97,12 +97,12 @@ export function FrotasTableV2({
     if (!categoria) return null
     
     const colors = {
-      passeio: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:border-blue-800',
-      utilitario: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-950 dark:text-purple-200 dark:border-purple-800',
-      caminhao: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-950 dark:text-orange-200 dark:border-orange-800',
-      moto: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-950 dark:text-green-200 dark:border-green-800',
-      Lanchas: 'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950 dark:text-cyan-200 dark:border-cyan-800',
-      outros: 'bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600',
+      passeio: 'bg-soft text-primary border-primary/30 dark:bg-soft dark:text-primary dark:border-primary/30',
+      utilitario: 'bg-soft text-primary border-primary/30 dark:bg-soft dark:text-primary dark:border-primary/30',
+      caminhao: 'bg-warn-bg text-warn border-warn/30 dark:bg-warn-bg dark:text-orange-200 dark:border-warn/30',
+      moto: 'bg-ok-bg text-ok border-ok/30 dark:bg-ok-bg dark:text-green-200 dark:border-ok/30',
+      Lanchas: 'bg-soft text-primary border-primary/30 dark:bg-soft dark:text-primary dark:border-primary/30',
+      outros: 'bg-secondary text-foreground border-border dark:bg-card dark:text-gray-200 dark:border-border',
     }
 
     const labels = {
@@ -231,7 +231,7 @@ export function FrotasTableV2({
                     const isSelected = isVehicleSelected(veiculo.id)
 
                     return (
-                      <TableRow key={veiculo.id} className={`hover:bg-muted/50 ${isSelected ? 'bg-blue-50 dark:bg-blue-950/30' : ''}`}>
+                      <TableRow key={veiculo.id} className={`hover:bg-muted/50 ${isSelected ? 'bg-soft' : ''}`}>
                         <TableCell className="bg-inherit">
                           <Checkbox
                             checked={isSelected}

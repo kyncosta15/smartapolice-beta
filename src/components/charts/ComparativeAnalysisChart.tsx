@@ -13,17 +13,17 @@ export const ComparativeAnalysisChart = ({ policies = [] }: ComparativeAnalysisC
   const chartData = hasData ? generateChartData(policies) : getEmptyStateData();
 
   return (
-    <Card className="bg-white border-0 shadow-none">
+    <Card className="bg-card border-0 shadow-none">
       <CardHeader className="pb-6">
         <div className="flex items-center space-x-3">
-          <div className="p-2 bg-indigo-50 rounded-lg">
-            <BarChart3 className="h-5 w-5 text-indigo-600" />
+          <div className="p-2 bg-soft rounded-lg">
+            <BarChart3 className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <CardTitle className="text-xl font-semibold text-gray-900">
+            <CardTitle className="text-xl font-semibold text-foreground">
               Análise Comparativa - Custo vs Volume
             </CardTitle>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               {hasData ? 'Relação entre custos totais e número de apólices' : 'Aguardando dados para análise'}
             </p>
           </div>
@@ -105,7 +105,7 @@ export const ComparativeAnalysisChart = ({ policies = [] }: ComparativeAnalysisC
           {!hasData && (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <p className="text-gray-400 text-sm">Faça upload de PDFs para ver os dados</p>
+                <p className="text-muted-foreground text-sm">Faça upload de PDFs para ver os dados</p>
               </div>
             </div>
           )}

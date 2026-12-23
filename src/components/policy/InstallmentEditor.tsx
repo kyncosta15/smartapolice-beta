@@ -96,17 +96,17 @@ export function InstallmentEditor({
         {installments.map((installment, index) => (
           <div 
             key={index}
-            className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100 hover:shadow-sm transition-all"
+            className="flex items-center justify-between p-3 bg-soft rounded-lg border border-primary/30 hover:shadow-sm transition-all"
           >
             <div className="flex items-center gap-3">
-              <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm shrink-0">
+              <div className="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm shrink-0">
                 {installment.numero}
               </div>
               <div className="flex flex-col gap-1">
                 {/* Valor */}
                 {editingIndex === index && editField === 'valor' ? (
                   <div className="flex items-center gap-1">
-                    <span className="text-sm text-gray-500">R$</span>
+                    <span className="text-sm text-muted-foreground">R$</span>
                     <Input
                       autoFocus
                       value={editValue}
@@ -118,7 +118,7 @@ export function InstallmentEditor({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-6 w-6 text-green-600 hover:text-green-700 hover:bg-green-50"
+                      className="h-6 w-6 text-ok hover:text-ok hover:bg-ok-bg"
                       onClick={() => handleConfirmEdit(index)}
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -126,7 +126,7 @@ export function InstallmentEditor({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-6 w-6 text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="h-6 w-6 text-bad hover:text-bad hover:bg-bad-bg"
                       onClick={handleCancelEdit}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -138,11 +138,11 @@ export function InstallmentEditor({
                     onClick={() => handleStartEditValue(index, installment.valor)}
                     className="flex items-center gap-1.5 group text-left"
                   >
-                    <DollarSign className="h-3.5 w-3.5 text-gray-400" />
-                    <span className="text-sm font-semibold text-gray-900">
+                    <DollarSign className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span className="text-sm font-semibold text-foreground">
                       R$ {installment.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
-                    <Pencil className="h-3 w-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Pencil className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                   </button>
                 )}
                 
@@ -160,7 +160,7 @@ export function InstallmentEditor({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-6 w-6 text-green-600 hover:text-green-700 hover:bg-green-50"
+                      className="h-6 w-6 text-ok hover:text-ok hover:bg-ok-bg"
                       onClick={() => handleConfirmEdit(index)}
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -168,7 +168,7 @@ export function InstallmentEditor({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-6 w-6 text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="h-6 w-6 text-bad hover:text-bad hover:bg-bad-bg"
                       onClick={handleCancelEdit}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -182,8 +182,8 @@ export function InstallmentEditor({
                     className={cn(
                       "text-xs flex items-center gap-1 mt-0.5",
                       allowDateEdit 
-                        ? "text-blue-600 hover:text-blue-700 group cursor-pointer" 
-                        : "text-blue-600 cursor-default"
+                        ? "text-primary hover:text-primary group cursor-pointer" 
+                        : "text-primary cursor-default"
                     )}
                   >
                     <Calendar className="h-3 w-3" />
@@ -194,7 +194,7 @@ export function InstallmentEditor({
                       if (!y || !m || !d) return 'Sem data';
                       return `${d.padStart(2, '0')}/${m.padStart(2, '0')}/${y}`;
                     })() : 'Sem data'}
-                    {allowDateEdit && <Pencil className="h-2.5 w-2.5 text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity ml-1" />}
+                    {allowDateEdit && <Pencil className="h-2.5 w-2.5 text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-1" />}
                   </button>
                 )}
               </div>
@@ -203,20 +203,20 @@ export function InstallmentEditor({
         ))}
       </div>
 
-      <div className="pt-3 border-t border-gray-200 flex justify-between items-center">
-        <span className="text-sm font-semibold text-gray-700">Total:</span>
+      <div className="pt-3 border-t border-border flex justify-between items-center">
+        <span className="text-sm font-semibold text-foreground">Total:</span>
         <span className={cn(
           "text-lg font-bold",
           Math.abs(totalValue - premium) > 0.01 && premium > 0 
-            ? "text-amber-600" 
-            : "text-blue-900"
+            ? "text-warn" 
+            : "text-primary"
         )}>
           R$ {totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </span>
       </div>
       
       {Math.abs(totalValue - premium) > 0.01 && premium > 0 && (
-        <p className="text-xs text-amber-600">
+        <p className="text-xs text-warn">
           ⚠️ Total difere do prêmio anual (R$ {premium.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})
         </p>
       )}

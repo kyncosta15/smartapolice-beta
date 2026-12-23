@@ -291,7 +291,7 @@ export default function MaintenanceLogModal({ open, onOpenChange, vehicleId, edi
                   {realizada ? '✅ Concluído' : '⏳ Agendado / Pendente'}
                 </p>
               </div>
-              <Badge variant={realizada ? 'default' : 'secondary'} className={`text-[10px] ${realizada ? 'bg-green-600 hover:bg-green-700' : 'bg-amber-500/80 hover:bg-amber-500 text-white'}`}>
+              <Badge variant={realizada ? 'default' : 'secondary'} className={`text-[10px] ${realizada ? 'bg-primary hover:bg-primary-hover' : 'bg-warn-bg hover:bg-amber-500 text-white'}`}>
                 {realizada ? 'Concluído' : 'Pendente'}
               </Badge>
             </div>

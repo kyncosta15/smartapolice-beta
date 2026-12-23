@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 
 export const SmartBeneficiosAuth = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+    <div className="min-h-screen bg-soft">
       {/* Header */}
       <header className="p-6 flex items-center justify-between">
         <Link to="/auth/smartapolice" className="flex items-center text-muted-foreground hover:text-primary transition-colors">
@@ -42,9 +42,9 @@ export const SmartBeneficiosAuth = () => {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="text-center space-y-4">
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-                <h3 className="font-semibold text-orange-800 mb-2">Em breve!</h3>
-                <p className="text-sm text-orange-700">
+              <div className="bg-warn-bg border border-warn/30 rounded-lg p-4">
+                <h3 className="font-semibold text-warn mb-2">Em breve!</h3>
+                <p className="text-sm text-warn">
                   O SmartBenefícios está sendo desenvolvido e estará disponível em breve. 
                   Este sistema revolucionará a gestão de benefícios corporativos.
                 </p>

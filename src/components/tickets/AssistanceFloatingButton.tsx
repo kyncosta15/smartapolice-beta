@@ -14,13 +14,13 @@ export function AssistanceFloatingButton() {
       subtipo: 'guincho',
       icon: Truck,
       label: 'Guincho',
-      color: 'bg-blue-600 hover:bg-blue-700'
+      color: 'bg-primary hover:bg-primary-hover'
     },
     {
       subtipo: 'vidro',
       icon: Zap,
       label: 'Vidro',
-      color: 'bg-green-600 hover:bg-green-700'
+      color: 'bg-primary hover:bg-primary-hover'
     },
     {
       subtipo: 'mecanica',
@@ -32,7 +32,7 @@ export function AssistanceFloatingButton() {
       subtipo: 'chaveiro',
       icon: Key,
       label: 'Chaveiro',
-      color: 'bg-purple-600 hover:bg-purple-700'
+      color: 'bg-primary hover:bg-primary-hover'
     }
   ];
 
@@ -56,10 +56,10 @@ export function AssistanceFloatingButton() {
           <Card className="absolute bottom-16 right-0 p-4 mb-2 min-w-64 shadow-lg">
             <div className="space-y-3">
               <div className="text-center">
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">
+                <h3 className="font-semibold text-foreground dark:text-white mb-1">
                   Assistência 24h
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-muted-foreground">
                   Selecione o tipo de assistência
                 </p>
               </div>
@@ -67,14 +67,14 @@ export function AssistanceFloatingButton() {
               {/* Botão de Ligação */}
               <Button
                 onClick={handlePhoneClick}
-                className="w-full gap-2 bg-green-600 hover:bg-green-700"
+                className="w-full gap-2 bg-primary hover:bg-primary-hover"
               >
                 <Phone className="h-4 w-4" />
                 Ligar: 0800 777 1234
               </Button>
 
               <div className="border-t pt-2">
-                <p className="text-xs text-slate-600 dark:text-slate-400 mb-2">
+                <p className="text-xs text-muted-foreground mb-2">
                   Ou abra um ticket:
                 </p>
                 
@@ -106,8 +106,8 @@ export function AssistanceFloatingButton() {
           className={`
             h-14 w-14 rounded-full shadow-lg transition-all duration-200
             ${showOptions 
-              ? 'bg-red-600 hover:bg-red-700 rotate-45' 
-              : 'bg-blue-600 hover:bg-blue-700'
+              ? 'bg-destructive hover:bg-destructive/90 rotate-45' 
+              : 'bg-primary hover:bg-primary-hover'
             }
           `}
           size="lg"
@@ -124,7 +124,7 @@ export function AssistanceFloatingButton() {
 
         {/* Label do botão */}
         {!showOptions && (
-          <div className="absolute -left-32 top-1/2 transform -translate-y-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="absolute -left-32 top-1/2 transform -translate-y-1/2 bg-background text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
             Assistência 24h
           </div>
         )}

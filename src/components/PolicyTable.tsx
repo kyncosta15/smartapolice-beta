@@ -81,13 +81,13 @@ export const PolicyTable = ({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-green-50 text-green-600 border-green-200 hover:bg-green-50">Ativa</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30 hover:bg-ok-bg">Ativa</Badge>;
       case 'expiring':
-        return <Badge className="bg-orange-50 text-orange-600 border-orange-200 hover:bg-orange-50">Vencendo</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30 hover:bg-warn-bg">Vencendo</Badge>;
       case 'expired':
-        return <Badge className="bg-red-50 text-red-600 border-red-200 hover:bg-red-50">Vencida</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30 hover:bg-bad-bg">Vencida</Badge>;
       case 'under_review':
-        return <Badge className="bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-50">Em Análise</Badge>;
+        return <Badge className="bg-soft text-primary border-primary/30 hover:bg-soft">Em Análise</Badge>;
       default:
         return <Badge variant="secondary">Desconhecido</Badge>;
     }
@@ -106,23 +106,23 @@ export const PolicyTable = ({
 
   return (
     <>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100">
-          <h3 className="text-lg font-semibold text-gray-900">Apólices Cadastradas</h3>
-          <p className="text-sm text-gray-500 mt-1">Gerencie todas as suas apólices</p>
+      <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
+        <div className="px-6 py-4 border-b border-border">
+          <h3 className="text-lg font-semibold text-foreground">Apólices Cadastradas</h3>
+          <p className="text-sm text-muted-foreground mt-1">Gerencie todas as suas apólices</p>
         </div>
         
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="border-gray-100">
-                <TableHead className="font-semibold text-gray-700">Apólice</TableHead>
-                <TableHead className="font-semibold text-gray-700">Seguradora</TableHead>
-                <TableHead className="font-semibold text-gray-700">Tipo</TableHead>
-                <TableHead className="font-semibold text-gray-700">Valor Mensal</TableHead>
-                <TableHead className="font-semibold text-gray-700">Status</TableHead>
-                <TableHead className="font-semibold text-gray-700">Vigência</TableHead>
-                <TableHead className="font-semibold text-gray-700 text-center">Ações</TableHead>
+              <TableRow className="border-border">
+                <TableHead className="font-semibold text-foreground">Apólice</TableHead>
+                <TableHead className="font-semibold text-foreground">Seguradora</TableHead>
+                <TableHead className="font-semibold text-foreground">Tipo</TableHead>
+                <TableHead className="font-semibold text-foreground">Valor Mensal</TableHead>
+                <TableHead className="font-semibold text-foreground">Status</TableHead>
+                <TableHead className="font-semibold text-foreground">Vigência</TableHead>
+                <TableHead className="font-semibold text-foreground text-center">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -130,13 +130,13 @@ export const PolicyTable = ({
                 <TableRow key={policy.id} className="hover:bg-gray-50/50 transition-colors">
                   <TableCell>
                      <div>
-                        <p className="font-medium text-gray-900">{toText(policy.name)}</p>
-                        <p className="text-sm text-gray-500">{toText(policy.policyNumber)}</p>
+                        <p className="font-medium text-foreground">{toText(policy.name)}</p>
+                        <p className="text-sm text-muted-foreground">{toText(policy.policyNumber)}</p>
                      </div>
                    </TableCell>
-                   <TableCell className="text-gray-700">{toText(policy.insurer)}</TableCell>
+                   <TableCell className="text-foreground">{toText(policy.insurer)}</TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">
+                    <Badge variant="outline" className="bg-soft text-primary border-primary/30">
                       {policy.type === 'auto' ? 'Auto' : 
                        policy.type === 'vida' ? 'Vida' : 
                        policy.type === 'saude' ? 'Saúde' : 
@@ -145,15 +145,15 @@ export const PolicyTable = ({
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <span className="font-semibold text-gray-900">
+                    <span className="font-semibold text-foreground">
                       R$ {policy.monthlyAmount?.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
                   </TableCell>
                   <TableCell>{getStatusBadge(policy.status)}</TableCell>
                   <TableCell>
                     <div className="text-sm">
-                      <p className="text-gray-900">{new Date(policy.startDate).toLocaleDateString('pt-BR')}</p>
-                      <p className="text-gray-500">até {new Date(policy.endDate).toLocaleDateString('pt-BR')}</p>
+                      <p className="text-foreground">{new Date(policy.startDate).toLocaleDateString('pt-BR')}</p>
+                      <p className="text-muted-foreground">até {new Date(policy.endDate).toLocaleDateString('pt-BR')}</p>
                     </div>
                   </TableCell>
                   <TableCell>
@@ -162,7 +162,7 @@ export const PolicyTable = ({
                         variant="ghost"
                         size="sm"
                         onClick={() => onPolicySelect(policy)}
-                        className="hover:bg-blue-50 hover:text-blue-600 h-8 w-8 p-0"
+                        className="hover:bg-soft hover:text-primary h-8 w-8 p-0"
                       >
                         <Eye className="h-4 w-4" />
                       </Button>
@@ -170,7 +170,7 @@ export const PolicyTable = ({
                         variant="ghost"
                         size="sm"
                         onClick={() => handleEdit(policy)}
-                        className="hover:bg-green-50 hover:text-green-600 h-8 w-8 p-0"
+                        className="hover:bg-ok-bg hover:text-ok h-8 w-8 p-0"
                       >
                         <Edit className="h-4 w-4" />
                       </Button>
@@ -178,7 +178,7 @@ export const PolicyTable = ({
                         variant="ghost"
                         size="sm"
                         onClick={() => onPolicyDelete(policy.id)}
-                        className="hover:bg-red-50 hover:text-red-600 h-8 w-8 p-0"
+                        className="hover:bg-bad-bg hover:text-bad h-8 w-8 p-0"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

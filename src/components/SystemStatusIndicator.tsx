@@ -13,12 +13,12 @@ interface SystemStatusIndicatorProps {
 const statusConfig: Record<ServiceStatus, { icon: typeof CheckCircle2; color: string; label: string }> = {
   operational: {
     icon: CheckCircle2,
-    color: 'text-emerald-600 dark:text-emerald-400',
+    color: 'text-ok',
     label: 'Operacional',
   },
   degraded: {
     icon: AlertTriangle,
-    color: 'text-amber-600 dark:text-amber-400',
+    color: 'text-warn',
     label: 'Degradado',
   },
   offline: {

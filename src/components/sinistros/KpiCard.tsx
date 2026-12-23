@@ -16,17 +16,17 @@ interface KpiCardProps {
 }
 
 const variantStyles = {
-  total: 'bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border-slate-200/50 dark:border-slate-700/50',
-  open: 'bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 border-amber-200/50 dark:border-amber-700/50',
-  closed: 'bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20 border-emerald-200/50 dark:border-emerald-700/50',
-  recent: 'bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200/50 dark:border-blue-700/50'
+  total: 'bg-background border-border',
+  open: 'bg-soft border-border',
+  closed: 'bg-soft border-border',
+  recent: 'bg-soft border-border'
 };
 
 const iconColors = {
-  total: 'text-slate-600 dark:text-slate-400',
-  open: 'text-amber-600 dark:text-amber-400',
-  closed: 'text-emerald-600 dark:text-emerald-400',
-  recent: 'text-blue-600 dark:text-blue-400'
+  total: 'text-muted-foreground',
+  open: 'text-warn',
+  closed: 'text-ok',
+  recent: 'text-primary'
 };
 
 export function KpiCard({ 

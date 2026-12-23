@@ -27,11 +27,11 @@ export function VehicleStatusBadge({ status, vehicleId }: VehicleStatusBadgeProp
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'segurado':
-        return <Badge className="bg-green-100 text-green-800 border-green-200">Segurado</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Segurado</Badge>;
       case 'sem_seguro':
-        return <Badge className="bg-red-100 text-red-800 border-red-200">Sem Seguro</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30">Sem Seguro</Badge>;
       case 'cotacao':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">Em Cotação</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30">Em Cotação</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -44,7 +44,7 @@ export function VehicleStatusBadge({ status, vehicleId }: VehicleStatusBadgeProp
           <TooltipTrigger asChild>
             <div className="inline-flex items-center gap-1.5">
               {getStatusBadge(status)}
-              <Badge className="bg-orange-100 text-orange-800 border-orange-200 px-1.5">
+              <Badge className="bg-warn-bg text-warn border-warn/30 px-1.5">
                 <Clock className="h-3 w-3" />
               </Badge>
             </div>

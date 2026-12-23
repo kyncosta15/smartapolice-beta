@@ -65,20 +65,20 @@ export function AssistancesView({
 
   const getAssistanceTypeColor = (tipo: string) => {
     const colors = {
-      'guincho': 'bg-blue-100 text-blue-800',
-      'vidro': 'bg-green-100 text-green-800',
-      'residencia': 'bg-purple-100 text-purple-800',
-      'outro': 'bg-gray-100 text-gray-800'
+      'guincho': 'bg-soft text-primary',
+      'vidro': 'bg-ok-bg text-ok',
+      'residencia': 'bg-soft text-primary',
+      'outro': 'bg-secondary text-foreground'
     };
-    return colors[tipo as keyof typeof colors] || 'bg-gray-100 text-gray-800';
+    return colors[tipo as keyof typeof colors] || 'bg-secondary text-foreground';
   };
 
   const getStatusColor = (status: string) => {
     const colors = {
-      'aberto': 'bg-orange-100 text-orange-800 border-orange-200',
-      'finalizado': 'bg-green-100 text-green-800 border-green-200'
+      'aberto': 'bg-warn-bg text-warn border-warn/30',
+      'finalizado': 'bg-ok-bg text-ok border-ok/30'
     };
-    return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-800 border-gray-200';
+    return colors[status as keyof typeof colors] || 'bg-secondary text-foreground border-border';
   };
 
   const getStatusLabel = (status: string) => {
@@ -136,7 +136,7 @@ export function AssistancesView({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-muted text-purple-600">
+              <div className="p-2 rounded-lg bg-muted text-primary">
                 <Wrench className="h-5 w-5" />
               </div>
               <div>
@@ -154,7 +154,7 @@ export function AssistancesView({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-muted text-orange-600">
+              <div className="p-2 rounded-lg bg-muted text-warn">
                 <Clock className="h-5 w-5" />
               </div>
               <div>
@@ -172,7 +172,7 @@ export function AssistancesView({
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-muted text-green-600">
+              <div className="p-2 rounded-lg bg-muted text-ok">
                 <CheckCircle className="h-5 w-5" />
               </div>
               <div>

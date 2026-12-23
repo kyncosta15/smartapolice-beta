@@ -42,22 +42,22 @@ const ENTITY_LABELS: Record<string, string> = {
 
 function getCategoryColor(cat: string) {
   const map: Record<string, string> = {
-    APOLICE: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    ENDOSSO: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-    BOLETO: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-    LAUDO: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
-    CRLV: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300',
-    CNH: 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
-    FOTO: 'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300',
+    APOLICE: 'bg-soft text-primary dark:bg-soft dark:text-primary',
+    ENDOSSO: 'bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn',
+    BOLETO: 'bg-ok-bg text-ok dark:bg-ok-bg dark:text-ok',
+    LAUDO: 'bg-soft text-primary dark:bg-soft dark:text-primary',
+    CRLV: 'bg-soft text-primary dark:bg-soft dark:text-primary',
+    CNH: 'bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn',
+    FOTO: 'bg-soft text-primary dark:bg-soft dark:text-primary',
     OUTROS: 'bg-muted text-muted-foreground',
   };
   return map[cat] || map.OUTROS;
 }
 
 function getFileIcon(mime: string | null) {
-  if (mime?.startsWith('image/')) return <Image className="h-4 w-4 text-pink-500" />;
-  if (mime === 'application/pdf') return <FileText className="h-4 w-4 text-red-500" />;
-  if (mime?.includes('spreadsheet') || mime?.includes('excel')) return <FileSpreadsheet className="h-4 w-4 text-green-600" />;
+  if (mime?.startsWith('image/')) return <Image className="h-4 w-4 text-primary" />;
+  if (mime === 'application/pdf') return <FileText className="h-4 w-4 text-bad" />;
+  if (mime?.includes('spreadsheet') || mime?.includes('excel')) return <FileSpreadsheet className="h-4 w-4 text-ok" />;
   return <FileText className="h-4 w-4 text-muted-foreground" />;
 }
 

@@ -104,7 +104,7 @@ export function EndossoParcelasSection({ endossoId }: EndossoParcelasSectionProp
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'pago':
-        return <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />;
+        return <CheckCircle2 className="h-3.5 w-3.5 text-ok" />;
       case 'vencido':
         return <AlertCircle className="h-3.5 w-3.5 text-destructive" />;
       default:
@@ -115,7 +115,7 @@ export function EndossoParcelasSection({ endossoId }: EndossoParcelasSectionProp
   const getStatusLabel = (status: string) => {
     switch (status) {
       case 'pago':
-        return <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-green-500/10 text-green-600">Pago</span>;
+        return <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-ok-bg text-ok">Pago</span>;
       case 'vencido':
         return <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-destructive/10 text-destructive">Vencido</span>;
       default:
@@ -181,7 +181,7 @@ export function EndossoParcelasSection({ endossoId }: EndossoParcelasSectionProp
             <option value="pago">Pago</option>
             <option value="vencido">Vencido</option>
           </select>
-          <Button variant="ghost" size="sm" onClick={addParcela} disabled={saving} className="h-7 w-7 p-0 text-green-600 hover:bg-green-500/10">
+          <Button variant="ghost" size="sm" onClick={addParcela} disabled={saving} className="h-7 w-7 p-0 text-ok hover:bg-ok-bg">
             {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => { setAdding(false); setNewData({ valor: '', vencimento: '', status: 'a vencer' }); }} className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10">
@@ -205,7 +205,7 @@ export function EndossoParcelasSection({ endossoId }: EndossoParcelasSectionProp
                     <option value="pago">Pago</option>
                     <option value="vencido">Vencido</option>
                   </select>
-                  <Button variant="ghost" size="sm" onClick={() => saveEdit(p.id)} disabled={saving} className="h-6 w-6 p-0 text-green-600">
+                  <Button variant="ghost" size="sm" onClick={() => saveEdit(p.id)} disabled={saving} className="h-6 w-6 p-0 text-ok">
                     {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => setEditingId(null)} className="h-6 w-6 p-0 text-destructive">

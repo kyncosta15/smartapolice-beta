@@ -20,25 +20,25 @@ export function ClaimsKpis({ claims, assistances, loading = false }: ClaimsKpisP
       title: 'Total de Sinistros',
       value: claims.length,
       icon: FileText,
-      color: 'text-blue-600'
+      color: 'text-primary'
     },
     {
       title: 'Sinistros Abertos',
       value: sinistrosAbertos,
       icon: Clock,
-      color: 'text-orange-600'
+      color: 'text-warn'
     },
     {
       title: 'Total de Assistências',
       value: assistances.length,
       icon: Wrench,
-      color: 'text-purple-600'
+      color: 'text-primary'
     },
     {
       title: 'Finalizados',
       value: sinistrosFinalizados + assistenciasFinalizadas,
       icon: CheckCircle,
-      color: 'text-green-600'
+      color: 'text-ok'
     }
   ];
 

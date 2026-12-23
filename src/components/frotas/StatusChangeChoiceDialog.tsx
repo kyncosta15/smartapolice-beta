@@ -92,7 +92,7 @@ export function StatusChangeChoiceDialog({
               disabled={loading}
               className="w-full flex items-start gap-3 p-4 rounded-lg border border-border hover:border-primary/50 hover:bg-accent/50 transition-colors text-left group"
             >
-              <Clock className="h-5 w-5 text-amber-500 mt-0.5 flex-shrink-0" />
+              <Clock className="h-5 w-5 text-warn mt-0.5 flex-shrink-0" />
               <div>
                 <p className="font-medium text-sm">Aguardar aprovação do Admin</p>
                 <p className="text-xs text-muted-foreground mt-0.5">

@@ -28,9 +28,9 @@ export const ColaboradorFormSuccessPage = ({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+    <div className="min-h-screen bg-soft">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 p-6">
+      <header className="bg-card border-b border-border p-6">
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
             <Heart className="h-6 w-6 text-white" />
@@ -45,12 +45,12 @@ export const ColaboradorFormSuccessPage = ({
       {/* Main Content */}
       <main className="p-6">
         <div className="max-w-2xl mx-auto">
-          <Card className="border-green-200">
+          <Card className="border-ok/30">
             <CardHeader className="text-center">
-              <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                <CheckCircle2 className="h-10 w-10 text-green-600" />
+              <div className="mx-auto w-16 h-16 bg-ok-bg rounded-full flex items-center justify-center mb-4">
+                <CheckCircle2 className="h-10 w-10 text-ok" />
               </div>
-              <CardTitle className="text-2xl text-green-700">
+              <CardTitle className="text-2xl text-ok">
                 Protocolo Gerado!
               </CardTitle>
               <p className="text-muted-foreground">
@@ -60,57 +60,57 @@ export const ColaboradorFormSuccessPage = ({
             
             <CardContent className="space-y-6">
               {/* Protocolo */}
-              <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-                <p className="text-sm font-medium text-green-800 mb-2">
+              <div className="bg-ok-bg border border-ok/30 rounded-lg p-6 text-center">
+                <p className="text-sm font-medium text-ok mb-2">
                   Seu número de protocolo é:
                 </p>
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-3xl font-mono font-bold text-green-600">
+                  <span className="text-3xl font-mono font-bold text-ok">
                     {protocolo}
                   </span>
                   <Button 
                     variant="outline" 
                     size="sm"
                     onClick={copyProtocolo}
-                    className="border-green-300 text-green-700 hover:bg-green-100"
+                    className="border-ok/30 text-ok hover:bg-ok-bg"
                   >
                     <Copy className="h-4 w-4" />
                   </Button>
                 </div>
-                <p className="text-xs text-green-700 mt-2">
+                <p className="text-xs text-ok mt-2">
                   Guarde este número para acompanhar sua solicitação
                 </p>
               </div>
 
               {/* Próximos passos */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-                <h3 className="font-semibold text-blue-800 mb-3">O que acontece agora?</h3>
-                <div className="space-y-2 text-sm text-blue-700">
+              <div className="bg-soft border border-primary/30 rounded-lg p-6">
+                <h3 className="font-semibold text-primary mb-3">O que acontece agora?</h3>
+                <div className="space-y-2 text-sm text-primary">
                   <div className="flex items-start gap-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
                     <p>Suas informações foram encaminhadas para o RH da empresa</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
                     <p>Em breve você será contatado com mais informações sobre seus benefícios</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
                     <p>Use o número do protocolo para consultar o status da sua solicitação</p>
                   </div>
                 </div>
               </div>
 
               {/* Contato */}
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-800 mb-3">Precisa de ajuda?</h3>
-                <div className="space-y-2 text-sm text-gray-700">
+              <div className="bg-background border border-border rounded-lg p-6">
+                <h3 className="font-semibold text-foreground mb-3">Precisa de ajuda?</h3>
+                <div className="space-y-2 text-sm text-foreground">
                   <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-gray-500" />
+                    <Phone className="h-4 w-4 text-muted-foreground" />
                     <span>Entre em contato com o RH da sua empresa</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-gray-500" />
+                    <Mail className="h-4 w-4 text-muted-foreground" />
                     <span>Ou envie um e-mail mencionando o protocolo: <strong>{protocolo}</strong></span>
                   </div>
                 </div>

@@ -315,7 +315,7 @@ export const RHApprovalDashboard: React.FC = () => {
             Analise e aprove solicitações de colaboradores
           </p>
         </div>
-        <Badge variant="outline" className="bg-blue-50">
+        <Badge variant="outline" className="bg-soft">
           RH - {profile?.company}
         </Badge>
       </div>
@@ -325,7 +325,7 @@ export const RHApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground">Total</p>
@@ -337,7 +337,7 @@ export const RHApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground">Pendentes</p>
@@ -349,7 +349,7 @@ export const RHApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Eye className="h-8 w-8 text-blue-600" />
+              <Eye className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.em_analise}</p>
                 <p className="text-sm text-muted-foreground">Em Análise</p>
@@ -361,7 +361,7 @@ export const RHApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+              <CheckCircle className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{stats.aprovados}</p>
                 <p className="text-sm text-muted-foreground">Aprovados</p>
@@ -373,7 +373,7 @@ export const RHApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <XCircle className="h-8 w-8 text-red-600" />
+              <XCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{stats.recusados}</p>
                 <p className="text-sm text-muted-foreground">Recusados</p>
@@ -617,7 +617,7 @@ export const RHApprovalDashboard: React.FC = () => {
             <AlertDialogAction 
               onClick={handleDecline} 
               disabled={isProcessing || !declineReason.trim()}
-              className="bg-red-600 hover:bg-red-700"
+              className="bg-destructive hover:bg-destructive/90"
             >
               {isProcessing ? 'Recusando...' : 'Recusar Solicitação'}
             </AlertDialogAction>

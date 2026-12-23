@@ -50,7 +50,7 @@ export function TestProfileSetup() {
         <CardTitle>🔧 Teste de Configuração</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Teste a função ensureProfileAndCompany para garantir que o usuário tem perfil e empresa configurados corretamente.
         </p>
         
@@ -63,8 +63,8 @@ export function TestProfileSetup() {
         </Button>
 
         {result && (
-          <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded text-sm">
-            <div className="font-semibold text-green-800">✅ Configuração bem-sucedida:</div>
+          <div className="mt-4 p-3 bg-ok-bg border border-ok/30 rounded text-sm">
+            <div className="font-semibold text-ok">✅ Configuração bem-sucedida:</div>
             <div>User ID: {result.user.id}</div>
             <div>Email: {result.user.email}</div>
             <div className="font-medium">Empresa ID: {result.empresa_id}</div>

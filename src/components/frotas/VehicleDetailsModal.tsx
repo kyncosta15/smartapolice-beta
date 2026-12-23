@@ -37,12 +37,12 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
     
     switch (status) {
       case 'segurado':
-        return <Badge className="bg-green-100 text-green-800 border-green-200">Segurado</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Segurado</Badge>;
       case 'sem_seguro':
       case 'nao_segurado':
-        return <Badge className="bg-red-100 text-red-800 border-red-200">Sem Seguro</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30">Sem Seguro</Badge>;
       case 'cotacao':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">Em Cotação</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30">Em Cotação</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -52,11 +52,11 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
     if (!categoria) return <Badge variant="outline">Não informado</Badge>;
     
     const colors = {
-      carro: 'bg-blue-100 text-blue-800 border-blue-200',
-      moto: 'bg-green-100 text-green-800 border-green-200',
-      caminhao: 'bg-orange-100 text-orange-800 border-orange-200',
-      Lanchas: 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      outros: 'bg-gray-100 text-gray-800 border-gray-200',
+      carro: 'bg-soft text-primary border-primary/30',
+      moto: 'bg-ok-bg text-ok border-ok/30',
+      caminhao: 'bg-warn-bg text-warn border-warn/30',
+      Lanchas: 'bg-soft text-primary border-primary/30',
+      outros: 'bg-secondary text-foreground border-border',
     };
 
     const labels = {
@@ -98,7 +98,7 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
-            <Car className="h-6 w-6 text-blue-600" />
+            <Car className="h-6 w-6 text-primary" />
             {veiculo.marca || 'Marca'} {veiculo.modelo || 'Modelo'}
             {veiculo.ano_modelo && (
               <span className="text-muted-foreground">({veiculo.ano_modelo})</span>
@@ -111,7 +111,7 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
           <div className="flex flex-wrap items-center gap-3">
             {getCategoriaBadge(veiculo.categoria)}
             {getStatusBadge(veiculo.status_seguro)}
-            <div className="font-mono text-lg font-bold bg-gray-100 px-3 py-1 rounded">
+            <div className="font-mono text-lg font-bold bg-secondary px-3 py-1 rounded">
               {veiculo.placa}
             </div>
             {veiculo.uf_emplacamento && (
@@ -211,7 +211,7 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
               <CardContent className="space-y-3">
                 <div>
                   <span className="text-sm font-medium text-muted-foreground">Preço FIPE:</span>
-                  <p className="font-medium text-green-600">{formatCurrencyValue(veiculo.preco_fipe)}</p>
+                  <p className="font-medium text-ok">{formatCurrencyValue(veiculo.preco_fipe)}</p>
                 </div>
                 <div>
                   <span className="text-sm font-medium text-muted-foreground">Valor NF:</span>
@@ -300,7 +300,7 @@ export function VehicleDetailsModal({ veiculo, open, onOpenChange }: VehicleDeta
                         </div>
                         <div>
                           <span className="text-sm font-medium text-muted-foreground">Valor:</span>
-                          <p className="font-medium text-green-600">{formatCurrencyValue(pagamento.valor)}</p>
+                          <p className="font-medium text-ok">{formatCurrencyValue(pagamento.valor)}</p>
                         </div>
                         <div>
                           <span className="text-sm font-medium text-muted-foreground">Vencimento:</span>

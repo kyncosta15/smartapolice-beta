@@ -99,7 +99,7 @@ export function MonthlyValueEditor({ policyId, currentValue, onUpdate }: Monthly
           size="sm"
           onClick={handleSave}
           disabled={isSaving}
-          className="h-6 w-6 p-0 text-green-600 hover:text-green-700 hover:bg-green-50"
+          className="h-6 w-6 p-0 text-ok hover:text-ok hover:bg-ok-bg"
         >
           {isSaving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}
         </Button>
@@ -108,7 +108,7 @@ export function MonthlyValueEditor({ policyId, currentValue, onUpdate }: Monthly
           size="sm"
           onClick={handleCancel}
           disabled={isSaving}
-          className="h-6 w-6 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+          className="h-6 w-6 p-0 text-bad hover:text-bad hover:bg-bad-bg"
         >
           <X className="h-3 w-3" />
         </Button>
@@ -118,7 +118,7 @@ export function MonthlyValueEditor({ policyId, currentValue, onUpdate }: Monthly
 
   return (
     <div className="flex items-center gap-1 group">
-      <p className="font-semibold text-xs sm:text-sm text-green-600 dark:text-green-400 whitespace-nowrap">
+      <p className="font-semibold text-xs sm:text-sm text-ok whitespace-nowrap">
         {currentValue > 0 
           ? `R$ ${currentValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
           : 'R$ 0,00'

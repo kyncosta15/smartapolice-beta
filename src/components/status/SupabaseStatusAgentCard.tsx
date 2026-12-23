@@ -60,14 +60,14 @@ const sevColor: Record<Severidade, string> = {
   none: 'bg-emerald-500',
   minor: 'bg-amber-500',
   major: 'bg-orange-500',
-  critical: 'bg-red-500',
+  critical: 'bg-destructive',
 };
 
 const sevBg: Record<Severidade, string> = {
-  none: 'from-emerald-500/10 to-transparent border-emerald-500/20',
-  minor: 'from-amber-500/10 to-transparent border-amber-500/20',
-  major: 'from-orange-500/10 to-transparent border-orange-500/20',
-  critical: 'from-red-500/10 to-transparent border-red-500/20',
+  none: 'from-emerald-500/10 to-transparent border-border',
+  minor: 'from-amber-500/10 to-transparent border-border',
+  major: 'from-orange-500/10 to-transparent border-border',
+  critical: 'from-red-500/10 to-transparent border-border',
 };
 
 const SEVERITY_RANK: Record<Severidade, number> = {
@@ -504,7 +504,7 @@ export function SupabaseStatusAgentCard() {
             </div>
 
             {semIncidentes && (
-              <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
+              <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-ok">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {t.none}
               </div>

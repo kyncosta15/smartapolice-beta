@@ -359,7 +359,7 @@ export function TheftRiskDashboard({ veiculos, allVeiculos, loading }: TheftRisk
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
+              <div className="w-3 h-3 rounded-full bg-destructive" />
               <span className="text-sm font-medium">Exposição Risco Alto</span>
             </div>
             <div className="text-xl font-bold text-destructive">
@@ -373,7 +373,7 @@ export function TheftRiskDashboard({ veiculos, allVeiculos, loading }: TheftRisk
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <span className="text-sm font-medium">Exposição Risco Médio</span>
             </div>
-            <div className="text-xl font-bold text-yellow-600">
+            <div className="text-xl font-bold text-warn">
               {formatCurrency(exposureByRisk.MEDIO || 0)}
             </div>
           </CardContent>
@@ -384,7 +384,7 @@ export function TheftRiskDashboard({ veiculos, allVeiculos, loading }: TheftRisk
               <div className="w-3 h-3 rounded-full bg-green-500" />
               <span className="text-sm font-medium">Exposição Risco Baixo</span>
             </div>
-            <div className="text-xl font-bold text-green-600">
+            <div className="text-xl font-bold text-ok">
               {formatCurrency(exposureByRisk.BAIXO || 0)}
             </div>
           </CardContent>

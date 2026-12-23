@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useTenant } from '@/contexts/TenantContext';
-import smartControlShield from '@/assets/smartcontrol-shield.png';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import {
   LayoutDashboard,
   FileText,
@@ -23,9 +23,10 @@ import {
   CheckSquare,
   Crown,
   ChevronDown,
+  Truck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { BrandIcon } from '@/components/ui/brand-icon';
+import { BrandIcon, type BrandIconName } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -63,12 +64,21 @@ interface NavSection {
   items: NavItem[];
 }
 
-const IconlyHome = ({className}:{className?:string}) => <BrandIcon name="home" className={className} />;
-const IconlyDocument = ({className}:{className?:string}) => <BrandIcon name="document" className={className} />;
-const IconlyUpload = ({className}:{className?:string}) => <BrandIcon name="upload" className={className} />;
-const IconlyFleet = ({className}:{className?:string}) => <BrandIcon name="fleet" className={className} />;
-const IconlyFolder = ({className}:{className?:string}) => <BrandIcon name="folder" className={className} />;
-const IconlyChart = ({className}:{className?:string}) => <BrandIcon name="chart" className={className} />;
+const iconly = (name: BrandIconName) => ({ className }: { className?: string }) => <BrandIcon name={name} className={className} />;
+const IconlyHome = iconly('category');
+const IconlyDocument = iconly('document');
+const IconlyUpload = iconly('uploadSimple');
+const IconlyFolder = iconly('folder');
+const IconlyChart = iconly('chart');
+const IconlyDanger = iconly('danger');
+const IconlyShield = iconly('protection');
+const IconlyHouse = iconly('home');
+const IconlyMessage = iconly('message');
+const IconlyUsers = iconly('users');
+const IconlyUser = iconly('user');
+const IconlyTick = iconly('tick');
+// O Iconly não tem caminhão: ícone de linha equivalente.
+const IconlyFleet = ({ className }: { className?: string }) => <Truck className={className} strokeWidth={1.5} />;
 
 export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) {
   const { user, profile, logout } = useAuth();
@@ -143,24 +153,24 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
     {
       label: 'Gestão',
       items: [
-        { id: 'claims', title: 'Sinistros', icon: AlertTriangle, badge: 'sinistros' },
+        { id: 'claims', title: 'Sinistros', icon: IconlyDanger, badge: 'sinistros' },
         { id: 'frotas', title: 'Gestão de Frotas', icon: IconlyFleet },
       ],
     },
     {
       label: 'Seguros',
       items: [
-        { id: 'seguro-garantia', title: 'Seguro Garantia', icon: ShieldCheck },
-        { id: 'fianca-locaticia', title: 'Fiança Locatícia', icon: Building2 },
+        { id: 'seguro-garantia', title: 'Seguro Garantia', icon: IconlyShield },
+        { id: 'fianca-locaticia', title: 'Fiança Locatícia', icon: IconlyHouse },
       ],
     },
     {
       label: 'Conteúdo',
       items: [
         { id: 'documentos', title: 'Documentos', icon: IconlyFolder, badge: 'docs' },
-        { id: 'contatos', title: 'Contatos', icon: Mail },
+        { id: 'contatos', title: 'Contatos', icon: IconlyMessage },
         { id: 'export', title: 'Relatórios', icon: IconlyChart },
-        { id: 'smartbeneficios', title: 'SmartBenefícios', icon: Heart },
+        { id: 'smartbeneficios', title: 'SmartBenefícios', icon: IconlyUsers },
       ],
     },
   ];
@@ -179,26 +189,26 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
     {
       label: 'Gestão',
       items: [
-        { id: 'users', title: 'Vidas e Beneficiários', icon: Users2 },
-        { id: 'claims', title: 'Sinistros', icon: AlertTriangle, badge: 'sinistros' },
+        { id: 'users', title: 'Vidas e Beneficiários', icon: IconlyUser },
+        { id: 'claims', title: 'Sinistros', icon: IconlyDanger, badge: 'sinistros' },
         { id: 'frotas', title: 'Gestão de Frotas', icon: IconlyFleet },
-        { id: 'aprovacoes', title: 'Aprovações', icon: CheckSquare },
+        { id: 'aprovacoes', title: 'Aprovações', icon: IconlyTick },
       ],
     },
     {
       label: 'Seguros',
       items: [
-        { id: 'seguro-garantia', title: 'Seguro Garantia', icon: ShieldCheck },
-        { id: 'fianca-locaticia', title: 'Fiança Locatícia', icon: Building2 },
+        { id: 'seguro-garantia', title: 'Seguro Garantia', icon: IconlyShield },
+        { id: 'fianca-locaticia', title: 'Fiança Locatícia', icon: IconlyHouse },
       ],
     },
     {
       label: 'Conteúdo',
       items: [
-        { id: 'documentos', title: 'Documentos', icon: FolderOpen, badge: 'docs' },
-        { id: 'contatos', title: 'Contatos', icon: Mail },
-        { id: 'export', title: 'Relatórios', icon: BarChart3 },
-        { id: 'smartbeneficios', title: 'SmartBenefícios', icon: Heart },
+        { id: 'documentos', title: 'Documentos', icon: IconlyFolder, badge: 'docs' },
+        { id: 'contatos', title: 'Contatos', icon: IconlyMessage },
+        { id: 'export', title: 'Relatórios', icon: IconlyChart },
+        { id: 'smartbeneficios', title: 'SmartBenefícios', icon: IconlyUsers },
       ],
     },
     {
@@ -244,32 +254,22 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
   return (
     <Sidebar collapsible="icon" className="hidden lg:flex border-r border-sidebar-border">
       {/* ===== Header: Logo SmartControl ===== */}
-      <SidebarHeader className="border-b border-sidebar-border px-3 py-4">
-        <div className={cn("flex items-center gap-2.5", !open && "justify-center")}>
-          <img
-            src={smartControlShield}
-            alt="SmartControl"
-            className="w-9 h-9 object-contain shrink-0"
-          />
-          {open && (
-            <div className="flex items-baseline leading-none">
-              <span className="text-lg font-bold tracking-tight text-foreground">Smart</span>
-              <span className="text-lg font-bold text-primary">Control</span>
-            </div>
-          )}
+      <SidebarHeader className="px-3 pb-2.5 pt-4">
+        <div className={cn("flex h-10 items-center px-2", !open && "justify-center px-0")}>
+          {open ? <BrandLogo className="h-6" /> : <BrandLogo variant="symbol" className="h-7" />}
         </div>
       </SidebarHeader>
 
       {/* ===== Navigation ===== */}
-      <SidebarContent className="px-2 py-2">
+      <SidebarContent className="px-3 py-1">
         {/* Botão Painel Admin (só admin) */}
         {isAdmin && (
           <div className={cn("mb-2", open ? "px-1" : "px-0 flex justify-center")}>
             <Button
               onClick={() => navigate('/admin')}
               className={cn(
-                "gap-2 font-medium bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm",
-                open ? "w-full justify-start rounded-lg px-3 py-2 h-9" : "rounded-full w-9 h-9 p-0 justify-center"
+                "gap-2 font-semibold",
+                open ? "w-full justify-start rounded-[10px] px-2.5 h-[38px]" : "rounded-[10px] w-[38px] h-[38px] p-0 justify-center"
               )}
             >
               <Crown className="size-4 shrink-0" />
@@ -279,11 +279,11 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
         )}
 
         {sections.map((section, idx) => (
-          <div key={section.label ?? `section-${idx}`} className={cn(idx > 0 && "mt-4")}>
+          <div key={section.label ?? `section-${idx}`} className={cn(idx > 0 && (open ? "mt-[18px]" : "mt-3"))}>
             {/* Section label (uppercase) */}
             {section.label && open && (
-              <div className="px-3 pb-1.5">
-                <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              <div className="px-2.5 pb-1.5">
+                <span className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                   {section.label}
                 </span>
               </div>
@@ -305,29 +305,26 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
                       isActive={isActive}
                       tooltip={item.title}
                       className={cn(
-                        "group flex items-center gap-2.5 text-sm w-full font-medium",
-                        "transition-colors duration-150",
-                        open ? "rounded-lg px-3 py-2 h-9" : "rounded-lg w-9 h-9 p-0 justify-center mx-auto",
+                        "group flex items-center gap-[11px] text-sm w-full font-medium whitespace-nowrap",
+                        "transition-colors duration-200 motion-reduce:transition-none",
+                        open ? "rounded-[10px] px-2.5 h-[38px]" : "rounded-[10px] w-[38px] h-[38px] p-0 justify-center mx-auto",
                         isActive
-                          ? "bg-primary/15 text-foreground hover:bg-primary/20 dark:bg-primary/25 dark:text-primary-foreground"
-                          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
+                          ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
+                          : "text-muted-foreground hover:bg-background hover:text-foreground"
                       )}
                     >
-                      <item.icon className={cn(
-                        "size-[18px] shrink-0 transition-colors",
-                        isActive ? "text-primary dark:text-primary-foreground" : "text-muted-foreground group-hover:text-sidebar-foreground"
-                      )} />
+                      <item.icon className="size-[19px] shrink-0" />
                       {open && (
                         <>
                           <span className="truncate flex-1 text-left">{item.title}</span>
                           {/* Badges */}
                           {item.badge === 'docs' && docCount > 0 && (
-                            <span className="text-[10px] font-semibold bg-sidebar-accent/80 text-muted-foreground rounded-md px-1.5 py-0.5 min-w-[20px] text-center">
+                            <span className={cn("text-[11px] rounded-full px-2 py-px", isActive ? "bg-white/20 text-primary-foreground" : "bg-soft text-primary")}>
                               {docCount}
                             </span>
                           )}
                           {item.badge === 'sinistros' && sinistrosCount > 0 && (
-                            <span className="text-[10px] font-semibold bg-destructive text-destructive-foreground rounded-md px-1.5 py-0.5 min-w-[20px] text-center">
+                            <span className={cn("text-[11px] rounded-full px-2 py-px", isActive ? "bg-white/20 text-primary-foreground" : "bg-bad-bg text-bad")}>
                               {sinistrosCount}
                             </span>
                           )}
@@ -343,20 +340,20 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
       </SidebarContent>
 
       {/* ===== Footer: Account dropdown (estilo SANDBOX ACCOUNT) ===== */}
-      <SidebarFooter className="border-t border-sidebar-border p-2">
+      <SidebarFooter className="border-t border-sidebar-border px-3 pb-3 pt-3.5">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
               className={cn(
-                "flex items-center gap-2.5 rounded-lg px-2 py-2 w-full",
-                "hover:bg-sidebar-accent/60 transition-colors",
+                "flex items-center gap-2.5 rounded-[10px] px-1.5 py-1.5 w-full",
+                "hover:bg-background transition-colors motion-reduce:transition-none",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 !open && "justify-center"
               )}
               aria-label="Menu da conta"
             >
-              <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground text-xs font-bold shrink-0">
+              <div className="flex items-center justify-center w-[34px] h-[34px] rounded-[10px] bg-soft text-primary text-xs font-semibold shrink-0">
                 {accountInitials}
               </div>
               {open && (
@@ -382,7 +379,7 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
             className="w-60 bg-card border-border z-[9999]"
           >
             <DropdownMenuLabel className="flex items-center gap-2.5 py-2">
-              <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary text-primary-foreground text-xs font-bold shrink-0">
+              <div className="flex items-center justify-center w-9 h-9 rounded-[10px] bg-soft text-primary text-xs font-semibold shrink-0">
                 {accountInitials}
               </div>
               <div className="flex-1 min-w-0">
@@ -401,14 +398,14 @@ export function AppSidebar({ onSectionChange, activeSection }: AppSidebarProps) 
               onClick={() => onSectionChange('settings')}
               className="cursor-pointer gap-2"
             >
-              <Settings className="h-4 w-4" />
+              <BrandIcon name="settings" className="size-4" />
               <span>Configurações</span>
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={logout}
               className="cursor-pointer gap-2 text-destructive focus:text-destructive"
             >
-              <LogOut className="h-4 w-4" />
+              <BrandIcon name="logout" className="size-4" />
               <span>Sair</span>
             </DropdownMenuItem>
           </DropdownMenuContent>

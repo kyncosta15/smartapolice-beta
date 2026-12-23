@@ -23,18 +23,18 @@ export function SystemStatusBanner({ showWhenHealthy = false, className }: Syste
   const config = {
     operational: {
       icon: CheckCircle2,
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      border: 'border-emerald-200 dark:border-emerald-800',
-      text: 'text-emerald-900 dark:text-emerald-100',
-      iconColor: 'text-emerald-600 dark:text-emerald-400',
+      bg: 'bg-ok-bg',
+      border: 'border-ok/30',
+      text: 'text-ok dark:text-emerald-100',
+      iconColor: 'text-ok',
       label: 'Sistema operacional',
     },
     degraded: {
       icon: AlertTriangle,
-      bg: 'bg-amber-50 dark:bg-amber-950/40',
-      border: 'border-amber-200 dark:border-amber-800',
-      text: 'text-amber-900 dark:text-amber-100',
-      iconColor: 'text-amber-600 dark:text-amber-400',
+      bg: 'bg-warn-bg',
+      border: 'border-warn/30',
+      text: 'text-warn dark:text-amber-100',
+      iconColor: 'text-warn',
       label: 'Sistema instável',
     },
     offline: {
@@ -102,7 +102,7 @@ export function SystemStatusChip() {
 
   const config = {
     degraded: {
-      bg: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100',
+      bg: 'bg-warn-bg text-warn dark:bg-warn-bg dark:text-amber-100',
       icon: AlertTriangle,
       label: 'Instável',
     },

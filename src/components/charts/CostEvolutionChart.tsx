@@ -108,8 +108,8 @@ export const CostEvolutionChart = ({ policies = [] }: CostEvolutionChartProps) =
       <CardHeader className="pb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-blue-500/10 dark:bg-blue-500/20 rounded-lg">
-              <TrendingUp className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <div className="p-2 bg-soft dark:bg-soft rounded-lg">
+              <TrendingUp className="h-5 w-5 text-primary" />
             </div>
             <div>
               <CardTitle className="text-xl font-semibold text-foreground">
@@ -128,7 +128,7 @@ export const CostEvolutionChart = ({ policies = [] }: CostEvolutionChartProps) =
             <div className="flex space-x-4 text-sm">
               <div className="text-center">
                 <p className="text-muted-foreground">Média Mensal</p>
-                <p className="font-semibold text-blue-600 dark:text-blue-400">
+                <p className="font-semibold text-primary">
                   {formatCurrency(avgCusto, { 
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
@@ -137,7 +137,7 @@ export const CostEvolutionChart = ({ policies = [] }: CostEvolutionChartProps) =
               </div>
               <div className="text-center">
                 <p className="text-muted-foreground">Pico</p>
-                <p className="font-semibold text-green-600 dark:text-green-400">
+                <p className="font-semibold text-ok">
                   {formatCurrency(maxCusto, { 
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
@@ -146,7 +146,7 @@ export const CostEvolutionChart = ({ policies = [] }: CostEvolutionChartProps) =
               </div>
               <div className="text-center">
                 <p className="text-muted-foreground">Total</p>
-                <p className="font-semibold text-orange-600 dark:text-orange-400">
+                <p className="font-semibold text-warn">
                   {formatCurrency(totalCusto, { 
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
@@ -232,12 +232,12 @@ export const CostEvolutionChart = ({ policies = [] }: CostEvolutionChartProps) =
         </div>
 
         {hasData && (
-          <div className="mt-6 p-4 bg-blue-500/10 dark:bg-blue-500/20 rounded-lg">
+          <div className="mt-6 p-4 bg-soft dark:bg-soft rounded-lg">
             <div className="flex items-start space-x-3">
-              <TrendingUp className="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5" />
+              <TrendingUp className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <h4 className="font-medium text-blue-900 dark:text-blue-100">Algoritmo de Evolução de Custos</h4>
-                <p className="text-sm text-blue-700 dark:text-blue-300 mt-1">
+                <h4 className="font-medium text-primary">Algoritmo de Evolução de Custos</h4>
+                <p className="text-sm text-primary mt-1">
                   Os valores são calculados dividindo o valor total das apólices pelo número de parcelas, 
                   distribuindo o custo mensal pelos meses de vigência. 
                   Total de {policies.length} apólice{policies.length !== 1 ? 's' : ''} processada{policies.length !== 1 ? 's' : ''}.

@@ -70,7 +70,7 @@ export function ClienteDetalhadoModal({
           {/* Dados Pessoais */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-blue-600">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <User className="h-5 w-5" />
                 Dados Pessoais
               </CardTitle>
@@ -116,7 +116,7 @@ export function ClienteDetalhadoModal({
           {/* Contatos */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-blue-600">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <Mail className="h-5 w-5" />
                 Contatos
               </CardTitle>
@@ -176,7 +176,7 @@ export function ClienteDetalhadoModal({
           {enderecos && enderecos.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-blue-600">
+                <CardTitle className="flex items-center gap-2 text-primary">
                   <MapPin className="h-5 w-5" />
                   Endereço
                 </CardTitle>
@@ -224,7 +224,7 @@ export function ClienteDetalhadoModal({
           {/* Observações */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-blue-600">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <AlertCircle className="h-5 w-5" />
                 Observações
               </CardTitle>
@@ -251,7 +251,7 @@ export function ClienteDetalhadoModal({
           {/* Documentos */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-blue-600">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <FileText className="h-5 w-5" />
                 Documentos
               </CardTitle>
@@ -301,7 +301,7 @@ export function ClienteDetalhadoModal({
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-sm">
-                  <AlertTriangle className="h-4 w-4 text-orange-600" />
+                  <AlertTriangle className="h-4 w-4 text-warn" />
                   Sinistros
                 </CardTitle>
               </CardHeader>
@@ -317,7 +317,7 @@ export function ClienteDetalhadoModal({
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-sm">
-                  <Calendar className="h-4 w-4 text-blue-600" />
+                  <Calendar className="h-4 w-4 text-primary" />
                   Renovações
                 </CardTitle>
               </CardHeader>
@@ -333,7 +333,7 @@ export function ClienteDetalhadoModal({
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-sm">
-                  <Briefcase className="h-4 w-4 text-green-600" />
+                  <Briefcase className="h-4 w-4 text-ok" />
                   Negócios
                 </CardTitle>
               </CardHeader>

@@ -286,7 +286,7 @@ export const RequestsDashboard: React.FC = () => {
           {isCorretora ? 'Dashboard da Corretora - Solicitações' : 'Dashboard RH - Solicitações'}
         </h1>
         {isCorretora && (
-          <Badge variant="outline" className="bg-blue-50">
+          <Badge variant="outline" className="bg-soft">
             Administrador da Corretora
           </Badge>
         )}
@@ -297,7 +297,7 @@ export const RequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground">Total</p>
@@ -309,7 +309,7 @@ export const RequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-yellow-600" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{stats.recebidos}</p>
                 <p className="text-sm text-muted-foreground">Recebidos</p>
@@ -321,7 +321,7 @@ export const RequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-orange-600" />
+              <FileText className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{stats.em_validacao}</p>
                 <p className="text-sm text-muted-foreground">Em Validação</p>
@@ -333,7 +333,7 @@ export const RequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+              <CheckCircle className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{stats.concluidos}</p>
                 <p className="text-sm text-muted-foreground">Concluídos</p>
@@ -345,7 +345,7 @@ export const RequestsDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <XCircle className="h-8 w-8 text-red-600" />
+              <XCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{stats.recusados}</p>
                 <p className="text-sm text-muted-foreground">Recusados</p>
@@ -499,7 +499,7 @@ export const RequestsDashboard: React.FC = () => {
                     <User className="h-4 w-4" />
                     Dados do Colaborador
                   </h3>
-                  <Card className="p-4 bg-gray-50">
+                  <Card className="p-4 bg-background">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                       <div>
                         <span className="font-medium">Nome:</span>
@@ -559,7 +559,7 @@ export const RequestsDashboard: React.FC = () => {
                                 </Badge>
                               )}
                               <span className="text-muted-foreground">•</span>
-                              <span className={item.action === 'incluir' ? 'text-green-600' : 'text-red-600'}>
+                              <span className={item.action === 'incluir' ? 'text-ok' : 'text-bad'}>
                                 {item.action === 'incluir' ? 'Incluir' : 'Excluir'}
                               </span>
                             </div>
@@ -575,7 +575,7 @@ export const RequestsDashboard: React.FC = () => {
                     {selectedRequest.metadata?.notes && (
                       <div>
                         <h4 className="font-medium mb-2">Observações:</h4>
-                        <p className="text-sm text-muted-foreground p-3 bg-gray-50 rounded break-words">
+                        <p className="text-sm text-muted-foreground p-3 bg-background rounded break-words">
                           {selectedRequest.metadata.notes}
                         </p>
                       </div>
@@ -602,7 +602,7 @@ export const RequestsDashboard: React.FC = () => {
                 {selectedRequest.metadata?.internal_notes && (
                   <div>
                     <h3 className="font-semibold mb-3">Observações Internas</h3>
-                    <div className="p-3 bg-gray-50 rounded">
+                    <div className="p-3 bg-background rounded">
                       <p className="text-sm text-muted-foreground break-words">
                         {selectedRequest.metadata.internal_notes}
                       </p>

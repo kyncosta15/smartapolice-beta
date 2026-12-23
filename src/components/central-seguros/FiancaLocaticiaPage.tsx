@@ -25,8 +25,8 @@ export function FiancaLocaticiaPage() {
         </Card>
         <Card className="border-border/50">
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-amber-500/10">
-              <Clock className="size-5 text-amber-500" />
+            <div className="p-3 rounded-xl bg-warn-bg">
+              <Clock className="size-5 text-warn" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">0</p>
@@ -36,8 +36,8 @@ export function FiancaLocaticiaPage() {
         </Card>
         <Card className="border-border/50">
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-green-500/10">
-              <CheckCircle2 className="size-5 text-green-500" />
+            <div className="p-3 rounded-xl bg-ok-bg">
+              <CheckCircle2 className="size-5 text-ok" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">R$ 0</p>

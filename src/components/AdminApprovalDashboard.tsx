@@ -428,7 +428,7 @@ export const AdminApprovalDashboard: React.FC = () => {
             Solicitações aguardando decisão final
           </p>
         </div>
-        <Badge variant="outline" className="bg-red-50">
+        <Badge variant="outline" className="bg-bad-bg">
           <Shield className="h-4 w-4 mr-2" />
           Admin - {profile?.company || 'RCaldas Corretora'}
         </Badge>
@@ -439,7 +439,7 @@ export const AdminApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground">Total</p>
@@ -451,7 +451,7 @@ export const AdminApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-orange-600" />
+              <AlertTriangle className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground">Pendentes</p>
@@ -463,7 +463,7 @@ export const AdminApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Eye className="h-8 w-8 text-purple-600" />
+              <Eye className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{stats.em_analise}</p>
                 <p className="text-sm text-muted-foreground">Em Análise</p>
@@ -475,7 +475,7 @@ export const AdminApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Ticket className="h-8 w-8 text-green-600" />
+              <Ticket className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{stats.aprovados}</p>
                 <p className="text-sm text-muted-foreground">Tickets Criados</p>
@@ -487,7 +487,7 @@ export const AdminApprovalDashboard: React.FC = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <XCircle className="h-8 w-8 text-red-600" />
+              <XCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{stats.recusados}</p>
                 <p className="text-sm text-muted-foreground">Recusados</p>
@@ -616,7 +616,7 @@ export const AdminApprovalDashboard: React.FC = () => {
                size="sm"
                onClick={() => handleApproveRequest(request.id)}
                disabled={isProcessing}
-               className="h-8 w-8 p-0 bg-green-600 hover:bg-green-700"
+               className="h-8 w-8 p-0 bg-primary hover:bg-primary-hover"
              >
                {isProcessing ? (
                  <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-white"></div>
@@ -779,7 +779,7 @@ export const AdminApprovalDashboard: React.FC = () => {
             <AlertDialogAction 
               onClick={handleApprove}
               disabled={isProcessing}
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-primary hover:bg-primary-hover"
             >
               {isProcessing ? (
                 <>
@@ -810,7 +810,7 @@ export const AdminApprovalDashboard: React.FC = () => {
           
           <div className="my-4">
             <label className="text-sm font-medium mb-2 block">
-              Motivo da Recusa <span className="text-red-500">*</span>
+              Motivo da Recusa <span className="text-bad">*</span>
             </label>
             <Textarea
               placeholder="Descreva o motivo da recusa..."
@@ -826,7 +826,7 @@ export const AdminApprovalDashboard: React.FC = () => {
             <AlertDialogAction 
               onClick={handleDecline}
               disabled={isProcessing || !declineReason.trim()}
-              className="bg-red-600 hover:bg-red-700"
+              className="bg-destructive hover:bg-destructive/90"
             >
               {isProcessing ? (
                 <>

@@ -54,12 +54,12 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
     if (!categoria) return null;
     
     const colors = {
-      passeio: 'bg-blue-100 text-blue-800 border-blue-200',
-      utilitario: 'bg-purple-100 text-purple-800 border-purple-200',
-      caminhao: 'bg-orange-100 text-orange-800 border-orange-200',
-      moto: 'bg-green-100 text-green-800 border-green-200',
-      Lanchas: 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      outros: 'bg-gray-100 text-gray-800 border-gray-200',
+      passeio: 'bg-soft text-primary border-primary/30',
+      utilitario: 'bg-soft text-primary border-primary/30',
+      caminhao: 'bg-warn-bg text-warn border-warn/30',
+      moto: 'bg-ok-bg text-ok border-ok/30',
+      Lanchas: 'bg-soft text-primary border-primary/30',
+      outros: 'bg-secondary text-foreground border-border',
     };
 
     const labels = {
@@ -79,18 +79,18 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
   };
 
   const getEmplacamentoStatus = (dataVencimento?: string) => {
-    if (!dataVencimento) return { text: 'Não definido', color: 'text-gray-500' };
+    if (!dataVencimento) return { text: 'Não definido', color: 'text-muted-foreground' };
     
     const vencimento = new Date(dataVencimento);
     const hoje = new Date();
     const diffDays = Math.ceil((vencimento.getTime() - hoje.getTime()) / (1000 * 3600 * 24));
     
     if (diffDays < 0) {
-      return { text: 'Vencido', color: 'text-red-600' };
+      return { text: 'Vencido', color: 'text-bad' };
     } else if (diffDays <= 30) {
-      return { text: `${diffDays}d`, color: 'text-yellow-600' };
+      return { text: `${diffDays}d`, color: 'text-warn' };
     } else {
-      return { text: format(vencimento, 'dd/MM/yyyy', { locale: ptBR }), color: 'text-green-600' };
+      return { text: format(vencimento, 'dd/MM/yyyy', { locale: ptBR }), color: 'text-ok' };
     }
   };
 
@@ -99,7 +99,7 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
   const isSelected = selectedVehicles.some(v => v.id === veiculo.id);
 
   return (
-    <Card className={`p-3 border border-gray-200 rounded-lg ${isSelected ? 'bg-blue-50 border-blue-200' : ''}`}>
+    <Card className={`p-3 border border-border rounded-lg ${isSelected ? 'bg-soft border-primary/30' : ''}`}>
       <div className="grid grid-cols-[auto_1fr_auto] gap-3 items-start">
         {/* Checkbox */}
         <div className="pt-1">
@@ -135,7 +135,7 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
               vehicleId={veiculo.id}
             />
             <VehicleTachographIndicator vehicleId={veiculo.id} categoria={veiculo.categoria} />
-            <span className="font-mono text-xs bg-gray-100 px-2 py-1 rounded tracking-wide">
+            <span className="font-mono text-xs bg-secondary px-2 py-1 rounded tracking-wide">
               {veiculo.placa}
             </span>
           </div>
@@ -169,7 +169,7 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
             {veiculo.preco_fipe && (
               <div>
                 <span className="text-muted-foreground">FIPE:</span>{' '}
-                <span className="font-medium text-green-600">
+                <span className="font-medium text-ok">
                   {formatCurrency(veiculo.preco_fipe)}
                 </span>
               </div>
@@ -215,12 +215,12 @@ function VehicleCard({ veiculo, onView, onEdit, onDocs, onViewSinistros, getTick
             <Button
               size="sm"
               variant="outline"
-              className="h-8 w-8 p-0 relative bg-red-50 border-red-300 hover:bg-red-100"
+              className="h-8 w-8 p-0 relative bg-bad-bg border-bad/30 hover:bg-bad-bg"
               onClick={() => onViewSinistros(veiculo.id)}
               aria-label="Ver sinistros"
             >
-              <AlertTriangle className="h-3 w-3 text-red-600" />
-              <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center font-medium">
+              <AlertTriangle className="h-3 w-3 text-bad" />
+              <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-white text-[10px] flex items-center justify-center font-medium">
                 {ticketCount}
               </span>
             </Button>
@@ -257,11 +257,11 @@ export function VehicleListMobile({ veiculos, onView, onEdit, onDocs, onViewSini
   if (veiculos.length === 0) {
     return (
       <div className="text-center py-8">
-        <Car className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        <Car className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+        <h3 className="text-lg font-semibold text-foreground mb-2">
           Nenhum veículo encontrado
         </h3>
-        <p className="text-gray-500">
+        <p className="text-muted-foreground">
           Não há veículos cadastrados ou que correspondam aos filtros aplicados.
         </p>
       </div>

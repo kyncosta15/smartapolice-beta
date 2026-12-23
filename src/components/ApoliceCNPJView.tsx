@@ -90,10 +90,10 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
 
   const getStatusBadge = (status: string) => {
     const config = {
-      ativa: { color: 'bg-green-100 text-green-800', label: 'Ativa' },
-      vencida: { color: 'bg-red-100 text-red-800', label: 'Vencida' },
-      suspensa: { color: 'bg-yellow-100 text-yellow-800', label: 'Suspensa' },
-      cancelada: { color: 'bg-gray-100 text-gray-800', label: 'Cancelada' }
+      ativa: { color: 'bg-ok-bg text-ok', label: 'Ativa' },
+      vencida: { color: 'bg-bad-bg text-bad', label: 'Vencida' },
+      suspensa: { color: 'bg-warn-bg text-warn', label: 'Suspensa' },
+      cancelada: { color: 'bg-secondary text-foreground', label: 'Cancelada' }
     };
 
     const { color, label } = config[status as keyof typeof config] || config.ativa;
@@ -103,13 +103,13 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
   const getTipoBeneficioIcon = (tipo: string) => {
     switch (tipo.toLowerCase()) {
       case 'saude':
-        return <Shield className="h-4 w-4 text-blue-500" />;
+        return <Shield className="h-4 w-4 text-primary" />;
       case 'odontologico':
-        return <Shield className="h-4 w-4 text-green-500" />;
+        return <Shield className="h-4 w-4 text-ok" />;
       case 'vida':
-        return <Shield className="h-4 w-4 text-purple-500" />;
+        return <Shield className="h-4 w-4 text-primary" />;
       default:
-        return <Shield className="h-4 w-4 text-gray-500" />;
+        return <Shield className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -143,7 +143,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
-            <FileText className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+            <FileText className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
             <h3 className="text-lg font-medium mb-2">Nenhuma apólice encontrada</h3>
             <p className="text-muted-foreground mb-4">
               Ainda não há apólices cadastradas no sistema
@@ -203,7 +203,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
                           <p className="text-sm text-muted-foreground">Total de Vidas</p>
                           <p className="text-2xl font-bold">{group.totalVidas}</p>
                         </div>
-                        <Users className="h-8 w-8 text-blue-500" />
+                        <Users className="h-8 w-8 text-primary" />
                       </div>
                     </CardContent>
                   </Card>
@@ -215,7 +215,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
                           <p className="text-sm text-muted-foreground">Custo Total</p>
                           <p className="text-2xl font-bold">{formatCurrency(group.totalCusto)}</p>
                         </div>
-                        <DollarSign className="h-8 w-8 text-green-500" />
+                        <DollarSign className="h-8 w-8 text-ok" />
                       </div>
                     </CardContent>
                   </Card>
@@ -227,7 +227,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
                           <p className="text-sm text-muted-foreground">Apólices Ativas</p>
                           <p className="text-2xl font-bold">{group.statusSummary.ativas}</p>
                         </div>
-                        <Shield className="h-8 w-8 text-green-500" />
+                        <Shield className="h-8 w-8 text-ok" />
                       </div>
                     </CardContent>
                   </Card>
@@ -239,7 +239,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
                           <p className="text-sm text-muted-foreground">Alertas</p>
                           <p className="text-2xl font-bold">{group.statusSummary.vencidas + group.statusSummary.suspensas}</p>
                         </div>
-                        <AlertCircle className="h-8 w-8 text-orange-500" />
+                        <AlertCircle className="h-8 w-8 text-warn" />
                       </div>
                     </CardContent>
                   </Card>
@@ -260,7 +260,7 @@ export const ApoliceCNPJView = ({ apolices, isLoading }: ApoliceCNPJViewProps) =
                             <h5 className="font-semibold">{apolice.tipo_beneficio.toUpperCase()}</h5>
                             {getStatusBadge(apolice.status)}
                             {isVencimentoProximo(apolice.fim_vigencia) && (
-                              <Badge className="bg-orange-100 text-orange-800">
+                              <Badge className="bg-warn-bg text-warn">
                                 <AlertCircle className="h-3 w-3 mr-1" />
                                 Vence em breve
                               </Badge>

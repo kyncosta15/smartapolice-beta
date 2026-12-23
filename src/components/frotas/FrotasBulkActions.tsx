@@ -365,28 +365,28 @@ export function FrotasBulkActions({
 
   const getStatusBadgeColor = (status: string) => {
     const colors = {
-      'vigente': 'bg-green-100 text-green-800',
-      'segurado': 'bg-green-100 text-green-800',
-      'vencido': 'bg-red-100 text-red-800',
-      'vence_30_dias': 'bg-yellow-100 text-yellow-800',
-      'vence_60_dias': 'bg-blue-100 text-blue-800',
-      'sem_seguro': 'bg-gray-100 text-gray-800',
-      'cotacao': 'bg-purple-100 text-purple-800'
+      'vigente': 'bg-ok-bg text-ok',
+      'segurado': 'bg-ok-bg text-ok',
+      'vencido': 'bg-bad-bg text-bad',
+      'vence_30_dias': 'bg-warn-bg text-warn',
+      'vence_60_dias': 'bg-soft text-primary',
+      'sem_seguro': 'bg-secondary text-foreground',
+      'cotacao': 'bg-soft text-primary'
     };
-    return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-800';
+    return colors[status as keyof typeof colors] || 'bg-secondary text-foreground';
   };
 
   return (
     <>
-    <Card className="border-2 border-blue-200 bg-blue-50">
+    <Card className="border-2 border-primary/30 bg-soft">
       <CardContent className="p-3 md:p-4">
         {/* Mobile-first layout */}
         <div className="space-y-3">
           {/* Selection Info and Filters */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex items-center gap-2">
-              <CheckSquare className="h-4 w-4 text-blue-600 flex-shrink-0" />
-              <span className="text-sm font-medium text-blue-900">
+              <CheckSquare className="h-4 w-4 text-primary flex-shrink-0" />
+              <span className="text-sm font-medium text-primary">
                 {selectedVehicles.length} selecionado(s)
               </span>
             </div>
@@ -395,7 +395,7 @@ export function FrotasBulkActions({
             <div className="flex flex-wrap items-center gap-2 flex-1">
               {/* Search Filter */}
               <div className="relative">
-                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400" />
+                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-muted-foreground" />
                 <Input
                   placeholder="Buscar para selecionar..."
                   value={searchFilter}
@@ -468,7 +468,7 @@ export function FrotasBulkActions({
                   onClick={handleSelectFiltered}
                   size="sm"
                   variant="outline"
-                  className="h-8 px-2 text-xs bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
+                  className="h-8 px-2 text-xs bg-soft border-primary/30 text-primary hover:bg-soft"
                 >
                   <Filter className="h-3 w-3 mr-1" />
                   Selecionar {filteredVehicles.length}
@@ -481,7 +481,7 @@ export function FrotasBulkActions({
                   onClick={handleClearFilters}
                   size="sm"
                   variant="ghost"
-                  className="h-8 w-8 p-0 text-gray-400 hover:text-gray-600"
+                  className="h-8 w-8 p-0 text-muted-foreground hover:text-muted-foreground"
                 >
                   <X className="h-3 w-3" />
                 </Button>
@@ -493,7 +493,7 @@ export function FrotasBulkActions({
               onClick={onClearSelection}
               variant="outline"
               size="sm"
-              className="text-gray-600 hover:text-gray-800 h-8 px-3"
+              className="text-muted-foreground hover:text-foreground h-8 px-3"
             >
               <X className="h-3 w-3 md:mr-1" />
               <span className="hidden md:inline">Cancelar</span>
@@ -509,7 +509,7 @@ export function FrotasBulkActions({
                   "{searchFilter}"
                   <button
                     onClick={() => setSearchFilter('')}
-                    className="ml-1 hover:bg-gray-200 rounded-full"
+                    className="ml-1 hover:bg-secondary rounded-full"
                   >
                     <X className="h-2 w-2" />
                   </button>
@@ -521,7 +521,7 @@ export function FrotasBulkActions({
                   {brand}
                   <button
                     onClick={() => setSelectedBrands(selectedBrands.filter(b => b !== brand))}
-                    className="ml-1 hover:bg-gray-200 rounded-full"
+                    className="ml-1 hover:bg-secondary rounded-full"
                   >
                     <X className="h-2 w-2" />
                   </button>
@@ -533,7 +533,7 @@ export function FrotasBulkActions({
                   {model.length > 15 ? `${model.substring(0, 15)}...` : model}
                   <button
                     onClick={() => setSelectedModels(selectedModels.filter(m => m !== model))}
-                    className="ml-1 hover:bg-gray-200 rounded-full"
+                    className="ml-1 hover:bg-secondary rounded-full"
                   >
                     <X className="h-2 w-2" />
                   </button>
@@ -568,7 +568,7 @@ export function FrotasBulkActions({
             {/* Status Update */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <div className="flex items-center gap-2 flex-1">
-                <Shield className="h-4 w-4 text-gray-600 flex-shrink-0" />
+                <Shield className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <Select value={bulkStatus} onValueChange={setBulkStatus}>
                   <SelectTrigger className="flex-1 min-w-0 h-9 text-sm">
                     <SelectValue placeholder="Alterar status..." />
@@ -589,7 +589,7 @@ export function FrotasBulkActions({
                 onClick={handleBulkStatusUpdate}
                 disabled={!bulkStatus || loading || deleting}
                 size="sm"
-                className="bg-green-600 hover:bg-green-700 text-white h-9"
+                className="bg-primary hover:bg-primary-hover text-white h-9"
               >
                 {loading ? (
                   <>
@@ -608,7 +608,7 @@ export function FrotasBulkActions({
             {/* Category Update */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <div className="flex items-center gap-2 flex-1">
-                <Car className="h-4 w-4 text-gray-600 flex-shrink-0" />
+                <Car className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <Select value={bulkCategory} onValueChange={setBulkCategory}>
                   <SelectTrigger className="flex-1 min-w-0 h-9 text-sm">
                     <SelectValue placeholder="Alterar categoria..." />
@@ -627,7 +627,7 @@ export function FrotasBulkActions({
                 onClick={handleBulkCategoryUpdate}
                 disabled={!bulkCategory || loading || deleting}
                 size="sm"
-                className="bg-blue-600 hover:bg-blue-700 text-white h-9"
+                className="bg-primary hover:bg-primary-hover text-white h-9"
               >
                 {loading ? (
                   <>
@@ -670,8 +670,8 @@ export function FrotasBulkActions({
           {/* Confirmation messages */}
           <div className="space-y-2">
             {bulkStatus && (
-              <div className="p-3 bg-white rounded border border-blue-200">
-                <div className="flex items-start gap-2 text-sm text-blue-800">
+              <div className="p-3 bg-card rounded border border-primary/30">
+                <div className="flex items-start gap-2 text-sm text-primary">
                   <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" />
                   <span className="leading-tight">
                     Será aplicado o status "<strong>{getStatusLabel(bulkStatus)}</strong>" 
@@ -682,8 +682,8 @@ export function FrotasBulkActions({
             )}
             
             {bulkCategory && (
-              <div className="p-3 bg-white rounded border border-blue-200">
-                <div className="flex items-start gap-2 text-sm text-blue-800">
+              <div className="p-3 bg-card rounded border border-primary/30">
+                <div className="flex items-start gap-2 text-sm text-primary">
                   <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" />
                   <span className="leading-tight">
                     Será aplicada a categoria "<strong>{availableCategories.find(c => c.value === bulkCategory)?.label || bulkCategory}</strong>" 

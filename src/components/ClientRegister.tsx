@@ -96,7 +96,7 @@ export function ClientRegister({ onClientRegister }: ClientRegisterProps) {
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail *</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     id="email"
                     type="email"
@@ -112,7 +112,7 @@ export function ClientRegister({ onClientRegister }: ClientRegisterProps) {
               <div className="space-y-2">
                 <Label htmlFor="phone">Telefone</Label>
                 <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     id="phone"
                     type="tel"
@@ -127,7 +127,7 @@ export function ClientRegister({ onClientRegister }: ClientRegisterProps) {
               <div className="space-y-2">
                 <Label htmlFor="company">Empresa *</Label>
                 <div className="relative">
-                  <Building className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Building className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     id="company"
                     type="text"
@@ -156,7 +156,7 @@ export function ClientRegister({ onClientRegister }: ClientRegisterProps) {
               <div className="space-y-2">
                 <Label htmlFor="address">Endereço</Label>
                 <div className="relative">
-                  <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     id="address"
                     type="text"

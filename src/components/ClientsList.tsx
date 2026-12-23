@@ -70,25 +70,25 @@ export const ClientsList = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Informações Básicas</h4>
+              <h4 className="font-semibold text-foreground mb-2">Informações Básicas</h4>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-gray-500" />
+                  <Users className="h-4 w-4 text-muted-foreground" />
                   <span className="font-medium">{client.name}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-gray-500" />
+                  <Mail className="h-4 w-4 text-muted-foreground" />
                   <span>{client.email}</span>
                 </div>
                 {client.phone && (
                   <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-gray-500" />
+                    <Phone className="h-4 w-4 text-muted-foreground" />
                     <span>{client.phone}</span>
                   </div>
                 )}
                 {client.company && (
                   <div className="flex items-center gap-2">
-                    <Building className="h-4 w-4 text-gray-500" />
+                    <Building className="h-4 w-4 text-muted-foreground" />
                     <span>{client.company}</span>
                   </div>
                 )}
@@ -97,9 +97,9 @@ export const ClientsList = () => {
 
             {client.document && (
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Documento</h4>
+                <h4 className="font-semibold text-foreground mb-2">Documento</h4>
                 <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-gray-500" />
+                  <FileText className="h-4 w-4 text-muted-foreground" />
                   <span>{client.document_type.toUpperCase()}: {client.document}</span>
                 </div>
               </div>
@@ -109,9 +109,9 @@ export const ClientsList = () => {
           <div className="space-y-4">
             {(client.address || client.city || client.state) && (
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Endereço</h4>
+                <h4 className="font-semibold text-foreground mb-2">Endereço</h4>
                 <div className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-gray-500 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
                   <div className="text-sm">
                     {client.address && <div>{client.address}</div>}
                     {(client.city || client.state) && (
@@ -124,14 +124,14 @@ export const ClientsList = () => {
             )}
 
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Status e Datas</h4>
+              <h4 className="font-semibold text-foreground mb-2">Status e Datas</h4>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Badge variant={client.status === 'active' ? 'default' : 'secondary'}>
                     {client.status === 'active' ? 'Ativo' : 'Inativo'}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar className="h-4 w-4" />
                   Cadastrado em {format(new Date(client.created_at), 'dd/MM/yyyy', { locale: ptBR })}
                 </div>
@@ -140,8 +140,8 @@ export const ClientsList = () => {
 
             {client.notes && (
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Observações</h4>
-                <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                <h4 className="font-semibold text-foreground mb-2">Observações</h4>
+                <p className="text-sm text-muted-foreground bg-background p-3 rounded-lg">
                   {client.notes}
                 </p>
               </div>
@@ -184,7 +184,7 @@ export const ClientsList = () => {
           {/* Search */}
           <div className="mb-6">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Buscar por nome, email ou empresa..."
                 value={searchTerm}
@@ -198,15 +198,15 @@ export const ClientsList = () => {
           {isLoading ? (
             <div className="text-center py-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-              <p className="mt-4 text-gray-600">Carregando clientes...</p>
+              <p className="mt-4 text-muted-foreground">Carregando clientes...</p>
             </div>
           ) : filteredClients.length === 0 ? (
             <div className="text-center py-8">
-              <Users className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              <Users className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 {searchTerm ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado'}
               </h3>
-              <p className="text-gray-600 mb-4">
+              <p className="text-muted-foreground mb-4">
                 {searchTerm 
                   ? 'Tente ajustar os termos de busca.'
                   : 'Comece cadastrando seu primeiro cliente.'
@@ -271,7 +271,7 @@ export const ClientsList = () => {
                             variant="ghost" 
                             size="sm"
                             onClick={() => handleDeleteClient(client.id)}
-                            className="text-red-600 hover:text-red-700"
+                            className="text-bad hover:text-bad"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>

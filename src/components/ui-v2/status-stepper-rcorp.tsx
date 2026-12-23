@@ -36,17 +36,17 @@ const statusIcons = {
 
 const statusColors = {
   pending: 'text-muted-foreground border-muted-foreground/30 bg-background',
-  current: 'text-blue-600 border-blue-600 bg-blue-50 animate-pulse',
-  completed: 'text-green-600 border-green-600 bg-green-50',
-  error: 'text-red-600 border-red-600 bg-red-50',
-  skipped: 'text-amber-600 border-amber-600 bg-amber-50',
+  current: 'text-primary border-primary/30 bg-soft animate-pulse',
+  completed: 'text-ok border-ok/30 bg-ok-bg',
+  error: 'text-bad border-bad/30 bg-bad-bg',
+  skipped: 'text-warn border-warn/30 bg-warn-bg',
 };
 
 const connectorsColors = {
   pending: 'bg-muted-foreground/30',
-  current: 'bg-blue-600',
-  completed: 'bg-green-600',
-  error: 'bg-red-600',
+  current: 'bg-primary',
+  completed: 'bg-primary',
+  error: 'bg-destructive',
   skipped: 'bg-amber-600',
 };
 
@@ -160,9 +160,9 @@ export function StatusStepperRCorp({
             )}>
               <div className={cn(
                 "font-medium transition-colors duration-200",
-                step.status === 'completed' ? 'text-green-700' :
-                step.status === 'current' ? 'text-blue-700' :
-                step.status === 'error' ? 'text-red-700' :
+                step.status === 'completed' ? 'text-ok' :
+                step.status === 'current' ? 'text-primary' :
+                step.status === 'error' ? 'text-bad' :
                 'text-muted-foreground',
                 size === 'sm' ? 'text-sm' : size === 'md' ? 'text-base' : 'text-lg'
               )}>
@@ -220,7 +220,7 @@ export function StatusStepperRCorp({
       {showProgress && orientation === 'horizontal' && (
         <div className="absolute top-4 left-0 right-0 h-1 bg-muted-foreground/20 rounded-full">
           <div 
-            className="h-full bg-green-600 rounded-full transition-all duration-500 ease-out"
+            className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
@@ -256,7 +256,7 @@ export function StatusStepperRCorp({
           </div>
           <div className="mt-2 h-2 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-green-600 rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>

@@ -257,13 +257,13 @@ export const RequestsNewDashboard = () => {
 
   const getStatusBadge = (status: string) => {
     const statusMap = {
-      recebida: { label: 'Recebida', className: 'bg-blue-100 text-blue-800' },
-      processando: { label: 'Processando', className: 'bg-orange-100 text-orange-800' },
-      concluida: { label: 'Concluída', className: 'bg-green-100 text-green-800' },
-      rejeitada: { label: 'Rejeitada', className: 'bg-red-100 text-red-800' }
+      recebida: { label: 'Recebida', className: 'bg-soft text-primary' },
+      processando: { label: 'Processando', className: 'bg-warn-bg text-warn' },
+      concluida: { label: 'Concluída', className: 'bg-ok-bg text-ok' },
+      rejeitada: { label: 'Rejeitada', className: 'bg-bad-bg text-bad' }
     };
     
-    const config = statusMap[status as keyof typeof statusMap] || { label: status, className: 'bg-gray-100 text-gray-800' };
+    const config = statusMap[status as keyof typeof statusMap] || { label: status, className: 'bg-secondary text-foreground' };
     return <Badge className={config.className}>{config.label}</Badge>;
   };
 
@@ -324,7 +324,7 @@ export const RequestsNewDashboard = () => {
                 <label className="text-sm font-medium">URL</label>
                 <div className="flex gap-2 mt-2">
                   <input 
-                    className="flex-1 px-3 py-2 border rounded-md bg-gray-50" 
+                    className="flex-1 px-3 py-2 border rounded-md bg-background" 
                     value={publicLink} 
                     readOnly 
                   />
@@ -341,7 +341,7 @@ export const RequestsNewDashboard = () => {
               <div>
                 <p className="text-sm font-medium mb-2">💡 Mensagem sugerida para WhatsApp:</p>
                 <textarea 
-                  className="w-full p-3 border rounded-md bg-gray-50 min-h-[100px] text-sm" 
+                  className="w-full p-3 border rounded-md bg-background min-h-[100px] text-sm" 
                   value={whatsappMessage} 
                   readOnly 
                 />
@@ -370,7 +370,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-500" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{kpis.total}</p>
                 <p className="text-sm text-muted-foreground">Total</p>
@@ -382,7 +382,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-blue-500" />
+              <Clock className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{kpis.recebidos}</p>
                 <p className="text-sm text-muted-foreground">Recebidos</p>
@@ -394,7 +394,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-orange-500" />
+              <AlertTriangle className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{kpis.em_validacao}</p>
                 <p className="text-sm text-muted-foreground">Em Validação</p>
@@ -406,7 +406,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-8 w-8 text-green-500" />
+              <CheckCircle2 className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{kpis.concluidos}</p>
                 <p className="text-sm text-muted-foreground">Concluídos</p>
@@ -418,7 +418,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <XCircle className="h-8 w-8 text-red-500" />
+              <XCircle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{kpis.recusados}</p>
                 <p className="text-sm text-muted-foreground">Recusados</p>
@@ -430,7 +430,7 @@ export const RequestsNewDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-purple-500" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{kpis.tickets}</p>
                 <p className="text-sm text-muted-foreground">Tickets</p>
@@ -448,7 +448,7 @@ export const RequestsNewDashboard = () => {
         <CardContent>
           {requests.length === 0 ? (
             <div className="text-center py-12">
-              <FileText className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <FileText className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-lg font-medium mb-2">Nenhuma solicitação por aqui</h3>
               <p className="text-muted-foreground">
                 As solicitações aparecerão automaticamente assim que forem enviadas pelos colaboradores.
@@ -469,7 +469,7 @@ export const RequestsNewDashboard = () => {
                 </thead>
                 <tbody>
                   {requests.map((request) => (
-                    <tr key={request.id} className="border-b hover:bg-gray-50">
+                    <tr key={request.id} className="border-b hover:bg-background">
                       <td className="py-3 px-4">
                         <span className="font-mono text-sm font-medium">
                           {request.numero_protocolo}
@@ -581,7 +581,7 @@ export const RequestsNewDashboard = () => {
                {selectedRequest.dados_preenchidos && (
                  <div>
                    <label className="text-sm font-medium text-muted-foreground">Dados Preenchidos</label>
-                   <div className="mt-2 p-3 bg-gray-50 rounded-md">
+                   <div className="mt-2 p-3 bg-background rounded-md">
                      <pre className="text-sm whitespace-pre-wrap">
                        {JSON.stringify(selectedRequest.dados_preenchidos, null, 2)}
                      </pre>

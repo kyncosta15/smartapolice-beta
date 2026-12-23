@@ -157,9 +157,9 @@ export default function DocumentUpload({
   const getStatusIcon = (status: DocumentFile['status']) => {
     switch (status) {
       case 'success':
-        return <CheckCircle2 className="h-4 w-4 text-green-500" />;
+        return <CheckCircle2 className="h-4 w-4 text-ok" />;
       case 'error':
-        return <AlertCircle className="h-4 w-4 text-red-500" />;
+        return <AlertCircle className="h-4 w-4 text-bad" />;
       case 'uploading':
         return <div className="animate-spin rounded-full h-4 w-4 border-2 border-primary border-t-transparent" />;
       default:
@@ -170,13 +170,13 @@ export default function DocumentUpload({
   const getStatusColor = (status: DocumentFile['status']) => {
     switch (status) {
       case 'success':
-        return 'bg-green-50 border-green-200';
+        return 'bg-ok-bg border-ok/30';
       case 'error':
-        return 'bg-red-50 border-red-200';
+        return 'bg-bad-bg border-bad/30';
       case 'uploading':
-        return 'bg-blue-50 border-blue-200';
+        return 'bg-soft border-primary/30';
       default:
-        return 'bg-gray-50 border-gray-200';
+        return 'bg-background border-border';
     }
   };
 
@@ -256,7 +256,7 @@ export default function DocumentUpload({
                       
                       {file.status === 'uploading' && (
                         <div className="mt-2">
-                          <div className="bg-gray-200 rounded-full h-1">
+                          <div className="bg-secondary rounded-full h-1">
                             <div 
                               className="bg-primary h-1 rounded-full transition-all duration-300"
                               style={{ width: `${file.progress}%` }}
@@ -266,7 +266,7 @@ export default function DocumentUpload({
                       )}
                       
                       {file.status === 'error' && file.error && (
-                        <p className="text-xs text-red-600 mt-1">{file.error}</p>
+                        <p className="text-xs text-bad mt-1">{file.error}</p>
                       )}
                     </div>
                   </div>
@@ -275,7 +275,7 @@ export default function DocumentUpload({
                     variant="ghost"
                     size="sm"
                     onClick={() => removeFile(file.id)}
-                    className="h-8 w-8 p-0 hover:bg-red-100 hover:text-red-600"
+                    className="h-8 w-8 p-0 hover:bg-bad-bg hover:text-bad"
                     disabled={file.status === 'uploading'}
                   >
                     <X className="h-4 w-4" />

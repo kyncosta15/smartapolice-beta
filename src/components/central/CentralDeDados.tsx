@@ -704,9 +704,9 @@ export default function CentralDeDados() {
         <TabsContent value="bi" className="space-y-4">
           {/* Produtores Card */}
           <Card className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200">
-            <CardHeader className="bg-gradient-to-r from-blue-500/5 to-transparent">
+            <CardHeader className="bg-primary">
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-blue-500" />
+                <Users className="h-5 w-5 text-primary" />
                 Buscar Produtores
               </CardTitle>
               <CardDescription>
@@ -795,7 +795,7 @@ export default function CentralDeDados() {
           <Card className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200">
             <CardHeader className="bg-gradient-to-r from-green-500/5 to-transparent">
               <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-green-500" />
+                <FileText className="h-5 w-5 text-ok" />
                 Ramos de Seguro
               </CardTitle>
               <CardDescription>
@@ -851,9 +851,9 @@ export default function CentralDeDados() {
 
           {/* Dashboards e Gráficos */}
           <Card className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200">
-            <CardHeader className="bg-gradient-to-r from-purple-500/5 to-transparent">
+            <CardHeader className="bg-primary">
               <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="h-5 w-5 text-purple-500" />
+                <BarChart3 className="h-5 w-5 text-primary" />
                 Indicadores BI
               </CardTitle>
               <CardDescription>
@@ -923,7 +923,7 @@ export default function CentralDeDados() {
           <Card className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200">
             <CardHeader className="bg-gradient-to-r from-orange-500/5 to-transparent">
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-orange-500" />
+                <Users className="h-5 w-5 text-warn" />
                 InCorp - Dados Corporativos
               </CardTitle>
               <CardDescription>
@@ -993,9 +993,9 @@ export default function CentralDeDados() {
 
           {/* Dashboards e Gráficos */}
           <Card className="border-border/50 shadow-sm">
-            <CardHeader className="bg-gradient-to-r from-cyan-500/5 to-transparent">
+            <CardHeader className="bg-primary">
               <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="h-5 w-5 text-cyan-500" />
+                <BarChart3 className="h-5 w-5 text-primary" />
                 Dashboards e Gráficos
               </CardTitle>
               <CardDescription>

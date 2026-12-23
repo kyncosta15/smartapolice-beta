@@ -398,11 +398,11 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
   };
 
   const summaryCards = [
-    { label: 'Total de Tickets', value: filteredClaims.length, icon: Activity, color: 'text-blue-600' },
-    { label: 'Pendentes', value: stats.sinistros.abertos, icon: Clock, color: 'text-orange-500' },
-    { label: 'Indenizados', value: stats.sinistros.indenizados, icon: CheckCircle, color: 'text-emerald-600' },
-    { label: 'Negados', value: stats.sinistros.negados, icon: XCircle, color: 'text-red-600' },
-    { label: 'Assistência Funeral', value: funeralStats.total, icon: HeartHandshake, color: 'text-purple-600' },
+    { label: 'Total de Tickets', value: filteredClaims.length, icon: Activity, color: 'text-primary' },
+    { label: 'Pendentes', value: stats.sinistros.abertos, icon: Clock, color: 'text-warn' },
+    { label: 'Indenizados', value: stats.sinistros.indenizados, icon: CheckCircle, color: 'text-ok' },
+    { label: 'Negados', value: stats.sinistros.negados, icon: XCircle, color: 'text-bad' },
+    { label: 'Assistência Funeral', value: funeralStats.total, icon: HeartHandshake, color: 'text-primary' },
   ];
 
   return (
@@ -482,9 +482,9 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
       {/* Valores */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
-          { label: 'Valor avisado', value: totals.avisado, color: 'text-blue-600' },
-          { label: 'Valor indenizado (pago)', value: totals.pago, color: 'text-emerald-600' },
-          { label: 'Pendente de pagamento', value: totals.pendente, color: 'text-amber-600' },
+          { label: 'Valor avisado', value: totals.avisado, color: 'text-primary' },
+          { label: 'Valor indenizado (pago)', value: totals.pago, color: 'text-ok' },
+          { label: 'Pendente de pagamento', value: totals.pendente, color: 'text-warn' },
         ].map((item) => (
           <Card key={item.label}>
             <CardContent className="p-4">
@@ -635,7 +635,7 @@ export function SinistrosRelatorios(_props: SinistrosRelatoriosProps) {
                     <td className="px-4 py-2">{r.beneficiario}</td>
                     <td className="px-4 py-2">
                       {r.origem === 'Assistência Funeral' ? (
-                        <Badge variant="outline" className="border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300">
+                        <Badge variant="outline" className="border-border bg-soft text-primary">
                           Assistência Funeral
                         </Badge>
                       ) : (

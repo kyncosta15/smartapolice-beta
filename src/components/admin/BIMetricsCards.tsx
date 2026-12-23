@@ -56,7 +56,7 @@ export function BIMetricsCards({ metrics, loading, year }: BIMetricsCardsProps) 
       value: metrics.faturas,
       change: 0,
       color: 'bg-[#E5E7EB]',
-      textColor: 'text-gray-800'
+      textColor: 'text-foreground'
     },
     {
       title: 'ENDOSSOS',

@@ -136,7 +136,7 @@ export function GestaoFrotas() {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
-          <AlertTriangle className="mx-auto h-12 w-12 text-red-500 mb-4" />
+          <AlertTriangle className="mx-auto h-12 w-12 text-bad mb-4" />
           <h3 className="text-lg font-semibold text-foreground mb-2">
             Erro ao carregar dados
           </h3>

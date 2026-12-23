@@ -108,25 +108,25 @@ export function FleetRequestDetailsModal({
 
         <div className="space-y-6">
           {/* Header com status e prioridade */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-gray-50 rounded-lg">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-background rounded-lg">
             <div className="flex items-center gap-4">
               <div>
-                <div className="text-sm text-gray-500">Status</div>
+                <div className="text-sm text-muted-foreground">Status</div>
                 {getStatusBadge(request.status)}
               </div>
               <Separator orientation="vertical" className="h-8" />
               <div>
-                <div className="text-sm text-gray-500">Prioridade</div>
+                <div className="text-sm text-muted-foreground">Prioridade</div>
                 {getPrioridadeBadge(request.prioridade)}
               </div>
               <Separator orientation="vertical" className="h-8" />
               <div>
-                <div className="text-sm text-gray-500">Tipo</div>
+                <div className="text-sm text-muted-foreground">Tipo</div>
                 <div className="font-medium">{getTipoLabel(request.tipo)}</div>
               </div>
             </div>
             <div className="text-right">
-              <div className="text-sm text-gray-500">Criado em</div>
+              <div className="text-sm text-muted-foreground">Criado em</div>
               <div className="flex items-center gap-1 text-sm">
                 <Calendar className="h-3 w-3" />
                 {format(new Date(request.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
@@ -145,21 +145,21 @@ export function FleetRequestDetailsModal({
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <div className="text-sm text-gray-500">Placa</div>
+                  <div className="text-sm text-muted-foreground">Placa</div>
                   <div className="font-mono font-medium">
-                    {request.placa || <span className="text-gray-400">N/A</span>}
+                    {request.placa || <span className="text-muted-foreground">N/A</span>}
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500">Chassi</div>
+                  <div className="text-sm text-muted-foreground">Chassi</div>
                   <div className="font-mono text-sm">
-                    {request.chassi || <span className="text-gray-400">N/A</span>}
+                    {request.chassi || <span className="text-muted-foreground">N/A</span>}
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500">Renavam</div>
+                  <div className="text-sm text-muted-foreground">Renavam</div>
                   <div className="font-mono">
-                    {request.renavam || <span className="text-gray-400">N/A</span>}
+                    {request.renavam || <span className="text-muted-foreground">N/A</span>}
                   </div>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export function FleetRequestDetailsModal({
               <CardTitle className="text-lg">Motivo/Justificativa</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="bg-gray-50 p-4 rounded-lg">
+              <div className="bg-background p-4 rounded-lg">
                 <p className="text-sm leading-relaxed">
                   {request.payload?.motivo || 'Não informado'}
                 </p>
@@ -192,27 +192,27 @@ export function FleetRequestDetailsModal({
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <div className="text-sm text-gray-500">Seguradora</div>
+                    <div className="text-sm text-muted-foreground">Seguradora</div>
                     <div className="font-medium">{request.payload.seguro.seguradora || 'N/A'}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Número da Apólice</div>
+                    <div className="text-sm text-muted-foreground">Número da Apólice</div>
                     <div className="font-mono">{request.payload.seguro.numero_apolice || 'N/A'}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Início da Vigência</div>
+                    <div className="text-sm text-muted-foreground">Início da Vigência</div>
                     <div>{request.payload.seguro.vigencia_inicio ? 
                       format(new Date(request.payload.seguro.vigencia_inicio), 'dd/MM/yyyy', { locale: ptBR }) : 'N/A'}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Fim da Vigência</div>
+                    <div className="text-sm text-muted-foreground">Fim da Vigência</div>
                     <div>{request.payload.seguro.vigencia_fim ? 
                       format(new Date(request.payload.seguro.vigencia_fim), 'dd/MM/yyyy', { locale: ptBR }) : 'N/A'}</div>
                   </div>
                   {request.payload.seguro.cobertura && (
                     <div className="md:col-span-2">
-                      <div className="text-sm text-gray-500">Cobertura</div>
-                      <div className="text-sm bg-gray-50 p-3 rounded-lg">
+                      <div className="text-sm text-muted-foreground">Cobertura</div>
+                      <div className="text-sm bg-background p-3 rounded-lg">
                         {request.payload.seguro.cobertura}
                       </div>
                     </div>
@@ -234,11 +234,11 @@ export function FleetRequestDetailsModal({
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <div className="text-sm text-gray-500">Nome</div>
+                    <div className="text-sm text-muted-foreground">Nome</div>
                     <div className="font-medium">{request.payload.responsavel.nome || 'N/A'}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Telefone</div>
+                    <div className="text-sm text-muted-foreground">Telefone</div>
                     <div className="flex items-center gap-1">
                       <Phone className="h-3 w-3" />
                       {request.payload.responsavel.telefone || 'N/A'}
@@ -246,7 +246,7 @@ export function FleetRequestDetailsModal({
                   </div>
                   {request.payload.responsavel.email && (
                     <div className="md:col-span-2">
-                      <div className="text-sm text-gray-500">E-mail</div>
+                      <div className="text-sm text-muted-foreground">E-mail</div>
                       <div className="flex items-center gap-1">
                         <Mail className="h-3 w-3" />
                         {request.payload.responsavel.email}
@@ -283,12 +283,12 @@ export function FleetRequestDetailsModal({
                   <div className="space-y-3">
                     {/* Documentos da Fleet Request Documents Table */}
                     {documents.map((doc) => (
-                      <div key={doc.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div key={doc.id} className="flex items-center justify-between p-3 bg-background rounded-lg">
                         <div className="flex items-center gap-3 flex-1">
-                          <FileText className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                          <FileText className="h-5 w-5 text-primary flex-shrink-0" />
                           <div className="min-w-0 flex-1">
                             <div className="text-sm font-medium truncate">{doc.file_name}</div>
-                            <div className="flex items-center gap-3 text-xs text-gray-500">
+                            <div className="flex items-center gap-3 text-xs text-muted-foreground">
                               {doc.file_size && (
                                 <span>{formatFileSize(doc.file_size)}</span>
                               )}
@@ -322,8 +322,8 @@ export function FleetRequestDetailsModal({
 
                   </div>
                 ) : (
-                  <div className="text-center py-6 text-gray-500">
-                    <FileText className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+                  <div className="text-center py-6 text-muted-foreground">
+                    <FileText className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                     <p className="text-sm">Nenhum documento anexado</p>
                   </div>
                 )}
@@ -342,10 +342,10 @@ export function FleetRequestDetailsModal({
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
                   <div className="flex-1">
                     <div className="text-sm font-medium">Solicitação criada</div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       {format(new Date(request.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                     </div>
                   </div>
@@ -357,7 +357,7 @@ export function FleetRequestDetailsModal({
                   }`}></div>
                   <div className="flex-1">
                     <div className="text-sm font-medium">Status atual: {getTipoLabel(request.status)}</div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       Atualizado em {format(new Date(request.updated_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                     </div>
                   </div>

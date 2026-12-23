@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Search, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -143,11 +144,11 @@ export function GlobalSearch({ onNavigateSection }: GlobalSearchProps) {
         type="button"
         variant="outline"
         onClick={() => setOpen(true)}
-        className="hidden md:flex h-10 items-center gap-2 px-3 rounded-xl border-border text-muted-foreground hover:bg-accent w-64 justify-between"
+        className="hidden md:flex h-[38px] items-center gap-2 px-3 rounded-[10px] border-border bg-card font-normal text-muted-foreground hover:bg-secondary w-[280px] max-w-full justify-between"
         aria-label="Abrir busca global (Ctrl+K)"
       >
         <span className="inline-flex items-center gap-2 text-sm">
-          <Search className="size-4" />
+          <BrandIcon name="search" className="size-[18px]" />
           Buscar...
         </span>
         <kbd className="hidden lg:inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
@@ -160,10 +161,10 @@ export function GlobalSearch({ onNavigateSection }: GlobalSearchProps) {
         variant="outline"
         size="icon"
         onClick={() => setOpen(true)}
-        className="md:hidden h-10 w-10 rounded-xl border-border hover:bg-accent"
+        className="md:hidden h-[38px] w-[38px] rounded-[10px] border-border bg-card hover:bg-secondary"
         aria-label="Abrir busca global"
       >
-        <Search className="size-4 text-muted-foreground" />
+        <BrandIcon name="search" className="size-[18px]" />
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>

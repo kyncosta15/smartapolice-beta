@@ -482,8 +482,8 @@ export default function OperationalDataImportDialog({ open, onOpenChange, onSucc
                     {file.name}
                   </Badge>
                   <Badge variant="secondary">{rows.length} linhas</Badge>
-                  {pendingCount > 0 && <Badge className="bg-blue-100 text-blue-800">{pendingCount} prontos</Badge>}
-                  {okCount > 0 && <Badge className="bg-green-100 text-green-800">{okCount} atualizados</Badge>}
+                  {pendingCount > 0 && <Badge className="bg-soft text-primary">{pendingCount} prontos</Badge>}
+                  {okCount > 0 && <Badge className="bg-ok-bg text-ok">{okCount} atualizados</Badge>}
                   {notFoundCount > 0 && <Badge variant="destructive">{notFoundCount} não encontrados</Badge>}
                 </div>
                 {!importing && (
@@ -518,8 +518,8 @@ export default function OperationalDataImportDialog({ open, onOpenChange, onSucc
                     {rows.map((r) => (
                       <tr key={r.rowIndex} className="border-t hover:bg-muted/30">
                         <td className="px-2 py-1.5">
-                          {r.status === 'updated' && <CheckCircle2 className="h-4 w-4 text-green-600" />}
-                          {r.status === 'not_found' && <AlertTriangle className="h-4 w-4 text-amber-600" />}
+                          {r.status === 'updated' && <CheckCircle2 className="h-4 w-4 text-ok" />}
+                          {r.status === 'not_found' && <AlertTriangle className="h-4 w-4 text-warn" />}
                           {r.status === 'error' && <X className="h-4 w-4 text-destructive" />}
                           {r.status === 'pending' && <span className="h-2 w-2 rounded-full bg-blue-400 inline-block" />}
                         </td>

@@ -201,10 +201,10 @@ export function VehicleDetailsModalNew({
     }
     
     const config = {
-      'vigente': { color: 'bg-green-100 text-green-800', label: 'Vigente' },
-      'vencido': { color: 'bg-red-100 text-red-800', label: 'Vencido' },
-      'vence_30_dias': { color: 'bg-yellow-100 text-yellow-800', label: 'Vence em 30 dias' },
-      'vence_60_dias': { color: 'bg-blue-100 text-blue-800', label: 'Vence em 60 dias' }
+      'vigente': { color: 'bg-ok-bg text-ok', label: 'Vigente' },
+      'vencido': { color: 'bg-bad-bg text-bad', label: 'Vencido' },
+      'vence_30_dias': { color: 'bg-warn-bg text-warn', label: 'Vence em 30 dias' },
+      'vence_60_dias': { color: 'bg-soft text-primary', label: 'Vence em 60 dias' }
     };
     
     const statusConfig = config[status as keyof typeof config];
@@ -317,7 +317,7 @@ export function VehicleDetailsModalNew({
                   <Edit className="h-4 w-4" />
                 </Button>
               ) : (
-                <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200 px-2 md:px-3 py-1 text-xs md:text-sm">
+                <Badge variant="outline" className="bg-warn-bg text-warn border-warn/30 px-2 md:px-3 py-1 text-xs md:text-sm">
                   <Edit className="h-3 w-3 mr-1" />
                   <span className="hidden sm:inline">Editando</span>
                   <span className="sm:hidden">Edit</span>
@@ -690,7 +690,7 @@ export function VehicleDetailsModalNew({
                       <Label htmlFor="preco_fipe" className="text-sm font-medium text-foreground">
                         Valor FIPE
                         {fipeUpdateInfo.updated && (
-                          <span className="text-success dark:text-emerald-400 text-xs ml-2">Atualizado!</span>
+                          <span className="text-success dark:text-ok text-xs ml-2">Atualizado!</span>
                         )}
                       </Label>
                       <Input
@@ -715,7 +715,7 @@ export function VehicleDetailsModalNew({
                       </div>
                       <div>
                         <p className="text-xs md:text-sm text-muted-foreground">Diferença</p>
-                        <p className={`text-sm md:text-lg font-semibold ${formData.preco_fipe > formData.preco_nf ? 'text-success dark:text-emerald-400' : 'text-destructive'}`}>
+                        <p className={`text-sm md:text-lg font-semibold ${formData.preco_fipe > formData.preco_nf ? 'text-success dark:text-ok' : 'text-destructive'}`}>
                           {formatCurrency(Math.abs(formData.preco_fipe - formData.preco_nf))}
                         </p>
                       </div>

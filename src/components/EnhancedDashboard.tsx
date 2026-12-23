@@ -193,7 +193,7 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold text-gray-900 break-words">
+            <DialogTitle className="text-lg font-bold text-foreground break-words">
               {detailInfo.title}
             </DialogTitle>
           </DialogHeader>
@@ -208,23 +208,23 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
               ))}
             </div>
 
-            <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-3 flex items-center">
-                <Brain className="h-4 w-4 mr-2 text-purple-600" />
+            <div className="bg-background p-4 rounded-lg">
+              <h4 className="font-semibold text-foreground mb-3 flex items-center">
+                <Brain className="h-4 w-4 mr-2 text-primary" />
                 Insights e Recomendações
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {detailInfo.insights.map((insight, index) => (
-                  <div key={index} className="flex items-start space-x-2 p-2 bg-white rounded-lg border border-gray-200">
-                    <AlertCircle className="h-3 w-3 text-blue-600 mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-gray-700 break-words">{insight}</p>
+                  <div key={index} className="flex items-start space-x-2 p-2 bg-card rounded-lg border border-border">
+                    <AlertCircle className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-foreground break-words">{insight}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white p-3 rounded-lg border border-gray-200">
-              <h4 className="font-semibold text-gray-800 mb-2 text-sm">Evolução Histórica</h4>
+            <div className="bg-card p-3 rounded-lg border border-border">
+              <h4 className="font-semibold text-foreground mb-2 text-sm">Evolução Histórica</h4>
               <ResponsiveContainer width="100%" height={160}>
                 <LineChart data={[
                   { mes: 'Jan', valor: 12000 },
@@ -253,51 +253,51 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
       {/* Notifications Panel */}
       {/* KPI Cards - Improved responsive layout */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium text-gray-600 truncate">Total de Apólices</CardTitle>
-            <FileText className="h-3 w-3 text-blue-600 flex-shrink-0" />
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Total de Apólices</CardTitle>
+            <FileText className="h-3 w-3 text-primary flex-shrink-0" />
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-lg lg:text-xl font-bold text-gray-900 break-words">{kpiData.totalApolices}</div>
-            <p className="text-xs text-gray-500 mt-1 truncate">Apólices ativas no sistema</p>
+            <div className="text-lg lg:text-xl font-bold text-foreground break-words">{kpiData.totalApolices}</div>
+            <p className="text-xs text-muted-foreground mt-1 truncate">Apólices ativas no sistema</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium text-gray-600 truncate">Custo Mensal</CardTitle>
-            <DollarSign className="h-3 w-3 text-green-600 flex-shrink-0" />
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Custo Mensal</CardTitle>
+            <DollarSign className="h-3 w-3 text-ok flex-shrink-0" />
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-lg lg:text-xl font-bold text-gray-900 break-words">
+            <div className="text-lg lg:text-xl font-bold text-foreground break-words">
               R$ {kpiData.custoMensal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-gray-500 mt-1 truncate">Todas as apólices ativas</p>
+            <p className="text-xs text-muted-foreground mt-1 truncate">Todas as apólices ativas</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium text-gray-600 truncate">Valor Segurado</CardTitle>
-            <Shield className="h-3 w-3 text-purple-600 flex-shrink-0" />
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Valor Segurado</CardTitle>
+            <Shield className="h-3 w-3 text-primary flex-shrink-0" />
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-lg lg:text-xl font-bold text-gray-900 break-words">
+            <div className="text-lg lg:text-xl font-bold text-foreground break-words">
               R$ {kpiData.valorSeguradoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-gray-500 mt-1 truncate">Cobertura total</p>
+            <p className="text-xs text-muted-foreground mt-1 truncate">Cobertura total</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium text-gray-600 truncate">Vencendo</CardTitle>
-            <AlertTriangle className="h-3 w-3 text-orange-600 flex-shrink-0" />
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Vencendo</CardTitle>
+            <AlertTriangle className="h-3 w-3 text-warn flex-shrink-0" />
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-lg lg:text-xl font-bold text-gray-900">{kpiData.apolicesVencendo}</div>
-            <p className="text-xs text-gray-500 mt-1 truncate">Próximos 30 dias</p>
+            <div className="text-lg lg:text-xl font-bold text-foreground">{kpiData.apolicesVencendo}</div>
+            <p className="text-xs text-muted-foreground mt-1 truncate">Próximos 30 dias</p>
           </CardContent>
         </Card>
       </div>
@@ -305,9 +305,9 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
       {/* Charts Section - Optimized layout */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {/* Seguradoras Chart */}
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold text-gray-900 truncate">Distribuição por Seguradora</CardTitle>
+            <CardTitle className="text-base font-semibold text-foreground truncate">Distribuição por Seguradora</CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
             {chartData.seguradoras.length > 0 ? (
@@ -339,7 +339,7 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-64 flex items-center justify-center text-gray-400">
+              <div className="h-64 flex items-center justify-center text-muted-foreground">
                 <div className="text-center">
                   <p className="text-sm">Nenhuma apólice encontrada</p>
                   <p className="text-xs">Faça upload de PDFs para ver os dados</p>
@@ -350,9 +350,9 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
         </Card>
 
         {/* Tipos Chart */}
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold text-gray-900 truncate">Tipos de Seguro</CardTitle>
+            <CardTitle className="text-base font-semibold text-foreground truncate">Tipos de Seguro</CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
             {chartData.tipos.length > 0 ? (
@@ -374,7 +374,7 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-64 flex items-center justify-center text-gray-400">
+              <div className="h-64 flex items-center justify-center text-muted-foreground">
                 <div className="text-center">
                   <p className="text-sm">Nenhuma apólice encontrada</p>
                   <p className="text-xs">Faça upload de PDFs para ver os dados</p>
@@ -386,9 +386,9 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
       </div>
 
       {/* Tendência Mensal - Full width chart */}
-      <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+      <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold text-gray-900 truncate">Tendência de Custos Mensais</CardTitle>
+          <CardTitle className="text-base font-semibold text-foreground truncate">Tendência de Custos Mensais</CardTitle>
         </CardHeader>
         <CardContent className="pt-0">
           <div className="h-72">
@@ -411,26 +411,26 @@ export function EnhancedDashboard({ policies, onNotificationClick }: EnhancedDas
           </div>
           {policies.length === 0 && (
             <div className="text-center mt-4">
-              <p className="text-gray-400 text-sm">Faça upload de PDFs para ver a tendência mensal</p>
+              <p className="text-muted-foreground text-sm">Faça upload de PDFs para ver a tendência mensal</p>
             </div>
           )}
         </CardContent>
       </Card>
 
       {/* Insights AI - Improved layout */}
-      <Card className="bg-white border border-gray-200 shadow-sm">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold text-gray-900 flex items-center">
-            <Brain className="h-4 w-4 mr-2 text-purple-600" />
+          <CardTitle className="text-base font-semibold text-foreground flex items-center">
+            <Brain className="h-4 w-4 mr-2 text-primary" />
             Insights Inteligentes
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-0">
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
             {insights.map((insight, index) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer">
-                <AlertCircle className="h-3 w-3 text-blue-600 mt-0.5 flex-shrink-0" />
-                <p className="text-xs text-blue-800 break-words">{insight}</p>
+              <div key={index} className="flex items-start space-x-3 p-3 bg-soft rounded-lg border border-primary/30 hover:bg-soft transition-colors cursor-pointer">
+                <AlertCircle className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                <p className="text-xs text-primary break-words">{insight}</p>
               </div>
             ))}
           </div>

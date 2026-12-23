@@ -35,8 +35,8 @@ export const InsuranceTypesChart = ({ policies = [] }: InsuranceTypesChartProps)
     <Card className="bg-card border-border">
       <CardHeader className="pb-6">
         <div className="flex items-center space-x-3">
-          <div className="p-2 bg-green-500/10 dark:bg-green-500/20 rounded-lg">
-            <Shield className="h-5 w-5 text-green-600 dark:text-green-400" />
+          <div className="p-2 bg-ok-bg rounded-lg">
+            <Shield className="h-5 w-5 text-ok" />
           </div>
           <div>
             <CardTitle className="text-xl font-semibold text-foreground">
@@ -116,8 +116,8 @@ export const InsuranceTypesChart = ({ policies = [] }: InsuranceTypesChartProps)
         </div>
 
         {hasData && (
-          <div className="mt-4 p-3 bg-blue-500/10 dark:bg-blue-500/20 rounded-lg">
-            <p className="text-sm text-blue-700 dark:text-blue-300">
+          <div className="mt-4 p-3 bg-soft dark:bg-soft rounded-lg">
+            <p className="text-sm text-primary">
               <strong>Nota:</strong> Apólices identificadas como "residencial" são automaticamente categorizadas como "Patrimonial"
             </p>
           </div>

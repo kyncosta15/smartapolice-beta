@@ -32,12 +32,12 @@ export function VehicleDetailsModalV2({ veiculo, open, onOpenChange }: VehicleDe
     
     switch (status) {
       case 'segurado':
-        return <Badge className="bg-green-100 text-green-800 border-green-200 dark:bg-green-950 dark:text-green-200 dark:border-green-800">Segurado</Badge>
+        return <Badge className="bg-ok-bg text-ok border-ok/30 dark:bg-ok-bg dark:text-green-200 dark:border-ok/30">Segurado</Badge>
       case 'sem_seguro':
       case 'nao_segurado':
-        return <Badge className="bg-red-100 text-red-800 border-red-200 dark:bg-red-950 dark:text-red-200 dark:border-red-800">Sem Seguro</Badge>
+        return <Badge className="bg-bad-bg text-bad border-bad/30 dark:bg-bad-bg dark:text-red-200 dark:border-bad/30">Sem Seguro</Badge>
       case 'cotacao':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-950 dark:text-yellow-200 dark:border-yellow-800">Em Cotação</Badge>
+        return <Badge className="bg-warn-bg text-warn border-warn/30 dark:bg-warn-bg dark:text-yellow-200 dark:border-warn/30">Em Cotação</Badge>
       default:
         return <Badge variant="secondary">{status}</Badge>
     }
@@ -47,11 +47,11 @@ export function VehicleDetailsModalV2({ veiculo, open, onOpenChange }: VehicleDe
     if (!categoria) return <Badge variant="outline">Não informado</Badge>
     
     const colors = {
-      carro: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:border-blue-800',
-      moto: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-950 dark:text-green-200 dark:border-green-800',
-      caminhao: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-950 dark:text-orange-200 dark:border-orange-800',
-      Lanchas: 'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950 dark:text-cyan-200 dark:border-cyan-800',
-      outros: 'bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600',
+      carro: 'bg-soft text-primary border-primary/30 dark:bg-soft dark:text-primary dark:border-primary/30',
+      moto: 'bg-ok-bg text-ok border-ok/30 dark:bg-ok-bg dark:text-green-200 dark:border-ok/30',
+      caminhao: 'bg-warn-bg text-warn border-warn/30 dark:bg-warn-bg dark:text-orange-200 dark:border-warn/30',
+      Lanchas: 'bg-soft text-primary border-primary/30 dark:bg-soft dark:text-primary dark:border-primary/30',
+      outros: 'bg-secondary text-foreground border-border dark:bg-card dark:text-gray-200 dark:border-border',
     }
 
     const labels = {
@@ -194,7 +194,7 @@ export function VehicleDetailsModalV2({ veiculo, open, onOpenChange }: VehicleDe
           <CardContent className="space-y-3">
             <div>
               <span className="text-sm font-medium text-muted-foreground">Preço FIPE:</span>
-              <p className="font-medium text-green-600 dark:text-green-400">{formatCurrencyValue(veiculo.preco_fipe)}</p>
+              <p className="font-medium text-ok">{formatCurrencyValue(veiculo.preco_fipe)}</p>
             </div>
             <div>
               <span className="text-sm font-medium text-muted-foreground">Valor NF:</span>
@@ -314,7 +314,7 @@ export function VehicleDetailsModalV2({ veiculo, open, onOpenChange }: VehicleDe
       onOpenChange={onOpenChange}
       title={
         <div className="flex items-center gap-2 text-xl">
-          <Car className="h-6 w-6 text-blue-600" />
+          <Car className="h-6 w-6 text-primary" />
           {veiculo.marca || 'Marca'} {veiculo.modelo || 'Modelo'}
           {veiculo.ano_modelo && (
             <span className="text-muted-foreground">({veiculo.ano_modelo})</span>

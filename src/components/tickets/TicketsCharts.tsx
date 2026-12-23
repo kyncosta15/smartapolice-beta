@@ -42,8 +42,8 @@ export function TicketsCharts() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {Array.from({ length: 3 }).map((_, i) => (
           <Card key={i} className="p-6 animate-pulse">
-            <div className="h-4 bg-slate-200 rounded w-3/4 mb-4"></div>
-            <div className="h-64 bg-slate-200 rounded"></div>
+            <div className="h-4 bg-secondary rounded w-3/4 mb-4"></div>
+            <div className="h-64 bg-secondary rounded"></div>
           </Card>
         ))}
       </div>
@@ -52,14 +52,14 @@ export function TicketsCharts() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+      <h2 className="text-lg font-semibold text-foreground dark:text-white">
         Análise e Relatórios
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Distribuição por Subtipo */}
         <Card className="p-6">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h3 className="text-base font-semibold text-foreground dark:text-white mb-4">
             Distribuição por Tipo
           </h3>
           {chartData.subtipos.length > 0 ? (
@@ -89,7 +89,7 @@ export function TicketsCharts() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-64 flex items-center justify-center text-slate-500">
+            <div className="h-64 flex items-center justify-center text-muted-foreground">
               Nenhum dado disponível
             </div>
           )}
@@ -97,7 +97,7 @@ export function TicketsCharts() {
 
         {/* Tickets por Mês */}
         <Card className="p-6">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h3 className="text-base font-semibold text-foreground dark:text-white mb-4">
             Tickets por Mês
           </h3>
           {chartData.porMes.length > 0 ? (
@@ -125,7 +125,7 @@ export function TicketsCharts() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-64 flex items-center justify-center text-slate-500">
+            <div className="h-64 flex items-center justify-center text-muted-foreground">
               Nenhum dado disponível
             </div>
           )}
@@ -133,7 +133,7 @@ export function TicketsCharts() {
 
         {/* Por Categoria de Veículo */}
         <Card className="p-6">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h3 className="text-base font-semibold text-foreground dark:text-white mb-4">
             Por Categoria de Veículo
           </h3>
           {chartData.porCategoria.length > 0 ? (
@@ -163,7 +163,7 @@ export function TicketsCharts() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-64 flex items-center justify-center text-slate-500">
+            <div className="h-64 flex items-center justify-center text-muted-foreground">
               Nenhum dado disponível
             </div>
           )}

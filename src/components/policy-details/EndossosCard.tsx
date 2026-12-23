@@ -237,7 +237,7 @@ export function EndossosCard({ policyId, onEndossosChange }: EndossosCardProps) 
                                   autoFocus
                                   onClick={(e) => e.stopPropagation()}
                                 />
-                                <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); saveValue(doc.id); }} disabled={savingId === doc.id} className="h-7 w-7 p-0 text-green-600 hover:bg-green-500/10">
+                                <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); saveValue(doc.id); }} disabled={savingId === doc.id} className="h-7 w-7 p-0 text-ok hover:bg-ok-bg">
                                   {savingId === doc.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                                 </Button>
                                 <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); cancelEditing(); }} className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10">

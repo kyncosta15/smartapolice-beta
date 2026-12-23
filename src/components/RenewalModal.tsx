@@ -20,16 +20,16 @@ export function RenewalModal({ policy, onDecision, onClose }: RenewalModalProps)
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <AlertCircle className="h-5 w-5 text-orange-500" />
+            <AlertCircle className="h-5 w-5 text-warn" />
             Renovação de Apólice
           </DialogTitle>
         </DialogHeader>
         
         <div className="space-y-4">
-          <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-            <h3 className="font-semibold text-gray-900">{policy.name}</h3>
-            <p className="text-sm text-gray-600">{renderValueAsString(policy.insurer)}</p>
-            <div className="flex items-center gap-2 mt-2 text-orange-700">
+          <div className="bg-warn-bg p-4 rounded-lg border border-warn/30">
+            <h3 className="font-semibold text-foreground">{policy.name}</h3>
+            <p className="text-sm text-muted-foreground">{renderValueAsString(policy.insurer)}</p>
+            <div className="flex items-center gap-2 mt-2 text-warn">
               <Calendar className="h-4 w-4" />
               <span className="text-sm font-medium">
                 Venceu em: {expirationDate}
@@ -38,14 +38,14 @@ export function RenewalModal({ policy, onDecision, onClose }: RenewalModalProps)
           </div>
 
           <div className="text-center">
-            <p className="text-gray-700 mb-6">
+            <p className="text-foreground mb-6">
               Esta apólice está vencida. O que você deseja fazer?
             </p>
             
             <div className="space-y-3">
               <Button 
                 onClick={() => onDecision("aguardando_emissao")}
-                className="w-full bg-green-600 hover:bg-green-700"
+                className="w-full bg-primary hover:bg-primary-hover"
               >
                 Sim, quero renovar
               </Button>

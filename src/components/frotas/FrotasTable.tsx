@@ -249,12 +249,12 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
     if (!categoria) return null;
     
     const colors = {
-      passeio: 'bg-blue-100 text-blue-800 border-blue-200',
-      utilitario: 'bg-purple-100 text-purple-800 border-purple-200',
-      caminhao: 'bg-orange-100 text-orange-800 border-orange-200',
-      moto: 'bg-green-100 text-green-800 border-green-200',
-      Lanchas: 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      outros: 'bg-gray-100 text-gray-800 border-gray-200',
+      passeio: 'bg-soft text-primary border-primary/30',
+      utilitario: 'bg-soft text-primary border-primary/30',
+      caminhao: 'bg-warn-bg text-warn border-warn/30',
+      moto: 'bg-ok-bg text-ok border-ok/30',
+      Lanchas: 'bg-soft text-primary border-primary/30',
+      outros: 'bg-secondary text-foreground border-border',
     };
 
     const labels = {
@@ -277,9 +277,9 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
     if (!modalidade) return null;
     
     const colors = {
-      financiado: 'bg-blue-100 text-blue-800 border-blue-200',
-      avista: 'bg-green-100 text-green-800 border-green-200',
-      consorcio: 'bg-orange-100 text-orange-800 border-orange-200',
+      financiado: 'bg-soft text-primary border-primary/30',
+      avista: 'bg-ok-bg text-ok border-ok/30',
+      consorcio: 'bg-warn-bg text-warn border-warn/30',
     };
 
     const labels = {
@@ -289,7 +289,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
     };
 
     return (
-      <Badge className={colors[modalidade as keyof typeof colors] || 'bg-gray-100 text-gray-800 border-gray-200'}>
+      <Badge className={colors[modalidade as keyof typeof colors] || 'bg-secondary text-foreground border-border'}>
         {labels[modalidade as keyof typeof labels] || modalidade}
       </Badge>
     );
@@ -301,10 +301,10 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
         <div className="space-y-3">
           {[...Array(5)].map((_, i) => (
             <div key={i} className="animate-pulse flex space-x-3 p-3 border dark:border-border rounded-lg">
-              <div className="rounded-full bg-gray-200 dark:bg-muted h-10 w-10 flex-shrink-0"></div>
+              <div className="rounded-full bg-secondary dark:bg-muted h-10 w-10 flex-shrink-0"></div>
               <div className="flex-1 space-y-2">
-                <div className="h-4 bg-gray-200 dark:bg-muted rounded w-3/4"></div>
-                <div className="h-3 bg-gray-200 dark:bg-muted rounded w-1/2"></div>
+                <div className="h-4 bg-secondary dark:bg-muted rounded w-3/4"></div>
+                <div className="h-3 bg-secondary dark:bg-muted rounded w-1/2"></div>
               </div>
             </div>
           ))}
@@ -324,10 +324,10 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
           <div className="space-y-3">
             {[...Array(5)].map((_, i) => (
               <div key={i} className="animate-pulse flex space-x-3 p-3 border dark:border-border rounded-lg">
-                <div className="rounded-full bg-gray-200 dark:bg-muted h-10 w-10 flex-shrink-0"></div>
+                <div className="rounded-full bg-secondary dark:bg-muted h-10 w-10 flex-shrink-0"></div>
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 bg-gray-200 dark:bg-muted rounded w-3/4"></div>
-                  <div className="h-3 bg-gray-200 dark:bg-muted rounded w-1/2"></div>
+                  <div className="h-4 bg-secondary dark:bg-muted rounded w-3/4"></div>
+                  <div className="h-3 bg-secondary dark:bg-muted rounded w-1/2"></div>
                 </div>
               </div>
             ))}
@@ -340,11 +340,11 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
   if (veiculos.length === 0 && !loading) {
     const emptyContent = (
       <div className="text-center py-8 sm:py-12">
-        <Car className="mx-auto h-12 w-12 text-gray-400 dark:text-muted-foreground mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-2">
+        <Car className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+        <h3 className="text-lg font-semibold text-foreground mb-2">
           Nenhum veículo encontrado
         </h3>
-        <p className="text-gray-500 dark:text-muted-foreground mb-4 text-sm sm:text-base break-words">
+        <p className="text-muted-foreground mb-4 text-sm sm:text-base break-words">
           Não há veículos cadastrados ou que correspondam aos filtros aplicados.
         </p>
         <Button onClick={onRefetch} variant="outline" size="sm">
@@ -443,7 +443,7 @@ export function FrotasTable({ veiculos, loading, onRefetch, maxHeight = '60vh', 
                     return (
                       <TableRow 
                         key={veiculo.id} 
-                        className={`hover:bg-muted/50 ${isSelected ? 'bg-blue-50' : ''}`}
+                        className={`hover:bg-muted/50 ${isSelected ? 'bg-soft' : ''}`}
                         ref={(el) => { vehicleRefs.current[veiculo.id] = el; }}
                       >
                         <TableCell className="bg-background">

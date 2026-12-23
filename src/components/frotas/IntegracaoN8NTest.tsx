@@ -156,10 +156,10 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
   };
 
   return (
-    <Card className="border-blue-200 bg-blue-50">
+    <Card className="border-primary/30 bg-soft">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Zap className="w-5 h-5 text-blue-600" />
+          <Zap className="w-5 h-5 text-primary" />
           Integração N8N - Teste Completo
         </CardTitle>
         <CardDescription>
@@ -172,7 +172,7 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
           <Button 
             onClick={testIntegration}
             disabled={isProcessing}
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-primary hover:bg-primary-hover"
           >
             {isProcessing ? (
               <>
@@ -217,57 +217,57 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
         {testResult && (
           <div className={`p-4 rounded-lg border ${
             testResult.success 
-              ? 'border-green-200 bg-green-50' 
-              : 'border-red-200 bg-red-50'
+              ? 'border-ok/30 bg-ok-bg' 
+              : 'border-bad/30 bg-bad-bg'
           }`}>
             <div className="flex items-center gap-2 mb-3">
               {testResult.success ? (
-                <CheckCircle className="w-5 h-5 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-ok" />
               ) : (
-                <AlertCircle className="w-5 h-5 text-red-600" />
+                <AlertCircle className="w-5 h-5 text-bad" />
               )}
               <span className="font-medium">
                 {testResult.success ? 'Integração Funcionando ✅' : 'Problemas na Integração ❌'}
               </span>
             </div>
             
-            <p className="text-sm text-gray-700 mb-4">{testResult.message}</p>
+            <p className="text-sm text-foreground mb-4">{testResult.message}</p>
             
             {/* Métricas do resultado */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div className="text-center p-3 bg-white rounded-lg border">
-                <div className="text-2xl font-bold text-blue-600">
+              <div className="text-center p-3 bg-card rounded-lg border">
+                <div className="text-2xl font-bold text-primary">
                   {testResult.detalhes.total_recebidos}
                 </div>
-                <div className="text-gray-600">Recebidos</div>
+                <div className="text-muted-foreground">Recebidos</div>
               </div>
-              <div className="text-center p-3 bg-white rounded-lg border">
-                <div className="text-2xl font-bold text-green-600">
+              <div className="text-center p-3 bg-card rounded-lg border">
+                <div className="text-2xl font-bold text-ok">
                   {testResult.detalhes.veiculos_inseridos}
                 </div>
-                <div className="text-gray-600">Inseridos</div>
+                <div className="text-muted-foreground">Inseridos</div>
               </div>
-              <div className="text-center p-3 bg-white rounded-lg border">
-                <div className="text-2xl font-bold text-red-600">
+              <div className="text-center p-3 bg-card rounded-lg border">
+                <div className="text-2xl font-bold text-bad">
                   {testResult.detalhes.erros_insercao}
                 </div>
-                <div className="text-gray-600">Erros</div>
+                <div className="text-muted-foreground">Erros</div>
               </div>
-              <div className="text-center p-3 bg-white rounded-lg border">
-                <div className="text-xs font-mono text-gray-600 truncate">
+              <div className="text-center p-3 bg-card rounded-lg border">
+                <div className="text-xs font-mono text-muted-foreground truncate">
                   {testResult.detalhes.empresa_id?.substring(0, 8) || 'N/A'}...
                 </div>
-                <div className="text-gray-600">Empresa</div>
+                <div className="text-muted-foreground">Empresa</div>
               </div>
             </div>
 
             {/* Erros detalhados */}
             {testResult.erros && testResult.erros.length > 0 && (
-              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded">
-                <h5 className="font-medium text-red-800 mb-2">Erros Detalhados:</h5>
-                <div className="text-sm text-red-700 space-y-2">
+              <div className="mt-4 p-3 bg-bad-bg border border-bad/30 rounded">
+                <h5 className="font-medium text-bad mb-2">Erros Detalhados:</h5>
+                <div className="text-sm text-bad space-y-2">
                   {testResult.erros.map((erro, index) => (
-                    <div key={index} className="bg-white p-2 rounded border">
+                    <div key={index} className="bg-card p-2 rounded border">
                       <div><strong>Lote {erro.lote}:</strong> {erro.erro}</div>
                       {erro.veiculos && (
                         <div className="text-xs mt-1">
@@ -284,10 +284,10 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
 
         {/* Informações técnicas */}
         {showDetails && (
-          <div className="bg-gray-50 p-4 rounded-lg space-y-3">
+          <div className="bg-background p-4 rounded-lg space-y-3">
             <div>
               <h5 className="font-medium mb-2">Endpoint da Integração:</h5>
-              <code className="text-xs bg-white p-2 rounded border block break-all">
+              <code className="text-xs bg-card p-2 rounded border block break-all">
                 POST https://jhvbfvqhuemuvwgqpskz.supabase.co/functions/v1/processar-n8n-frotas
               </code>
             </div>
@@ -295,16 +295,16 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
             <div>
               <h5 className="font-medium mb-2">Mapeamento de Campos:</h5>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-                <div className="bg-white p-2 rounded border">
+                <div className="bg-card p-2 rounded border">
                   <code>familia</code> → <code>categoria</code>
                 </div>
-                <div className="bg-white p-2 rounded border">
+                <div className="bg-card p-2 rounded border">
                   <code>ano</code> → <code>ano_modelo</code>
                 </div>
-                <div className="bg-white p-2 rounded border">
+                <div className="bg-card p-2 rounded border">
                   <code>proprietario</code> → <code>proprietario_nome</code>
                 </div>
-                <div className="bg-white p-2 rounded border">
+                <div className="bg-card p-2 rounded border">
                   Status padrão: <code>sem_seguro</code>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
 
             <div>
               <h5 className="font-medium mb-2">Funcionalidades:</h5>
-              <ul className="text-sm text-gray-600 space-y-1">
+              <ul className="text-sm text-muted-foreground space-y-1">
                 <li>✅ Processa dados JSON diretamente do N8N</li>
                 <li>✅ Mapeia automaticamente campos entre sistemas</li>
                 <li>✅ Insere dados em lotes para melhor performance</li>
@@ -326,9 +326,9 @@ export function IntegracaoN8NTest({ onSuccess }: IntegracaoN8NTestProps) {
 
         {/* JSON de teste */}
         {showJsonData && (
-          <div className="bg-gray-900 p-4 rounded-lg">
+          <div className="bg-background p-4 rounded-lg">
             <h5 className="font-medium text-white mb-2">Dados JSON de Teste:</h5>
-            <pre className="text-xs text-green-400 overflow-x-auto">
+            <pre className="text-xs text-ok overflow-x-auto">
               {JSON.stringify(testData, null, 2)}
             </pre>
           </div>

@@ -79,23 +79,23 @@ export function TicketsList({ onDeleteClaim, onDeleteAssistance }: TicketsListPr
   const getStatusColor = (status: TicketStatus) => {
     switch (status) {
       case 'aberto':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+        return 'bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn';
       case 'em_analise':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
+        return 'bg-soft text-primary dark:bg-soft dark:text-primary';
       case 'finalizado':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+        return 'bg-ok-bg text-ok dark:bg-ok-bg dark:text-ok';
       case 'cancelado':
-        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+        return 'bg-bad-bg text-bad dark:bg-bad-bg dark:text-bad';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+        return 'bg-secondary text-foreground dark:bg-background dark:text-muted-foreground';
     }
   };
 
   const getTipoIcon = (tipo: string) => {
     if (tipo === 'sinistro') {
-      return <AlertTriangle className="h-5 w-5 text-red-500" />;
+      return <AlertTriangle className="h-5 w-5 text-bad" />;
     }
-    return <Wrench className="h-5 w-5 text-blue-500" />;
+    return <Wrench className="h-5 w-5 text-primary" />;
   };
 
   const formatCurrency = (value?: number) => {
@@ -463,9 +463,9 @@ export function TicketsList({ onDeleteClaim, onDeleteAssistance }: TicketsListPr
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {selectedTicket?.tipo === 'sinistro' ? (
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+                <AlertTriangle className="h-5 w-5 text-bad" />
               ) : (
-                <Wrench className="h-5 w-5 text-blue-600" />
+                <Wrench className="h-5 w-5 text-primary" />
               )}
               {selectedTicket?.tipo === 'sinistro' ? 'Sinistro' : 'Assistência'} #{selectedTicket?.id?.slice(0, 8)}
             </DialogTitle>

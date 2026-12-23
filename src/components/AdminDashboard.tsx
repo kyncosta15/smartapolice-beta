@@ -68,59 +68,59 @@ export function AdminDashboard({
 
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
+        <Card className="bg-soft border-primary/30">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-blue-700 flex items-center">
+            <CardTitle className="text-sm font-medium text-primary flex items-center">
               <Users className="h-4 w-4 mr-2" />
               Total Usuários
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-900">{allUsers.length}</div>
-            <p className="text-xs text-blue-600 mt-1">Usuários cadastrados</p>
+            <div className="text-2xl font-bold text-primary">{allUsers.length}</div>
+            <p className="text-xs text-primary mt-1">Usuários cadastrados</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
+        <Card className="bg-soft border-ok/30">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-green-700 flex items-center">
+            <CardTitle className="text-sm font-medium text-ok flex items-center">
               <Shield className="h-4 w-4 mr-2" />
               Total Apólices
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-900">{allPolicies.length}</div>
-            <p className="text-xs text-green-600 mt-1">Apólices no sistema</p>
+            <div className="text-2xl font-bold text-ok">{allPolicies.length}</div>
+            <p className="text-xs text-ok mt-1">Apólices no sistema</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-purple-50 to-purple-100 border-purple-200">
+        <Card className="bg-soft border-primary/30">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-purple-700 flex items-center">
+            <CardTitle className="text-sm font-medium text-primary flex items-center">
               <FileText className="h-4 w-4 mr-2" />
               Apólices Ativas
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-900">
+            <div className="text-2xl font-bold text-primary">
               {allPolicies.filter(p => p.status === 'active').length}
             </div>
-            <p className="text-xs text-purple-600 mt-1">Em vigência</p>
+            <p className="text-xs text-primary mt-1">Em vigência</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-orange-50 to-orange-100 border-orange-200">
+        <Card className="bg-soft border-warn/30">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-orange-700 flex items-center">
+            <CardTitle className="text-sm font-medium text-warn flex items-center">
               <TrendingUp className="h-4 w-4 mr-2" />
               Valor Total
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-900">
+            <div className="text-2xl font-bold text-warn">
               R$ {allPolicies.reduce((sum, p) => sum + (p.premium || 0), 0).toLocaleString('pt-BR')}
             </div>
-            <p className="text-xs text-orange-600 mt-1">Prêmios totais</p>
+            <p className="text-xs text-warn mt-1">Prêmios totais</p>
           </CardContent>
         </Card>
       </div>
@@ -169,7 +169,7 @@ export function AdminDashboard({
                       variant="ghost" 
                       size="sm" 
                       onClick={() => handleDeleteUser(user)}
-                      className="text-red-600 hover:text-red-700"
+                      className="text-bad hover:text-bad"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -199,7 +199,7 @@ export function AdminDashboard({
                       <Badge variant={policy.status === 'active' ? 'default' : 'secondary'}>
                         {policy.status === 'active' ? 'Ativa' : 'Inativa'}
                       </Badge>
-                      <span className="text-sm text-gray-500">
+                      <span className="text-sm text-muted-foreground">
                         R$ {policy.premium?.toLocaleString('pt-BR') || '0'}
                       </span>
                     </div>
@@ -215,7 +215,7 @@ export function AdminDashboard({
                       variant="ghost" 
                       size="sm" 
                       onClick={() => handleDeletePolicy(policy)}
-                      className="text-red-600 hover:text-red-700"
+                      className="text-bad hover:text-bad"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

@@ -325,7 +325,7 @@ export default function VehicleAssignmentTab({
       <Card className="p-3 md:p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-base md:text-lg font-semibold flex items-center gap-2">
-            <HardHat className="h-4 w-4 md:h-5 md:w-5 text-amber-600" />
+            <HardHat className="h-4 w-4 md:h-5 md:w-5 text-warn" />
             Responsável & Obra
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -364,14 +364,14 @@ export default function VehicleAssignmentTab({
               </div>
             </div>
             <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-              <MapPin className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+              <MapPin className="h-5 w-5 text-warn mt-0.5 flex-shrink-0" />
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Obra Atual</p>
                 <p className="font-semibold text-foreground">{localWorksite || '-'}</p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-              <Calendar className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+              <Calendar className="h-5 w-5 text-ok mt-0.5 flex-shrink-0" />
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Desde</p>
                 <p className="font-semibold text-foreground">{formatDate(localStartDate || null)}</p>
@@ -394,7 +394,7 @@ export default function VehicleAssignmentTab({
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <HardHat className="h-5 w-5 text-amber-600" />
+              <HardHat className="h-5 w-5 text-warn" />
               Nova Alocação — Responsável & Obra
             </DialogTitle>
           </DialogHeader>
@@ -490,7 +490,7 @@ export default function VehicleAssignmentTab({
                     {/* Timeline dot */}
                     <div className={`absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 ${
                       !record.end_date 
-                        ? 'bg-green-500 border-green-300' 
+                        ? 'bg-green-500 border-ok/30' 
                         : 'bg-muted-foreground/30 border-muted'
                     }`} />
 

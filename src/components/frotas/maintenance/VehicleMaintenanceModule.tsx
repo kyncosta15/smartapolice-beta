@@ -111,7 +111,7 @@ export default function VehicleMaintenanceModule({ vehicleId }: Props) {
             </div>
           )}
           {atencao > 0 && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-medium">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-warn-bg text-warn text-xs font-medium">
               <Clock className="h-3.5 w-3.5" />
               {atencao} atenção
             </div>

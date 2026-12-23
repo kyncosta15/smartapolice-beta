@@ -179,10 +179,10 @@ const ColaboradorFormPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex items-center justify-center">
+      <div className="min-h-screen bg-soft flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardContent className="p-6 text-center">
-            <Clock className="h-12 w-12 mx-auto text-blue-500 mb-4 animate-spin" />
+            <Clock className="h-12 w-12 mx-auto text-primary mb-4 animate-spin" />
             <p className="text-lg">Carregando formulário...</p>
           </CardContent>
         </Card>
@@ -192,10 +192,10 @@ const ColaboradorFormPage = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-orange-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-soft flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="p-6 text-center">
-            <AlertTriangle className="h-12 w-12 mx-auto text-red-500 mb-4" />
+            <AlertTriangle className="h-12 w-12 mx-auto text-bad mb-4" />
             <h2 className="text-xl font-semibold mb-2">Ops! Algo deu errado</h2>
             <p className="text-muted-foreground mb-4">{error}</p>
             <Button onClick={() => navigate('/auth/smartapolice')}>
@@ -217,9 +217,9 @@ const ColaboradorFormPage = () => {
       linkId={linkData?.id} 
       onValidationComplete={handleSecurityValidation}
     >
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+      <div className="min-h-screen bg-soft">
         {/* Header */}
-        <header className="bg-white border-b border-gray-200 p-6">
+        <header className="bg-card border-b border-border p-6">
           <div className="max-w-4xl mx-auto flex items-center gap-3">
             <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
               <Heart className="h-6 w-6 text-white" />
@@ -229,8 +229,8 @@ const ColaboradorFormPage = () => {
               <p className="text-sm text-muted-foreground">Formulário de Colaborador</p>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <Shield className="h-5 w-5 text-green-500" />
-              <span className="text-sm text-green-600 font-medium">Formulário Seguro</span>
+              <Shield className="h-5 w-5 text-ok" />
+              <span className="text-sm text-ok font-medium">Formulário Seguro</span>
             </div>
           </div>
         </header>
@@ -253,12 +253,12 @@ const ColaboradorFormPage = () => {
                 {/* Verificar se foi enviado com sucesso */}
                 {isSubmitted && protocoloGerado ? (
                   <div className="text-center space-y-6">
-                    <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                      <CheckCircle className="h-10 w-10 text-green-600" />
+                    <div className="mx-auto w-16 h-16 bg-ok-bg rounded-full flex items-center justify-center">
+                      <CheckCircle className="h-10 w-10 text-ok" />
                     </div>
                     
                     <div>
-                      <h3 className="text-xl font-semibold text-green-700 mb-2">
+                      <h3 className="text-xl font-semibold text-ok mb-2">
                         Protocolo Gerado!
                       </h3>
                       <p className="text-muted-foreground mb-4">
@@ -266,12 +266,12 @@ const ColaboradorFormPage = () => {
                       </p>
                     </div>
 
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-                      <p className="text-sm font-medium text-green-800 mb-2">
+                    <div className="bg-ok-bg border border-ok/30 rounded-lg p-6">
+                      <p className="text-sm font-medium text-ok mb-2">
                         Seu número de protocolo é:
                       </p>
                       <div className="flex items-center justify-center gap-2">
-                        <span className="text-2xl font-mono font-bold text-green-600">
+                        <span className="text-2xl font-mono font-bold text-ok">
                           {protocoloGerado}
                         </span>
                         <Button 
@@ -287,9 +287,9 @@ const ColaboradorFormPage = () => {
                       </div>
                     </div>
 
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-left">
-                      <h4 className="font-medium text-blue-800 mb-2">O que acontece agora?</h4>
-                      <ul className="text-sm text-blue-700 space-y-1">
+                    <div className="bg-soft border border-primary/30 rounded-lg p-4 text-left">
+                      <h4 className="font-medium text-primary mb-2">O que acontece agora?</h4>
+                      <ul className="text-sm text-primary space-y-1">
                         <li>• Suas informações foram encaminhadas para o RH</li>
                         <li>• Em breve você será contatado com mais informações</li>
                         <li>• Use este protocolo para consultar o status</li>
@@ -418,12 +418,12 @@ const ColaboradorFormPage = () => {
                 )}
 
                 {/* Informações de segurança */}
-                <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+                <div className="mt-6 p-4 bg-background rounded-lg">
                   <div className="flex items-start gap-2">
-                    <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="h-5 w-5 text-ok flex-shrink-0 mt-0.5" />
                     <div className="text-sm">
-                      <p className="font-medium text-gray-900">Suas informações estão seguras</p>
-                      <p className="text-gray-600 mt-1">
+                      <p className="font-medium text-foreground">Suas informações estão seguras</p>
+                      <p className="text-muted-foreground mt-1">
                         Este formulário utiliza conexão criptografada, validação de tokens de segurança
                         e seus dados são tratados com total confidencialidade de acordo com a LGPD.
                       </p>

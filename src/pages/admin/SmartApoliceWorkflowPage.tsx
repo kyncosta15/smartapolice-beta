@@ -100,34 +100,34 @@ function WorkflowNode({ data }: NodeProps) {
 
   const iconColor =
     status === 'running'
-      ? 'text-amber-400'
+      ? 'text-warn'
       : status === 'success'
-      ? 'text-emerald-400'
+      ? 'text-ok'
       : status === 'error'
-      ? 'text-red-400'
-      : 'text-zinc-400';
+      ? 'text-bad'
+      : 'text-muted-foreground';
 
   return (
     <div className="flex flex-col items-center gap-2">
       <Handle type="target" position={Position.Left} className="!bg-zinc-600 !border-0" />
       <div
-        className={`relative h-16 w-16 rounded-2xl bg-zinc-900 ring-2 ${ringColor} flex items-center justify-center transition-all`}
+        className={`relative h-16 w-16 rounded-2xl bg-background ring-2 ${ringColor} flex items-center justify-center transition-all`}
       >
         <Icon className={`h-7 w-7 ${iconColor}`} />
         {status === 'running' && (
-          <Loader2 className="absolute -top-1 -right-1 h-4 w-4 text-amber-400 animate-spin" />
+          <Loader2 className="absolute -top-1 -right-1 h-4 w-4 text-warn animate-spin" />
         )}
         {status === 'success' && (
-          <CheckCircle2 className="absolute -top-1 -right-1 h-4 w-4 text-emerald-500 bg-zinc-950 rounded-full" />
+          <CheckCircle2 className="absolute -top-1 -right-1 h-4 w-4 text-ok bg-background rounded-full" />
         )}
         {status === 'error' && (
-          <XCircle className="absolute -top-1 -right-1 h-4 w-4 text-red-500 bg-zinc-950 rounded-full" />
+          <XCircle className="absolute -top-1 -right-1 h-4 w-4 text-bad bg-background rounded-full" />
         )}
       </div>
       <div className="text-center">
         <div className="text-xs font-medium text-zinc-200 max-w-[120px]">{data.label as string}</div>
         {ms !== undefined && (
-          <div className="text-[10px] text-zinc-500">{ms}ms</div>
+          <div className="text-[10px] text-muted-foreground">{ms}ms</div>
         )}
       </div>
       <Handle type="source" position={Position.Right} className="!bg-zinc-600 !border-0" />
@@ -395,14 +395,14 @@ export default function SmartApoliceWorkflowPage() {
           </div>
         </div>
 
-        <Card className="bg-zinc-950 border-zinc-800 overflow-hidden">
-          <div className="px-4 py-2 border-b border-zinc-800 flex items-center justify-between">
+        <Card className="bg-background border-border overflow-hidden">
+          <div className="px-4 py-2 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="h-2 w-2 rounded-full bg-amber-400" />
               <span className="text-sm font-medium text-zinc-200">SmartApolice - PDF (Apolices)</span>
             </div>
             {result && (
-              <Badge variant="outline" className="border-emerald-700 text-emerald-400">
+              <Badge variant="outline" className="border-ok/30 text-ok">
                 {result.total_ms}ms total
               </Badge>
             )}
@@ -422,7 +422,7 @@ export default function SmartApoliceWorkflowPage() {
               onNodeClick={(_, node) => setSelectedStep(node.id as StepKey)}
             >
               <Background color="#27272a" gap={20} />
-              <Controls showInteractive={false} className="!bg-zinc-900 !border-zinc-700" />
+              <Controls showInteractive={false} className="!bg-background !border-border" />
             </ReactFlow>
           </div>
         </Card>

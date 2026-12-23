@@ -1,4 +1,5 @@
 import { Bell, Calendar, ArrowRight } from 'lucide-react';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useGlobalNotifications } from '@/hooks/useGlobalNotifications';
@@ -28,10 +29,10 @@ export function NotificationsBell({ onNavigateSection }: NotificationsBellProps)
         <Button
           variant="outline"
           size="icon"
-          className="relative h-10 w-10 rounded-xl border-border hover:bg-accent"
+          className="relative h-[38px] w-[38px] rounded-[10px] border-border bg-card hover:bg-secondary"
           aria-label={`Notificações${total > 0 ? ` (${total} novas)` : ''}`}
         >
-          <Bell className="h-5 w-5 text-muted-foreground" />
+          <BrandIcon name="notification" className="size-[19px]" />
           {total > 0 && (
             <span
               className={cn(
@@ -85,7 +86,7 @@ export function NotificationsBell({ onNavigateSection }: NotificationsBellProps)
                     className="w-full text-left px-4 py-3 hover:bg-accent transition-colors focus-visible:outline-none focus-visible:bg-accent"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 inline-flex size-7 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 shrink-0">
+                      <span className="mt-0.5 inline-flex size-7 items-center justify-center rounded-full bg-warn-bg text-warn dark:bg-warn-bg dark:text-warn shrink-0">
                         <Calendar className="size-3.5" />
                       </span>
                       <div className="min-w-0 flex-1">

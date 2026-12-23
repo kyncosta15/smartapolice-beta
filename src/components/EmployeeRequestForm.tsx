@@ -164,12 +164,12 @@ export const EmployeeRequestForm: React.FC<EmployeeRequestFormProps> = ({
           <DialogTitle className="flex items-center gap-2">
             {type === 'add' ? (
               <>
-                <UserPlus className="h-5 w-5 text-green-600" />
+                <UserPlus className="h-5 w-5 text-ok" />
                 Solicitar Inclusão de Colaborador
               </>
             ) : (
               <>
-                <UserMinus className="h-5 w-5 text-red-600" />
+                <UserMinus className="h-5 w-5 text-bad" />
                 Solicitar Exclusão de Colaborador
               </>
             )}
@@ -331,9 +331,9 @@ export const EmployeeRequestForm: React.FC<EmployeeRequestFormProps> = ({
           ) : (
             // Formulário de Exclusão
             <>
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                <h3 className="font-medium text-red-800 mb-2">Colaborador Selecionado:</h3>
-                <p className="text-sm text-red-700">
+              <div className="bg-bad-bg border border-bad/30 rounded-lg p-4">
+                <h3 className="font-medium text-bad mb-2">Colaborador Selecionado:</h3>
+                <p className="text-sm text-bad">
                   <strong>Nome:</strong> {selectedEmployee?.nome} <br />
                   <strong>CPF:</strong> {selectedEmployee?.cpf}
                 </p>
@@ -401,7 +401,7 @@ export const EmployeeRequestForm: React.FC<EmployeeRequestFormProps> = ({
             <Button
               type="submit"
               disabled={isLoading}
-              className={type === 'add' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}
+              className={type === 'add' ? 'bg-primary hover:bg-primary-hover' : 'bg-destructive hover:bg-destructive/90'}
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">

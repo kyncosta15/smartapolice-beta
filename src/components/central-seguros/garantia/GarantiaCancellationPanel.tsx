@@ -347,7 +347,7 @@ export function GarantiaCancellationPanel() {
 
           {/* ─── All Process Tab */}
           <TabsContent value="allProcess" className="space-y-4">
-            <div className="flex items-center gap-2 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs text-amber-700 dark:text-amber-400">
+            <div className="flex items-center gap-2 p-3 bg-warn-bg border border-border rounded-lg text-xs text-warn">
               <AlertTriangle className="size-4 flex-shrink-0" />
               <span>Esta ação cancela todos os endossos da apólice de uma vez. Use com cuidado.</span>
             </div>

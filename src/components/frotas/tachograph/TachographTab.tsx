@@ -36,8 +36,8 @@ export default function TachographTab({ vehicleId }: Props) {
   const revisionStatus = getMaintenanceStatus('REVISAO');
 
   const statusConfig = {
-    OK: { color: 'bg-green-100 text-green-800 border-green-300', icon: CheckCircle2, label: 'Em dia' },
-    ATENCAO: { color: 'bg-amber-100 text-amber-800 border-amber-300', icon: Clock, label: 'Atenção' },
+    OK: { color: 'bg-ok-bg text-ok border-ok/30', icon: CheckCircle2, label: 'Em dia' },
+    ATENCAO: { color: 'bg-warn-bg text-warn border-warn/30', icon: Clock, label: 'Atenção' },
     VENCIDO: { color: 'bg-destructive/10 text-destructive border-destructive/30', icon: AlertTriangle, label: 'Vencido' },
   };
 
@@ -216,7 +216,7 @@ export default function TachographTab({ vehicleId }: Props) {
                       )}
                     </div>
                     {rec.summary && <p className="text-sm text-foreground">{rec.summary}</p>}
-                    {rec.incidents && <p className="text-xs text-amber-600 mt-1">⚠ {rec.incidents}</p>}
+                    {rec.incidents && <p className="text-xs text-warn mt-1">⚠ {rec.incidents}</p>}
                     {rec.notes && <p className="text-xs text-muted-foreground mt-1">{rec.notes}</p>}
                   </div>
                   <div className="flex gap-1 ml-2 shrink-0">
@@ -278,9 +278,9 @@ export default function TachographTab({ vehicleId }: Props) {
 
           {/* Status da revisão */}
           <Card className={`p-4 border ${
-            revisionStatus.status === 'OK' ? 'bg-green-50 border-green-200' :
-            revisionStatus.status === 'ATENCAO' ? 'bg-amber-50 border-amber-200' :
-            revisionStatus.status === 'VENCIDO' ? 'bg-red-50 border-red-200' : ''
+            revisionStatus.status === 'OK' ? 'bg-ok-bg border-ok/30' :
+            revisionStatus.status === 'ATENCAO' ? 'bg-warn-bg border-warn/30' :
+            revisionStatus.status === 'VENCIDO' ? 'bg-bad-bg border-bad/30' : ''
           }`}>
             <p className="text-xs text-muted-foreground mb-1">Próxima Revisão</p>
             {revisionStatus.nextDueKm ? (
@@ -289,7 +289,7 @@ export default function TachographTab({ vehicleId }: Props) {
                 {revisionStatus.remainingKm != null && (
                   <p className={`text-xs mt-0.5 font-medium ${
                     revisionStatus.remainingKm <= 0 ? 'text-destructive' :
-                    revisionStatus.status === 'ATENCAO' ? 'text-amber-600' : 'text-green-600'
+                    revisionStatus.status === 'ATENCAO' ? 'text-warn' : 'text-ok'
                   }`}>
                     {revisionStatus.remainingKm > 0
                       ? `Faltam ${revisionStatus.remainingKm.toLocaleString('pt-BR')} km`

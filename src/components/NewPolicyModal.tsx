@@ -67,7 +67,7 @@ export function NewPolicyModal({ isOpen, onClose, policy }: NewPolicyModalProps)
 
   // Cor da faixa de status (3px no topo)
   const statusBarClass = isExpired
-    ? 'bg-red-500'
+    ? 'bg-destructive'
     : isExpiring
     ? 'bg-amber-500'
     : 'bg-green-500';
@@ -87,12 +87,12 @@ export function NewPolicyModal({ isOpen, onClose, policy }: NewPolicyModalProps)
                 Não Renovada
               </span>
             ) : isExpiring ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warn-bg text-warn text-[11px] font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                 Vencendo
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ok-bg text-ok text-[11px] font-semibold">
                 <CheckCircle2 className="h-3 w-3" />
                 Vigente
               </span>
@@ -123,18 +123,18 @@ export function NewPolicyModal({ isOpen, onClose, policy }: NewPolicyModalProps)
               className={`flex items-center gap-3 p-3.5 rounded-lg border ${
                 isExpired
                   ? 'bg-destructive/10 border-destructive/30'
-                  : 'bg-amber-500/10 border-amber-500/30'
+                  : 'bg-warn-bg border-border'
               }`}
             >
               <div
                 className={`shrink-0 flex items-center justify-center w-9 h-9 rounded-md ${
-                  isExpired ? 'bg-destructive/20 text-destructive' : 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
+                  isExpired ? 'bg-destructive/20 text-destructive' : 'bg-warn-bg text-warn'
                 }`}
               >
                 <AlertTriangle className="h-4 w-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className={`text-sm font-semibold ${isExpired ? 'text-destructive' : 'text-amber-700 dark:text-amber-300'}`}>
+                <p className={`text-sm font-semibold ${isExpired ? 'text-destructive' : 'text-warn'}`}>
                   {isExpired
                     ? `Apólice vencida há ${daysAbs} ${daysAbs === 1 ? 'dia' : 'dias'}`
                     : `Vence em ${daysAbs} ${daysAbs === 1 ? 'dia' : 'dias'}`}
@@ -209,7 +209,7 @@ export function NewPolicyModal({ isOpen, onClose, policy }: NewPolicyModalProps)
               icon={Calendar}
               label="Vencimento"
               value={dueDateFmt}
-              valueClassName={isExpired ? 'text-destructive' : isExpiring ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}
+              valueClassName={isExpired ? 'text-destructive' : isExpiring ? 'text-warn' : 'text-foreground'}
               labelClassName={isExpired ? 'text-destructive' : undefined}
             />
           </div>
@@ -227,7 +227,7 @@ export function NewPolicyModal({ isOpen, onClose, policy }: NewPolicyModalProps)
             <div className="flex items-center justify-between mt-2 text-xs">
               <span className="text-muted-foreground tabular-nums">{insertDateFmt}</span>
               <span className={`flex items-center gap-1 font-medium ${
-                isExpired ? 'text-destructive' : isExpiring ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
+                isExpired ? 'text-destructive' : isExpiring ? 'text-warn' : 'text-ok'
               }`}>
                 <Clock className="h-3 w-3" />
                 {isExpired

@@ -24,11 +24,11 @@ export function PolicyInstallmentTimeline({ installments }: PolicyInstallmentTim
   const statusConfig = {
     pago: {
       icon: CheckCircle2,
-      iconClass: 'text-emerald-500',
+      iconClass: 'text-ok',
       lineClass: 'bg-emerald-300',
       bgClass: '',
       label: 'Pago',
-      badgeClass: 'bg-emerald-500/10 text-emerald-700',
+      badgeClass: 'bg-ok-bg text-ok',
     },
     vencido: {
       icon: AlertTriangle,

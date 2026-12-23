@@ -20,9 +20,9 @@ export default {
 		},
 		extend: {
 		fontFamily: {
-			sans: ['Muli', 'Inter', 'system-ui', 'sans-serif'],
-			condor: ['Condor', 'Georgia', 'serif'],
-			muli: ['Muli', 'Inter', 'system-ui', 'sans-serif'],
+			sans: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif'],
+			condor: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif'],
+			muli: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif'],
 		},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -33,6 +33,7 @@ export default {
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))',
+					hover: 'hsl(var(--primary-hover))',
 					bg: 'hsl(var(--primary-bg))',
 					'bg-strong': 'hsl(var(--primary-bg-strong))',
 					border: 'hsl(var(--primary-border))',
@@ -66,6 +67,14 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				'off-white': 'hsl(var(--off-white))',
+				soft: 'hsl(var(--soft))',
+				track: 'hsl(var(--track))',
+				ok: { DEFAULT: 'hsl(var(--ok))', bg: 'hsl(var(--ok-bg))' },
+				bad: { DEFAULT: 'hsl(var(--bad))', bg: 'hsl(var(--bad-bg))' },
+				warn: { DEFAULT: 'hsl(var(--warn))', bg: 'hsl(var(--warn-bg))' },
+				'tone-2': 'hsl(var(--tone-2))',
+				'tone-3': 'hsl(var(--tone-3))',
+				'public-bg': 'hsl(var(--public-bg))',
 			sidebar: {
 				DEFAULT: 'hsl(var(--sidebar-background))',
 				foreground: 'hsl(var(--sidebar-foreground))',
@@ -122,11 +131,19 @@ export default {
 					to: {
 						height: '0'
 					}
-				}
+				},
+				'sc-up': { from: { transform: 'translateY(14px)' }, to: { transform: 'translateY(0)' } },
+				'sc-pop': { from: { opacity: '0', transform: 'scale(.6)' }, to: { opacity: '1', transform: 'scale(1)' } },
+				'sc-grow': { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+				'sc-rise': { from: { transform: 'scaleY(0)' }, to: { transform: 'scaleY(1)' } }
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'sc-up': 'sc-up .55s cubic-bezier(.2,.8,.2,1) backwards',
+				'sc-pop': 'sc-pop .45s cubic-bezier(.2,.8,.2,1) backwards',
+				'sc-grow': 'sc-grow .9s cubic-bezier(.2,.8,.2,1)',
+				'sc-rise': 'sc-rise .9s cubic-bezier(.2,.8,.2,1) backwards'
 			}
 		}
 	},

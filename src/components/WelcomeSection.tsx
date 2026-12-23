@@ -52,20 +52,20 @@ export function WelcomeSection() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-slate-50 to-blue-50 border-b border-gray-200 shadow-sm">
+    <div className="bg-soft border-b border-border shadow-sm">
       <div className={`${isMobile ? 'p-3' : 'p-4'}`}>
-        <Card className="bg-white/95 backdrop-blur-sm shadow-lg border border-gray-200/50">
+        <Card className="bg-white/95 backdrop-blur-sm shadow-lg border border-border">
           <CardContent className={`${isMobile ? 'p-4' : 'p-5'}`}>
             <div className={`flex items-center ${isMobile ? 'space-x-3' : 'space-x-4'}`}>
-              <Avatar className={`${isMobile ? 'h-12 w-12' : 'h-14 w-14'} border-2 border-blue-100`}>
-                <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-base">
+              <Avatar className={`${isMobile ? 'h-12 w-12' : 'h-14 w-14'} border-2 border-primary/30`}>
+                <AvatarFallback className="bg-primary text-white font-bold text-base">
                   {user?.name ? getInitials(user.name) : 'U'}
                 </AvatarFallback>
               </Avatar>
               
               <div className="flex-1 space-y-1">
                 <div className={`flex items-center ${isMobile ? 'flex-col items-start space-y-1' : 'space-x-3'}`}>
-                  <h2 className={`${isMobile ? 'text-lg' : 'text-xl'} font-bold text-gray-900`}>
+                  <h2 className={`${isMobile ? 'text-lg' : 'text-xl'} font-bold text-foreground`}>
                     Bem-vindo, {user?.name}!
                   </h2>
                   <Badge variant={getRoleBadgeVariant(user?.role || '')} className={`font-medium ${isMobile ? 'text-xs' : 'text-sm'}`}>
@@ -75,9 +75,9 @@ export function WelcomeSection() {
                 
                 {!isMobile && (
                   <>
-                    <Separator className="bg-gradient-to-r from-blue-200 to-purple-200" />
+                    <Separator className="bg-soft" />
                     
-                    <p className="text-gray-600 text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       {getRoleMessage(user?.role || '')}
                     </p>
                   </>

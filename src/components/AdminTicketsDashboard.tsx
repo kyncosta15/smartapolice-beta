@@ -198,7 +198,7 @@ export const AdminTicketsDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <FileText className="h-8 w-8 text-blue-500" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.total}</p>
                 <p className="text-sm text-muted-foreground">Total de Protocolos</p>
@@ -210,7 +210,7 @@ export const AdminTicketsDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-orange-500" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.recebidas}</p>
                 <p className="text-sm text-muted-foreground">Recebidas</p>
@@ -222,7 +222,7 @@ export const AdminTicketsDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-8 w-8 text-green-500" />
+              <CheckCircle2 className="h-8 w-8 text-ok" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.processadas}</p>
                 <p className="text-sm text-muted-foreground">Processadas</p>
@@ -234,7 +234,7 @@ export const AdminTicketsDashboard = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-red-500" />
+              <AlertTriangle className="h-8 w-8 text-bad" />
               <div>
                 <p className="text-2xl font-bold">{estatisticas.erros}</p>
                 <p className="text-sm text-muted-foreground">Com Erro</p>
@@ -255,7 +255,7 @@ export const AdminTicketsDashboard = () => {
         <CardContent>
           {tickets.length === 0 ? (
             <div className="text-center py-8">
-              <FileText className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <FileText className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Nenhum ticket encontrado</p>
             </div>
           ) : (
@@ -266,7 +266,7 @@ export const AdminTicketsDashboard = () => {
                     <div className="flex items-center justify-between">
                       <div className="space-y-2 flex-1">
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-lg font-bold text-blue-600">
+                          <span className="font-mono text-lg font-bold text-primary">
                             {ticket.protocol_code}
                           </span>
                           {getStatusBadge(ticket.status)}
@@ -274,14 +274,14 @@ export const AdminTicketsDashboard = () => {
                         
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                           <div className="flex items-center gap-2">
-                            <User className="h-4 w-4 text-gray-500" />
+                            <User className="h-4 w-4 text-muted-foreground" />
                             <span className="font-medium">
                               {ticket.payload?.employee?.full_name || 'Nome não informado'}
                             </span>
                           </div>
                           
                           <div className="flex items-center gap-2">
-                            <Calendar className="h-4 w-4 text-gray-500" />
+                            <Calendar className="h-4 w-4 text-muted-foreground" />
                             <span>
                               {new Date(ticket.created_at).toLocaleString('pt-BR')}
                             </span>
@@ -289,7 +289,7 @@ export const AdminTicketsDashboard = () => {
 
                           {ticket.payload?.employee?.cpf && (
                             <div className="flex items-center gap-2">
-                              <span className="text-xs bg-gray-100 px-2 py-1 rounded">
+                              <span className="text-xs bg-secondary px-2 py-1 rounded">
                                 CPF: {ticket.payload.employee.cpf}
                               </span>
                             </div>
@@ -342,12 +342,12 @@ export const AdminTicketsDashboard = () => {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div>
-                      <label className="text-sm font-medium text-gray-600">Status</label>
+                      <label className="text-sm font-medium text-muted-foreground">Status</label>
                       <div className="mt-1">{getStatusBadge(selectedTicket.status)}</div>
                     </div>
                     
                     <div>
-                      <label className="text-sm font-medium text-gray-600">Criado em</label>
+                      <label className="text-sm font-medium text-muted-foreground">Criado em</label>
                       <p className="text-sm">
                         {new Date(selectedTicket.created_at).toLocaleString('pt-BR')}
                       </p>
@@ -355,7 +355,7 @@ export const AdminTicketsDashboard = () => {
 
                     {selectedTicket.external_ref && (
                       <div>
-                        <label className="text-sm font-medium text-gray-600">Referência Externa</label>
+                        <label className="text-sm font-medium text-muted-foreground">Referência Externa</label>
                         <p className="text-sm">{selectedTicket.external_ref}</p>
                       </div>
                     )}
@@ -369,7 +369,7 @@ export const AdminTicketsDashboard = () => {
                   <CardContent className="space-y-3">
                     {selectedTicket.payload?.employee?.full_name && (
                       <div>
-                        <label className="text-sm font-medium text-gray-600">Nome</label>
+                        <label className="text-sm font-medium text-muted-foreground">Nome</label>
                         <p className="text-sm font-medium">
                           {selectedTicket.payload.employee.full_name}
                         </p>
@@ -378,7 +378,7 @@ export const AdminTicketsDashboard = () => {
                     
                     {selectedTicket.payload?.employee?.cpf && (
                       <div>
-                        <label className="text-sm font-medium text-gray-600">CPF</label>
+                        <label className="text-sm font-medium text-muted-foreground">CPF</label>
                         <p className="text-sm">
                           {selectedTicket.payload.employee.cpf}
                         </p>
@@ -387,7 +387,7 @@ export const AdminTicketsDashboard = () => {
 
                     {selectedTicket.payload?.employee?.phone && (
                       <div>
-                        <label className="text-sm font-medium text-gray-600">Telefone</label>
+                        <label className="text-sm font-medium text-muted-foreground">Telefone</label>
                         <p className="text-sm">
                           {selectedTicket.payload.employee.phone}
                         </p>
@@ -404,14 +404,14 @@ export const AdminTicketsDashboard = () => {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Tipo</label>
+                    <label className="text-sm font-medium text-muted-foreground">Tipo</label>
                     <p className="text-sm">
                       {selectedTicket.payload?.kind === 'inclusao' ? 'Inclusão de Beneficiário' : 'Exclusão de Beneficiário'}
                     </p>
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Canal</label>
+                    <label className="text-sm font-medium text-muted-foreground">Canal</label>
                     <p className="text-sm">
                       {selectedTicket.payload?.channel === 'form' ? 'Formulário Web' : selectedTicket.payload?.channel}
                     </p>
@@ -435,7 +435,7 @@ export const AdminTicketsDashboard = () => {
                   
                   <div className="space-y-3">
                     <div>
-                      <label className="text-sm font-medium text-gray-600">
+                      <label className="text-sm font-medium text-muted-foreground">
                         Nota de Aprovação (opcional)
                       </label>
                       <Textarea
@@ -448,7 +448,7 @@ export const AdminTicketsDashboard = () => {
                     </div>
 
                     <div>
-                      <label className="text-sm font-medium text-gray-600">
+                      <label className="text-sm font-medium text-muted-foreground">
                         Motivo da Rejeição (opcional)
                       </label>
                       <Textarea

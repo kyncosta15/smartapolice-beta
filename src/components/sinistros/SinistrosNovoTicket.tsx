@@ -271,14 +271,14 @@ export function SinistrosNovoTicket({ vehicles, policies, onTicketCreated }: Sin
               )}
 
               {extractedData && (
-                <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                <div className="p-3 bg-ok-bg border border-ok/30 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm font-medium text-green-800">
+                    <CheckCircle className="h-4 w-4 text-ok" />
+                    <span className="text-sm font-medium text-ok">
                       Dados extraídos com {Math.round(extractedData.confidence * 100)}% de confiança
                     </span>
                   </div>
-                  <p className="text-xs text-green-700">
+                  <p className="text-xs text-ok">
                     Os campos abaixo foram preenchidos automaticamente. Revise antes de enviar.
                   </p>
                 </div>

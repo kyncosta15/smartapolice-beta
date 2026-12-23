@@ -560,10 +560,10 @@ export function SinistrosConfiguracoes({ onConfigSaved }: SinistrosConfiguracoes
       <Card>
         <CardContent className="p-4">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="h-5 w-5 text-yellow-600 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-warn mt-0.5" />
             <div>
-              <h4 className="font-medium text-yellow-800">Segurança e Conformidade</h4>
-              <p className="text-sm text-yellow-700 mt-1">
+              <h4 className="font-medium text-warn">Segurança e Conformidade</h4>
+              <p className="text-sm text-warn mt-1">
                 Todas as configurações são criptografadas e armazenadas com segurança. 
                 As alterações são registradas em logs de auditoria com timestamp e usuário responsável. 
                 Certifique-se de que apenas usuários autorizados tenham acesso a estas configurações.

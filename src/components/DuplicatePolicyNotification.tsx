@@ -49,21 +49,21 @@ export function DuplicatePolicyNotification({
         if (!open) onDismiss();
       }}
     >
-      <AlertDialogContent className="z-[1000] max-w-md border-4 border-amber-500">
+      <AlertDialogContent className="z-[1000] max-w-md border-4 border-warn/30">
         <AlertDialogHeader className="space-y-3">
           <AlertDialogTitle className="flex items-center gap-3 text-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-warn-bg">
               <span className="text-3xl">⚠️</span>
             </div>
             <span>Apólice Duplicada Detectada</span>
           </AlertDialogTitle>
           <AlertDialogDescription className="space-y-3 text-base">
-            <div className="rounded-lg bg-amber-50 p-4 border border-amber-200">
-              <p className="font-medium text-amber-900">
-                A apólice <strong className="text-amber-700">{duplicateInfo.policyNumber}</strong> já existe no sistema.
+            <div className="rounded-lg bg-warn-bg p-4 border border-warn/30">
+              <p className="font-medium text-warn">
+                A apólice <strong className="text-warn">{duplicateInfo.policyNumber}</strong> já existe no sistema.
               </p>
             </div>
-            <p className="text-gray-700">
+            <p className="text-foreground">
               Os dados foram <strong>atualizados</strong> com as novas informações do arquivo enviado.
             </p>
             <p className="text-sm text-muted-foreground">

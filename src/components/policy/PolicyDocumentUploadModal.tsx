@@ -217,14 +217,14 @@ export function PolicyDocumentUploadModal({
               className={cn(
                 "border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-all",
                 selectedFile
-                  ? "border-green-300 bg-green-50"
+                  ? "border-ok/30 bg-ok-bg"
                   : "border-muted hover:border-primary/50 hover:bg-muted/50"
               )}
             >
               {selectedFile ? (
                 <div className="flex flex-col items-center gap-2">
-                  <FileText className="h-8 w-8 text-green-600" />
-                  <p className="text-sm font-medium text-green-700">{selectedFile.name}</p>
+                  <FileText className="h-8 w-8 text-ok" />
+                  <p className="text-sm font-medium text-ok">{selectedFile.name}</p>
                   <p className="text-xs text-muted-foreground">
                     {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                   </p>
@@ -242,14 +242,14 @@ export function PolicyDocumentUploadModal({
 
           {/* Status */}
           {uploadStatus === 'success' && (
-            <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg text-green-700">
+            <div className="flex items-center gap-2 p-3 bg-ok-bg rounded-lg text-ok">
               <CheckCircle2 className="h-4 w-4" />
               <span className="text-sm">Upload concluído com sucesso!</span>
             </div>
           )}
 
           {uploadStatus === 'error' && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 rounded-lg text-red-700">
+            <div className="flex items-center gap-2 p-3 bg-bad-bg rounded-lg text-bad">
               <AlertCircle className="h-4 w-4" />
               <span className="text-sm">Erro ao enviar documento</span>
             </div>

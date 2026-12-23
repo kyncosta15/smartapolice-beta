@@ -78,9 +78,9 @@ export function SinistrosCRLV({ vehicles, onCRLVUpdated }: SinistrosCRLVProps) {
   const getSituacaoColor = (situacao: string) => {
     const colors = {
       'REGULAR': 'bg-green-500',
-      'VENCIDO': 'bg-red-500',
+      'VENCIDO': 'bg-destructive',
       'PENDENTE': 'bg-yellow-500',
-      'EM_PROCESSO': 'bg-blue-500'
+      'EM_PROCESSO': 'bg-primary'
     };
     return colors[situacao as keyof typeof colors] || 'bg-gray-500';
   };
@@ -96,10 +96,10 @@ export function SinistrosCRLV({ vehicles, onCRLVUpdated }: SinistrosCRLVProps) {
   };
 
   const getAlertaStatus = (diasParaVencimento: number) => {
-    if (diasParaVencimento < 0) return { color: 'text-red-600', label: 'VENCIDO' };
-    if (diasParaVencimento <= 7) return { color: 'text-red-600', label: 'CRÍTICO' };
-    if (diasParaVencimento <= 30) return { color: 'text-yellow-600', label: 'ATENÇÃO' };
-    return { color: 'text-green-600', label: 'OK' };
+    if (diasParaVencimento < 0) return { color: 'text-bad', label: 'VENCIDO' };
+    if (diasParaVencimento <= 7) return { color: 'text-bad', label: 'CRÍTICO' };
+    if (diasParaVencimento <= 30) return { color: 'text-warn', label: 'ATENÇÃO' };
+    return { color: 'text-ok', label: 'OK' };
   };
 
   const consultarCRLVAPI = async (placa: string) => {
@@ -260,30 +260,30 @@ export function SinistrosCRLV({ vehicles, onCRLVUpdated }: SinistrosCRLVProps) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4 text-green-600" />
+              <CheckCircle className="h-4 w-4 text-ok" />
               <span className="text-sm font-medium">Regulares</span>
             </div>
-            <p className="text-2xl font-bold mt-2 text-green-600">{regulares}</p>
+            <p className="text-2xl font-bold mt-2 text-ok">{regulares}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-yellow-600" />
+              <AlertTriangle className="h-4 w-4 text-warn" />
               <span className="text-sm font-medium">Vencendo (30d)</span>
             </div>
-            <p className="text-2xl font-bold mt-2 text-yellow-600">{vencendoEm30Dias}</p>
+            <p className="text-2xl font-bold mt-2 text-warn">{vencendoEm30Dias}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <X className="h-4 w-4 text-red-600" />
+              <X className="h-4 w-4 text-bad" />
               <span className="text-sm font-medium">Vencidos</span>
             </div>
-            <p className="text-2xl font-bold mt-2 text-red-600">{vencidos}</p>
+            <p className="text-2xl font-bold mt-2 text-bad">{vencidos}</p>
           </CardContent>
         </Card>
       </div>
@@ -358,12 +358,12 @@ export function SinistrosCRLV({ vehicles, onCRLVUpdated }: SinistrosCRLVProps) {
                     </TableCell>
                     <TableCell>
                       {crlv.alertas_configurados ? (
-                        <Badge variant="outline" className="bg-green-50 text-green-700">
+                        <Badge variant="outline" className="bg-ok-bg text-ok">
                           <Bell className="h-3 w-3 mr-1" />
                           Ativo
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="bg-gray-50 text-gray-700">
+                        <Badge variant="outline" className="bg-background text-foreground">
                           Inativo
                         </Badge>
                       )}
@@ -434,12 +434,12 @@ export function SinistrosCRLV({ vehicles, onCRLVUpdated }: SinistrosCRLVProps) {
             </div>
           </div>
 
-          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <div className="p-4 bg-soft border border-primary/30 rounded-lg">
             <div className="flex items-start gap-2">
-              <AlertTriangle className="h-5 w-5 text-blue-600 mt-0.5" />
+              <AlertTriangle className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <h4 className="font-medium text-blue-800">Trilha de Auditoria</h4>
-                <p className="text-sm text-blue-700 mt-1">
+                <h4 className="font-medium text-primary">Trilha de Auditoria</h4>
+                <p className="text-sm text-primary mt-1">
                   Todas as consultas, uploads e atualizações de CRLV são registradas com timestamp, 
                   usuário responsável e fonte dos dados para fins de auditoria e conformidade.
                 </p>

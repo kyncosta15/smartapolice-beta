@@ -333,21 +333,21 @@ export function EnhancedPolicyViewer({
     
     switch (realStatus) {
       case 'vigente':
-        return <Badge className="bg-green-50 text-green-600 border-green-200">Vigente</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Vigente</Badge>;
       case 'vencendo':
-        return <Badge className="bg-orange-50 text-orange-600 border-orange-200">Vencendo</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30">Vencendo</Badge>;
       case 'vencida':
-        return <Badge className="bg-red-50 text-red-600 border-red-200">Vencida</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30">Vencida</Badge>;
       case 'nao_renovada':
-        return <Badge className="bg-gray-50 text-gray-600 border-gray-200">Não Renovada</Badge>;
+        return <Badge className="bg-background text-muted-foreground border-border">Não Renovada</Badge>;
       case 'active':
-        return <Badge className="bg-green-50 text-green-600 border-green-200">Ativa</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Ativa</Badge>;
       case 'expiring':
-        return <Badge className="bg-orange-50 text-orange-600 border-orange-200">Vencendo</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30">Vencendo</Badge>;
       case 'expired':
-        return <Badge className="bg-red-50 text-red-600 border-red-200">Vencida</Badge>;
+        return <Badge className="bg-bad-bg text-bad border-bad/30">Vencida</Badge>;
       default:
-        return <Badge className="bg-blue-50 text-blue-600 border-blue-200">Vigente</Badge>;
+        return <Badge className="bg-soft text-primary border-primary/30">Vigente</Badge>;
     }
   };
 
@@ -355,17 +355,17 @@ export function EnhancedPolicyViewer({
     const avgCost = policies.reduce((sum, p) => sum + p.monthlyAmount, 0) / policies.length;
     
     if (policy.monthlyAmount > avgCost * 1.5) {
-      return <Badge className="bg-red-50 text-red-600 border-red-200">Acima</Badge>;
+      return <Badge className="bg-bad-bg text-bad border-bad/30">Acima</Badge>;
     }
     
     if (policy.claimRate && policy.claimRate < 5) {
-      return <Badge className="bg-blue-50 text-blue-600 border-blue-200">Subutilizado</Badge>;
+      return <Badge className="bg-soft text-primary border-primary/30">Subutilizado</Badge>;
     }
     
     // Verificar duplicação
     const duplicates = policies.filter(p => p.type === policy.type && p.id !== policy.id);
     if (duplicates.length > 0) {
-      return <Badge className="bg-yellow-50 text-yellow-600 border-yellow-200">Duplicado</Badge>;
+      return <Badge className="bg-warn-bg text-warn border-warn/30">Duplicado</Badge>;
     }
     
     return null;
@@ -436,18 +436,18 @@ export function EnhancedPolicyViewer({
     <div className="space-y-6">
       {/* Barra de ações em massa */}
       {selectedPolicies.size > 0 && (
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-soft border-primary/30">
           <CardContent className="py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <p className="font-medium text-blue-900">
+                <p className="font-medium text-primary">
                   {selectedPolicies.size} apólice(s) selecionada(s)
                 </p>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setSelectedPolicies(new Set())}
-                  className="border-blue-300 hover:bg-blue-100"
+                  className="border-primary/30 hover:bg-soft"
                 >
                   Limpar seleção
                 </Button>
@@ -500,7 +500,7 @@ export function EnhancedPolicyViewer({
           <div className="flex flex-wrap gap-4">
             <div className="flex-1 min-w-64">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Buscar por nome, seguradora ou número..."
                   value={searchTerm}
@@ -570,9 +570,9 @@ export function EnhancedPolicyViewer({
 
       {/* Dados de Otimização */}
       {viewMode === 'admin' && optimizationData.potentialSavings > 0 && (
-        <Card className="border-green-200 bg-green-50">
+        <Card className="border-ok/30 bg-ok-bg">
           <CardHeader>
-            <CardTitle className="text-green-800 flex items-center">
+            <CardTitle className="text-ok flex items-center">
               <TrendingUp className="h-5 w-5 mr-2" />
               💰 Oportunidades de Economia
             </CardTitle>
@@ -580,22 +580,22 @@ export function EnhancedPolicyViewer({
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-700">
+                <p className="text-2xl font-bold text-ok">
                   {formatCurrency(optimizationData.potentialSavings)}
                 </p>
-                <p className="text-sm text-green-600">Economia Potencial Anual</p>
+                <p className="text-sm text-ok">Economia Potencial Anual</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-orange-700">
+                <p className="text-2xl font-bold text-warn">
                   {optimizationData.highCostPolicies}
                 </p>
-                <p className="text-sm text-orange-600">Apólices Acima da Média</p>
+                <p className="text-sm text-warn">Apólices Acima da Média</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-blue-700">
+                <p className="text-2xl font-bold text-primary">
                   {optimizationData.underutilizedPolicies}
                 </p>
-                <p className="text-sm text-blue-600">Subutilizadas</p>
+                <p className="text-sm text-primary">Subutilizadas</p>
               </div>
             </div>
           </CardContent>
@@ -609,7 +609,7 @@ export function EnhancedPolicyViewer({
             key={policy.id} 
             className={`hover:shadow-lg transition-all ${
               selectedPolicies.has(policy.id) 
-                ? 'ring-2 ring-blue-500 bg-blue-50/20' 
+                ? 'ring-2 ring-primary bg-blue-50/20' 
                 : ''
             }`}
           >
@@ -623,8 +623,8 @@ export function EnhancedPolicyViewer({
                     className="mt-1"
                   />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900">{policy.name}</h3>
-                    <p className="text-sm text-gray-500">{policy.policyNumber}</p>
+                    <h3 className="font-semibold text-foreground">{policy.name}</h3>
+                    <p className="text-sm text-muted-foreground">{policy.policyNumber}</p>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -637,11 +637,11 @@ export function EnhancedPolicyViewer({
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-500">Seguradora</p>
+                  <p className="text-muted-foreground">Seguradora</p>
                   <p className="font-medium">{renderValueAsString(policy.insurer)}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500">Tipo</p>
+                  <p className="text-muted-foreground">Tipo</p>
                   <div className="flex items-center gap-2">
                     {getTypeIcon(policy.type)}
                     <p className="font-medium">{getTypeLabel(policy.type)}</p>
@@ -651,13 +651,13 @@ export function EnhancedPolicyViewer({
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-500">Valor Mensal</p>
-                  <p className="font-semibold text-green-600">
+                  <p className="text-muted-foreground">Valor Mensal</p>
+                  <p className="font-semibold text-ok">
                     {formatCurrency(policy.monthlyAmount)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-gray-500">Cobertura</p>
+                  <p className="text-muted-foreground">Cobertura</p>
                   <p className="font-medium">
                     {policy.totalCoverage ? formatCurrency(policy.totalCoverage) : 'N/A'}
                   </p>
@@ -666,11 +666,11 @@ export function EnhancedPolicyViewer({
 
               {policy.claimRate && (
                 <div className="text-sm">
-                  <p className="text-gray-500">Sinistralidade</p>
+                  <p className="text-muted-foreground">Sinistralidade</p>
                   <div className="flex items-center space-x-2">
                     <p className="font-medium">{policy.claimRate}%</p>
                     {policy.claimRate > 15 && (
-                      <AlertTriangle className="h-4 w-4 text-red-500" />
+                      <AlertTriangle className="h-4 w-4 text-bad" />
                     )}
                   </div>
                 </div>
@@ -682,7 +682,7 @@ export function EnhancedPolicyViewer({
                     variant="ghost"
                     size="sm"
                     onClick={() => onPolicySelect(policy)}
-                    className="hover:bg-blue-50 hover:text-blue-600"
+                    className="hover:bg-soft hover:text-primary"
                   >
                     <Eye className="h-4 w-4" />
                   </Button>
@@ -693,7 +693,7 @@ export function EnhancedPolicyViewer({
                       setEditingPolicy(policy);
                       setIsEditModalOpen(true);
                     }}
-                    className="hover:bg-green-50 hover:text-green-600"
+                    className="hover:bg-ok-bg hover:text-ok"
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
@@ -701,7 +701,7 @@ export function EnhancedPolicyViewer({
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDownload(policy)}
-                    className="hover:bg-purple-50 hover:text-purple-600"
+                    className="hover:bg-soft hover:text-primary"
                     disabled={!policy.file && !policy.pdfPath}
                   >
                     <Download className="h-4 w-4" />
@@ -710,7 +710,7 @@ export function EnhancedPolicyViewer({
                     variant="ghost"
                     size="sm"
                     onClick={() => onPolicyDelete(policy.id)}
-                    className="hover:bg-red-50 hover:text-red-600"
+                    className="hover:bg-bad-bg hover:text-bad"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -724,7 +724,7 @@ export function EnhancedPolicyViewer({
       {filteredPolicies.length === 0 && (
         <Card>
           <CardContent className="text-center py-12">
-            <p className="text-gray-500">Nenhuma apólice encontrada com os filtros aplicados</p>
+            <p className="text-muted-foreground">Nenhuma apólice encontrada com os filtros aplicados</p>
           </CardContent>
         </Card>
       )}
@@ -769,22 +769,22 @@ function getTypeIcon(type: string) {
   switch (normalizedType) {
     case 'auto':
     case 'automovel':
-      return <Car className={`${iconClass} text-blue-600`} />;
+      return <Car className={`${iconClass} text-primary`} />;
     case 'vida':
-      return <Heart className={`${iconClass} text-red-600`} />;
+      return <Heart className={`${iconClass} text-bad`} />;
     case 'saude':
-      return <Activity className={`${iconClass} text-green-600`} />;
+      return <Activity className={`${iconClass} text-ok`} />;
     case 'residencial':
     case 'patrimonial':
-      return <Home className={`${iconClass} text-orange-600`} />;
+      return <Home className={`${iconClass} text-warn`} />;
     case 'empresarial':
-      return <Building2 className={`${iconClass} text-purple-600`} />;
+      return <Building2 className={`${iconClass} text-primary`} />;
     case 'acidentes_pessoais':
-      return <ShieldAlert className={`${iconClass} text-yellow-600`} />;
+      return <ShieldAlert className={`${iconClass} text-warn`} />;
     case 'nautico':
-      return <Anchor className={`${iconClass} text-cyan-600`} />;
+      return <Anchor className={`${iconClass} text-primary`} />;
     default:
-      return <Shield className={`${iconClass} text-gray-600`} />;
+      return <Shield className={`${iconClass} text-muted-foreground`} />;
   }
 }
 

@@ -316,9 +316,9 @@ export default function InserirVeiculosLote() {
                     <div 
                       key={idx} 
                       className={`text-xs p-3 rounded-md flex justify-between items-center ${
-                        r.status === 'inserido' ? 'bg-green-100 dark:bg-green-900/20 text-green-900 dark:text-green-100' :
-                        r.status === 'pulado' ? 'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-100' :
-                        'bg-red-100 dark:bg-red-900/20 text-red-900 dark:text-red-100'
+                        r.status === 'inserido' ? 'bg-ok-bg text-ok dark:text-green-100' :
+                        r.status === 'pulado' ? 'bg-warn-bg text-warn dark:text-yellow-100' :
+                        'bg-bad-bg text-bad dark:text-red-100'
                       }`}
                     >
                       <span className="font-mono font-semibold">{r.placa}</span>

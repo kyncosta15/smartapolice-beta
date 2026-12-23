@@ -161,21 +161,21 @@ export function BatchFipeUpdate({ selectedVehicleIds, onSuccess }: BatchFipeUpda
           </Alert>
 
           {!result && !isProcessing && (
-            <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
+            <div className="p-6 bg-soft rounded-lg border-2 border-primary/30">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-blue-600 rounded-lg">
+                <div className="p-2 bg-primary rounded-lg">
                   <RefreshCw className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg">Pronto para começar</h3>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     Atualizar {vehicleCount} veículo(s)
                   </p>
                 </div>
               </div>
               <Button
                 onClick={handleProcess}
-                className="w-full bg-blue-600 hover:bg-blue-700"
+                className="w-full bg-primary hover:bg-primary-hover"
               >
                 Iniciar Atualização
               </Button>
@@ -185,14 +185,14 @@ export function BatchFipeUpdate({ selectedVehicleIds, onSuccess }: BatchFipeUpda
           {isProcessing && (
             <div className="space-y-4">
               <div className="text-center">
-                <RefreshCw className="h-12 w-12 text-blue-600 animate-spin mx-auto mb-3" />
+                <RefreshCw className="h-12 w-12 text-primary animate-spin mx-auto mb-3" />
                 <p className="font-medium">Processando consultas FIPE...</p>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Por favor, aguarde. Não feche esta janela.
                 </p>
               </div>
               <Progress value={progress} className="w-full" />
-              <p className="text-xs text-center text-gray-500">{progress}%</p>
+              <p className="text-xs text-center text-muted-foreground">{progress}%</p>
             </div>
           )}
 
@@ -202,48 +202,48 @@ export function BatchFipeUpdate({ selectedVehicleIds, onSuccess }: BatchFipeUpda
                 <Card>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-xs flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3 text-blue-600" />
+                      <AlertCircle className="h-3 w-3 text-primary" />
                       Total
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-blue-600">{result.stats.total}</p>
+                    <p className="text-2xl font-bold text-primary">{result.stats.total}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-xs flex items-center gap-1">
-                      <CheckCircle2 className="h-3 w-3 text-green-600" />
+                      <CheckCircle2 className="h-3 w-3 text-ok" />
                       Sucesso
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-green-600">{result.stats.success}</p>
+                    <p className="text-2xl font-bold text-ok">{result.stats.success}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-xs flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3 text-yellow-600" />
+                      <AlertCircle className="h-3 w-3 text-warn" />
                       Ignorados
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-yellow-600">{result.stats.skipped}</p>
+                    <p className="text-2xl font-bold text-warn">{result.stats.skipped}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-xs flex items-center gap-1">
-                      <XCircle className="h-3 w-3 text-red-600" />
+                      <XCircle className="h-3 w-3 text-bad" />
                       Erros
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-red-600">{result.stats.fail}</p>
+                    <p className="text-2xl font-bold text-bad">{result.stats.fail}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -259,10 +259,10 @@ export function BatchFipeUpdate({ selectedVehicleIds, onSuccess }: BatchFipeUpda
                          {result.errors.map((error, index) => (
                           <div
                             key={index}
-                            className="text-sm p-2 bg-gray-50 rounded border"
+                            className="text-sm p-2 bg-background rounded border"
                           >
                             <span className="font-medium font-mono">ID {error.id}:</span>{' '}
-                            <span className="text-gray-600">{error.reason}</span>
+                            <span className="text-muted-foreground">{error.reason}</span>
                           </div>
                         ))}
                       </div>

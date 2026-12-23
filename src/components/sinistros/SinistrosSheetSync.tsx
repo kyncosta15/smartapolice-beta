@@ -211,7 +211,7 @@ export function SinistrosSheetSync() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <FileSpreadsheet className="h-5 w-5 text-green-600" />
+            <FileSpreadsheet className="h-5 w-5 text-ok" />
             Importar Planilha Google Sheets
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
@@ -299,7 +299,7 @@ export function SinistrosSheetSync() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <FileSpreadsheet className="h-4 w-4 text-green-600 shrink-0" />
+                      <FileSpreadsheet className="h-4 w-4 text-ok shrink-0" />
                       <h3 className="font-semibold text-foreground truncate">{config.sheet_name}</h3>
                       <Badge variant={config.status === 'ativo' ? 'default' : 'secondary'} className="shrink-0">
                         {config.status}
@@ -363,9 +363,9 @@ export function SinistrosSheetSync() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               {syncResult.erros === 0 ? (
-                <CheckCircle2 className="h-5 w-5 text-green-600" />
+                <CheckCircle2 className="h-5 w-5 text-ok" />
               ) : (
-                <AlertTriangle className="h-5 w-5 text-yellow-600" />
+                <AlertTriangle className="h-5 w-5 text-warn" />
               )}
               Resultado da Sincronização
             </CardTitle>
@@ -376,17 +376,17 @@ export function SinistrosSheetSync() {
                 <p className="text-2xl font-bold text-foreground">{syncResult.registros_encontrados}</p>
                 <p className="text-xs text-muted-foreground">Encontrados</p>
               </div>
-              <div className="text-center p-3 rounded-lg bg-green-500/10">
-                <p className="text-2xl font-bold text-green-600">{syncResult.registros_novos}</p>
+              <div className="text-center p-3 rounded-lg bg-ok-bg">
+                <p className="text-2xl font-bold text-ok">{syncResult.registros_novos}</p>
                 <p className="text-xs text-muted-foreground">Novos</p>
               </div>
-              <div className="text-center p-3 rounded-lg bg-blue-500/10">
-                <p className="text-2xl font-bold text-blue-600">{syncResult.registros_atualizados ?? 0}</p>
+              <div className="text-center p-3 rounded-lg bg-soft">
+                <p className="text-2xl font-bold text-primary">{syncResult.registros_atualizados ?? 0}</p>
                 <p className="text-xs text-muted-foreground">Atualizados</p>
               </div>
 
-              <div className="text-center p-3 rounded-lg bg-red-500/10">
-                <p className="text-2xl font-bold text-red-600">{syncResult.erros}</p>
+              <div className="text-center p-3 rounded-lg bg-bad-bg">
+                <p className="text-2xl font-bold text-bad">{syncResult.erros}</p>
                 <p className="text-xs text-muted-foreground">Erros</p>
               </div>
             </div>
@@ -398,13 +398,13 @@ export function SinistrosSheetSync() {
                   {syncResult.detalhes.map((d, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs py-1">
                       {d.status === 'importado' ? (
-                        <CheckCircle2 className="h-3 w-3 text-green-600 shrink-0" />
+                        <CheckCircle2 className="h-3 w-3 text-ok shrink-0" />
                       ) : d.status === 'atualizado' ? (
-                        <RefreshCw className="h-3 w-3 text-blue-600 shrink-0" />
+                        <RefreshCw className="h-3 w-3 text-primary shrink-0" />
                       ) : d.status?.startsWith('existente') ? (
-                        <Clock className="h-3 w-3 text-blue-600 shrink-0" />
+                        <Clock className="h-3 w-3 text-primary shrink-0" />
                       ) : (
-                        <XCircle className="h-3 w-3 text-red-600 shrink-0" />
+                        <XCircle className="h-3 w-3 text-bad shrink-0" />
                       )}
                       <span className="text-foreground">{d.nome || 'Desconhecido'}</span>
                       {d.numero_sinistro && (

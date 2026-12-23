@@ -44,12 +44,12 @@ export function DecisionModal({
           <DialogTitle className="flex items-center gap-2">
             {isApprove ? (
               <>
-                <CheckCircle className="h-5 w-5 text-green-600" />
+                <CheckCircle className="h-5 w-5 text-ok" />
                 Aprovar Solicitação
               </>
             ) : (
               <>
-                <XCircle className="h-5 w-5 text-red-600" />
+                <XCircle className="h-5 w-5 text-bad" />
                 Rejeitar Solicitação
               </>
             )}

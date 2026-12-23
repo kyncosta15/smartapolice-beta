@@ -65,20 +65,20 @@ export function PolicyInstallmentsCard({ policy, index }: PolicyInstallmentsCard
         <CardTitle className="flex items-center justify-between">
           <div className="flex flex-col">
             <span className="text-lg">{policy.name}</span>
-            <span className="text-sm font-normal text-gray-600">{policy.policyNumber}</span>
+            <span className="text-sm font-normal text-muted-foreground">{policy.policyNumber}</span>
           </div>
           <Badge variant="outline">{renderValueAsString(policy.insurer)}</Badge>
         </CardTitle>
-        <div className="flex flex-wrap gap-2 text-sm text-gray-600">
+        <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
           <span>{totalInstallments} parcelas totais</span>
           <span>•</span>
-          <span className="text-orange-600">{dueNext30DaysInstallments.length} a vencer</span>
+          <span className="text-warn">{dueNext30DaysInstallments.length} a vencer</span>
           <span>•</span>
-          <span className="text-red-600">{overdueInstallments.length} vencidas</span>
+          <span className="text-bad">{overdueInstallments.length} vencidas</span>
           <span>•</span>
-          <span className="text-blue-600">{futureInstallments.length} futuras</span>
+          <span className="text-primary">{futureInstallments.length} futuras</span>
         </div>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Valor total: {formatCurrency(totalValue)}
         </p>
       </CardHeader>
@@ -100,11 +100,11 @@ export function PolicyInstallmentsCard({ policy, index }: PolicyInstallmentsCard
               let statusText = '';
               
               if (isOverdue) {
-                bgColor = 'bg-red-50 border-red-200';
+                bgColor = 'bg-bad-bg border-bad/30';
                 badgeVariant = 'destructive';
                 statusText = 'Vencida';
               } else {
-                bgColor = 'bg-orange-50 border-orange-200';
+                bgColor = 'bg-warn-bg border-warn/30';
                 badgeVariant = 'secondary';
                 statusText = 'A vencer';
               }
@@ -121,7 +121,7 @@ export function PolicyInstallmentsCard({ policy, index }: PolicyInstallmentsCard
                     <Badge 
                       variant={badgeVariant}
                       className={`text-xs ${
-                        !isOverdue ? 'bg-orange-100 text-orange-700 hover:bg-orange-100' : ''
+                        !isOverdue ? 'bg-warn-bg text-warn hover:bg-warn-bg' : ''
                       }`}
                     >
                       {statusText}
@@ -131,7 +131,7 @@ export function PolicyInstallmentsCard({ policy, index }: PolicyInstallmentsCard
                     <div className="font-semibold text-sm">
                       {formatCurrency(installment.valor)}
                     </div>
-                    <div className="text-xs text-gray-600">
+                    <div className="text-xs text-muted-foreground">
                       {installmentDate.toLocaleDateString('pt-BR')}
                     </div>
                   </div>
@@ -139,7 +139,7 @@ export function PolicyInstallmentsCard({ policy, index }: PolicyInstallmentsCard
               );
             })
           ) : (
-            <div className="text-center py-4 text-gray-500">
+            <div className="text-center py-4 text-muted-foreground">
               <p className="text-sm">Parcelas não carregadas</p>
               <p className="text-xs">Total de {totalInstallments} parcelas configuradas</p>
             </div>

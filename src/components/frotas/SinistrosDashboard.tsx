@@ -147,9 +147,9 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
       case 'aberto':
         return <Badge variant="destructive">Em Aberto</Badge>;
       case 'em_analise':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">Em Análise</Badge>;
+        return <Badge className="bg-warn-bg text-warn border-warn/30">Em Análise</Badge>;
       case 'finalizado':
-        return <Badge className="bg-green-100 text-green-800 border-green-200">Finalizado</Badge>;
+        return <Badge className="bg-ok-bg text-ok border-ok/30">Finalizado</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -163,8 +163,8 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
           {[...Array(4)].map((_, i) => (
             <Card key={i} className="animate-pulse dark:bg-card dark:border-border">
               <CardContent className="p-6">
-                <div className="h-4 bg-gray-200 dark:bg-muted rounded w-3/4 mb-2"></div>
-                <div className="h-8 bg-gray-200 dark:bg-muted rounded w-1/2"></div>
+                <div className="h-4 bg-secondary dark:bg-muted rounded w-3/4 mb-2"></div>
+                <div className="h-8 bg-secondary dark:bg-muted rounded w-1/2"></div>
               </CardContent>
             </Card>
           ))}
@@ -175,7 +175,7 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
           <CardContent className="p-6">
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-4 bg-gray-200 dark:bg-muted rounded animate-pulse"></div>
+                <div key={i} className="h-4 bg-secondary dark:bg-muted rounded animate-pulse"></div>
               ))}
             </div>
           </CardContent>
@@ -209,9 +209,9 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
                 <p className="text-sm font-medium text-muted-foreground">
                   Em Aberto
                 </p>
-                <p className="text-2xl font-bold text-red-600 dark:text-red-400">{kpis.abertos}</p>
+                <p className="text-2xl font-bold text-bad">{kpis.abertos}</p>
               </div>
-              <Clock className="h-8 w-8 text-red-600 dark:text-red-400" />
+              <Clock className="h-8 w-8 text-bad" />
             </div>
           </CardContent>
         </Card>
@@ -223,9 +223,9 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
                 <p className="text-sm font-medium text-muted-foreground">
                   Finalizados
                 </p>
-                <p className="text-2xl font-bold text-green-600 dark:text-green-400">{kpis.finalizados}</p>
+                <p className="text-2xl font-bold text-ok">{kpis.finalizados}</p>
               </div>
-              <CheckCircle className="h-8 w-8 text-green-600 dark:text-green-400" />
+              <CheckCircle className="h-8 w-8 text-ok" />
             </div>
           </CardContent>
         </Card>
@@ -237,9 +237,9 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
                 <p className="text-sm font-medium text-muted-foreground">
                   Últimos 60 dias
                 </p>
-                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{kpis.ultimos60Dias}</p>
+                <p className="text-2xl font-bold text-primary">{kpis.ultimos60Dias}</p>
               </div>
-              <Calendar className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+              <Calendar className="h-8 w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -257,7 +257,7 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-muted-foreground" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Buscar por placa, tipo ou descrição..."
                   value={searchTerm}
@@ -305,11 +305,11 @@ export function SinistrosDashboard({ loading = false }: SinistrosDashboardProps)
         <CardContent>
           {filteredSinistros.length === 0 ? (
             <div className="text-center py-8">
-              <AlertTriangle className="mx-auto h-12 w-12 text-gray-400 dark:text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-2">
+              <AlertTriangle className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 Nenhum sinistro encontrado
               </h3>
-              <p className="text-gray-500 dark:text-muted-foreground">
+              <p className="text-muted-foreground">
                 Não há sinistros que correspondam aos filtros aplicados.
               </p>
             </div>

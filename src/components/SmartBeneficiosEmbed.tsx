@@ -27,7 +27,7 @@ export function SmartBeneficiosEmbed() {
               <span className="text-foreground">Smart</span>
               <span className="text-success-foreground dark:text-success">Benefícios</span>
             </CardTitle>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-xs font-medium rounded-full">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-warn-bg text-warn text-xs font-medium rounded-full">
               <Clock className="h-3 w-3" />
               EM BREVE
             </span>

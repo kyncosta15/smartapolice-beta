@@ -172,9 +172,9 @@ export const RealtimeDashboardMetrics: React.FC = () => {
     if (!previousMetrics) return null;
     
     if (current > previous) {
-      return <TrendingUp className="h-4 w-4 text-green-600" />;
+      return <TrendingUp className="h-4 w-4 text-ok" />;
     } else if (current < previous) {
-      return <TrendingDown className="h-4 w-4 text-red-600" />;
+      return <TrendingDown className="h-4 w-4 text-bad" />;
     }
     return null;
   };
@@ -186,7 +186,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
     if (change === 0) return null;
     
     return (
-      <span className={`text-xs ${change > 0 ? 'text-green-600' : 'text-red-600'}`}>
+      <span className={`text-xs ${change > 0 ? 'text-ok' : 'text-bad'}`}>
         {change > 0 ? '+' : ''}{change}
       </span>
     );
@@ -198,7 +198,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
         {[...Array(8)].map((_, i) => (
           <Card key={i} className="animate-pulse">
             <CardContent className="p-6">
-              <div className="h-16 bg-gray-200 rounded"></div>
+              <div className="h-16 bg-secondary rounded"></div>
             </CardContent>
           </Card>
         ))}
@@ -247,7 +247,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
                   {getChangeIndicator(metrics.vidasAtivas, previousMetrics?.vidasAtivas || 0)}
                 </div>
               </div>
-              <Users className="h-12 w-12 text-blue-600" />
+              <Users className="h-12 w-12 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -266,7 +266,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
                   Média por vida: {formatCurrency(metrics.custoMedioVida)}
                 </p>
               </div>
-              <DollarSign className="h-12 w-12 text-green-600" />
+              <DollarSign className="h-12 w-12 text-ok" />
             </div>
           </CardContent>
         </Card>
@@ -278,14 +278,14 @@ export const RealtimeDashboardMetrics: React.FC = () => {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Vencimentos (30 dias)</p>
                 <div className="flex items-center gap-2">
-                  <p className="text-3xl font-bold text-orange-600">{metrics.vencimentosProximos}</p>
+                  <p className="text-3xl font-bold text-warn">{metrics.vencimentosProximos}</p>
                   {getTrendIcon(metrics.vencimentosProximos, previousMetrics?.vencimentosProximos || 0)}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
                   Apólices vencendo
                 </p>
               </div>
-              <Clock className="h-12 w-12 text-orange-600" />
+              <Clock className="h-12 w-12 text-warn" />
             </div>
           </CardContent>
         </Card>
@@ -304,7 +304,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
                   Total no sistema
                 </p>
               </div>
-              <FileText className="h-12 w-12 text-purple-600" />
+              <FileText className="h-12 w-12 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -312,57 +312,57 @@ export const RealtimeDashboardMetrics: React.FC = () => {
 
       {/* Detalhes das solicitações */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-warn/30 bg-warn-bg">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-orange-600" />
+              <AlertTriangle className="h-8 w-8 text-warn" />
               <div>
-                <p className="text-2xl font-bold text-orange-700">
+                <p className="text-2xl font-bold text-warn">
                   {metrics.solicitacoesAbertas.pendentesRH}
                 </p>
-                <p className="text-sm text-orange-600">Aguardando RH</p>
+                <p className="text-sm text-warn">Aguardando RH</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-purple-200 bg-purple-50">
+        <Card className="border-primary/30 bg-soft">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Eye className="h-8 w-8 text-purple-600" />
+              <Eye className="h-8 w-8 text-primary" />
               <div>
-                <p className="text-2xl font-bold text-purple-700">
+                <p className="text-2xl font-bold text-primary">
                   {metrics.solicitacoesAbertas.pendentesAdmin}
                 </p>
-                <p className="text-sm text-purple-600">Aguardando Admin</p>
+                <p className="text-sm text-primary">Aguardando Admin</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-green-200 bg-green-50">
+        <Card className="border-ok/30 bg-ok-bg">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+              <CheckCircle className="h-8 w-8 text-ok" />
               <div>
-                <p className="text-2xl font-bold text-green-700">
+                <p className="text-2xl font-bold text-ok">
                   {metrics.solicitacoesAbertas.aprovadas}
                 </p>
-                <p className="text-sm text-green-600">Aprovadas</p>
+                <p className="text-sm text-ok">Aprovadas</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-red-200 bg-red-50">
+        <Card className="border-bad/30 bg-bad-bg">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-red-600" />
+              <AlertTriangle className="h-8 w-8 text-bad" />
               <div>
-                <p className="text-2xl font-bold text-red-700">
+                <p className="text-2xl font-bold text-bad">
                   {metrics.solicitacoesAbertas.recusadas}
                 </p>
-                <p className="text-sm text-red-600">Recusadas</p>
+                <p className="text-sm text-bad">Recusadas</p>
               </div>
             </div>
           </CardContent>
@@ -371,7 +371,7 @@ export const RealtimeDashboardMetrics: React.FC = () => {
 
       {/* Status de conexão */}
       <div className="flex items-center justify-center">
-        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-300">
+        <Badge variant="outline" className="bg-ok-bg text-ok border-ok/30">
           <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
           Sistema conectado em tempo real
         </Badge>

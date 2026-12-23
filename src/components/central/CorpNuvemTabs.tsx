@@ -279,9 +279,9 @@ export function CorpNuvemTabs() {
             {/* Tab Clientes */}
             <TabsContent value="clientes" className="mt-6">
           <Card className="border-border/50 shadow-sm">
-            <CardHeader className="bg-gradient-to-r from-blue-500/5 to-transparent">
+            <CardHeader className="bg-primary">
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-blue-500" />
+                <Users className="h-5 w-5 text-primary" />
                 Buscar Clientes
               </CardTitle>
               <CardDescription>
@@ -404,7 +404,7 @@ export function CorpNuvemTabs() {
           <Card className="border-border/50 shadow-sm">
             <CardHeader className="bg-gradient-to-r from-green-500/5 to-transparent">
               <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-green-500" />
+                <FileText className="h-5 w-5 text-ok" />
                 Consultar Produção
               </CardTitle>
               <CardDescription>

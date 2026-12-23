@@ -36,18 +36,18 @@ export function InfoModal({ isOpen, onClose }: InfoModalProps) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <CheckCircle className="h-5 w-5 text-green-500" />
+            <CheckCircle className="h-5 w-5 text-ok" />
             Renovação Solicitada
           </DialogTitle>
         </DialogHeader>
         
         <div className="space-y-4">
-          <div className="bg-green-50 p-4 rounded-lg border border-green-200 text-center">
-            <Clock className="h-8 w-8 text-green-600 mx-auto mb-3" />
-            <p className="text-green-800 font-medium">
+          <div className="bg-ok-bg p-4 rounded-lg border border-ok/30 text-center">
+            <Clock className="h-8 w-8 text-ok mx-auto mb-3" />
+            <p className="text-ok font-medium">
               Seu pedido de renovação foi enviado à seguradora.
             </p>
-            <p className="text-green-700 text-sm mt-2">
+            <p className="text-ok text-sm mt-2">
               Em até <strong>15 dias</strong> sua apólice será reemitida.
             </p>
           </div>

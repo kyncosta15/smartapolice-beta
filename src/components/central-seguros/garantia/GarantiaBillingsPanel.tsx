@@ -80,7 +80,7 @@ export function GarantiaBillingsPanel() {
   }, [statusFilter, policyFilter]);
 
   const getStatusBadge = (billing: Billing) => {
-    if (billing.paymentDate) return <Badge className="bg-emerald-500/15 text-emerald-700 border-emerald-200"><CheckCircle2 className="mr-1 size-3" />Pago</Badge>;
+    if (billing.paymentDate) return <Badge className="bg-ok-bg text-ok border-ok/30"><CheckCircle2 className="mr-1 size-3" />Pago</Badge>;
     if (billing.cancellationDate) return <Badge variant="secondary"><XCircle className="mr-1 size-3" />Cancelado</Badge>;
     if (billing.dayOfDelay > 0) return <Badge className="bg-destructive/15 text-destructive border-destructive/20"><AlertTriangle className="mr-1 size-3" />Vencido ({billing.dayOfDelay}d)</Badge>;
     return <Badge className="bg-primary/10 text-primary border-primary/20"><Clock className="mr-1 size-3" />Em aberto</Badge>;
@@ -145,7 +145,7 @@ export function GarantiaBillingsPanel() {
                 <div><p className="text-sm font-bold text-foreground">{formatCurrency(totalVencido)}</p><p className="text-[10px] text-muted-foreground">Vencido</p></div>
               </div>
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-emerald-500/10"><CheckCircle2 className="size-4 text-emerald-600" /></div>
+                <div className="p-1.5 rounded-md bg-ok-bg"><CheckCircle2 className="size-4 text-ok" /></div>
                 <div><p className="text-sm font-bold text-foreground">{formatCurrency(totalPago)}</p><p className="text-[10px] text-muted-foreground">Pago</p></div>
               </div>
             </div>

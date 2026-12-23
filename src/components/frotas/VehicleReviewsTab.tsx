@@ -153,7 +153,7 @@ export default function VehicleReviewsTab({ vehicleId, empresaId }: VehicleRevie
     <Card className="p-3 md:p-6">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-base md:text-lg font-semibold flex items-center gap-2">
-          <Wrench className="h-4 w-4 md:h-5 md:w-5 text-blue-600" />
+          <Wrench className="h-4 w-4 md:h-5 md:w-5 text-primary" />
           Revisões e Acompanhamento
         </h3>
         {!showForm && (
@@ -266,7 +266,7 @@ export default function VehicleReviewsTab({ vehicleId, empresaId }: VehicleRevie
               onClick={() => openEdit(r)}
             >
               <div className="flex items-center gap-2 flex-1 min-w-0">
-                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${r.realizada ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${r.realizada ? 'bg-ok-bg text-ok' : 'bg-warn-bg text-warn'}`}>
                   {r.realizada ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
                 </div>
                 <div className="min-w-0">
@@ -295,7 +295,7 @@ export default function VehicleReviewsTab({ vehicleId, empresaId }: VehicleRevie
                 {r.valor != null && (
                   <span className="font-medium">{formatCurrency(Number(r.valor))}</span>
                 )}
-                <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.realizada ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${r.realizada ? 'bg-ok-bg text-ok' : 'bg-warn-bg text-warn'}`}>
                   {r.realizada ? 'Realizada' : 'Pendente'}
                 </span>
                 <Button

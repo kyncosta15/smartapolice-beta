@@ -61,7 +61,7 @@ export const InfoCardV2: React.FC<InfoCardV2Props> = ({
                   className={cn(
                     'text-sm font-semibold text-right truncate',
                     row.mono && 'font-mono',
-                    row.warn ? 'text-amber-600 dark:text-amber-400' : 'text-foreground',
+                    row.warn ? 'text-warn' : 'text-foreground',
                   )}
                   title={typeof row.value === 'string' ? row.value : undefined}
                 >

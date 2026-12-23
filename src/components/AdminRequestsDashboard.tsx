@@ -141,13 +141,13 @@ export const AdminRequestsDashboard = () => {
 
   const getStatusBadge = (status: string) => {
     const statusMap = {
-      aprovado_rh: { label: 'Aprovado pelo RH', className: 'bg-green-100 text-green-800' },
-      em_validacao_adm: { label: 'Em Análise', className: 'bg-orange-100 text-orange-800' },
-      aprovado_adm: { label: 'Aprovado (Ticket)', className: 'bg-blue-100 text-blue-800' },
-      recusado_adm: { label: 'Recusado pela Adm', className: 'bg-red-100 text-red-800' }
+      aprovado_rh: { label: 'Aprovado pelo RH', className: 'bg-ok-bg text-ok' },
+      em_validacao_adm: { label: 'Em Análise', className: 'bg-warn-bg text-warn' },
+      aprovado_adm: { label: 'Aprovado (Ticket)', className: 'bg-soft text-primary' },
+      recusado_adm: { label: 'Recusado pela Adm', className: 'bg-bad-bg text-bad' }
     };
     
-    const config = statusMap[status as keyof typeof statusMap] || { label: status, className: 'bg-gray-100 text-gray-800' };
+    const config = statusMap[status as keyof typeof statusMap] || { label: status, className: 'bg-secondary text-foreground' };
     return <Badge className={config.className}>{config.label}</Badge>;
   };
 
@@ -180,7 +180,7 @@ export const AdminRequestsDashboard = () => {
         <CardContent>
           {requests.length === 0 ? (
             <div className="text-center py-12">
-              <Ticket className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <Ticket className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-lg font-medium mb-2">Nenhuma solicitação pendente</h3>
               <p className="text-muted-foreground">
                 As solicitações aprovadas pelo RH aparecerão aqui para sua aprovação final.
@@ -331,7 +331,7 @@ export const AdminRequestsDashboard = () => {
                     <h3 className="font-semibold mb-3">Histórico de Aprovações</h3>
                     <div className="space-y-2">
                       {requestDetail.approvals.map((approval: any) => (
-                        <div key={approval.id} className="bg-blue-50 p-3 rounded-lg">
+                        <div key={approval.id} className="bg-soft p-3 rounded-lg">
                           <div className="flex items-center justify-between">
                             <div>
                               <p className="font-medium">
@@ -341,7 +341,7 @@ export const AdminRequestsDashboard = () => {
                                 {new Date(approval.decided_at).toLocaleString('pt-BR')}
                               </p>
                             </div>
-                            <Badge className={approval.decision === 'aprovado' ? 'bg-green-100 dark:bg-green-950/40 text-green-800 dark:text-green-300' : 'bg-red-100 dark:bg-red-950/40 text-red-800 dark:text-red-300'}>
+                            <Badge className={approval.decision === 'aprovado' ? 'bg-ok-bg text-ok' : 'bg-bad-bg text-bad'}>
                               {approval.decision === 'aprovado' ? 'Aprovado' : 'Recusado'}
                             </Badge>
                           </div>

@@ -279,15 +279,15 @@ export function SendReportEmailModal({ open, onOpenChange }: SendReportEmailModa
           <div className="space-y-6 py-6">
             {/* Status do agendamento existente */}
             {existingSchedule && (
-              <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4">
+              <div className="bg-ok-bg border border-ok/30 rounded-xl p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg">
-                      <Calendar className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <div className="p-2 bg-ok-bg rounded-lg">
+                      <Calendar className="h-4 w-4 text-ok" />
                     </div>
                     <div>
-                      <p className="font-medium text-emerald-700 dark:text-emerald-300">Agendamento ativo</p>
-                      <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs mt-0.5">
+                      <p className="font-medium text-ok">Agendamento ativo</p>
+                      <div className="flex items-center gap-1.5 text-ok text-xs mt-0.5">
                         <Clock className="h-3 w-3" />
                         Próximo envio: {formatProximoEnvio(existingSchedule.proximo_envio)}
                       </div>
@@ -298,7 +298,7 @@ export function SendReportEmailModal({ open, onOpenChange }: SendReportEmailModa
                     size="sm"
                     onClick={handleDeleteSchedule}
                     disabled={isSaving}
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
+                    className="text-bad hover:text-bad hover:bg-bad-bg dark:hover:bg-bad-bg"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

@@ -80,11 +80,11 @@ export function DocumentsSection({ colaboradorId }: DocumentsSectionProps) {
 
   const getDocumentTypeColor = (tipo: string) => {
     const colors = {
-      'documento_pessoal': 'bg-blue-100 text-blue-800',
-      'comprovante_residencia': 'bg-green-100 text-green-800',
-      'comprovacao_vinculo': 'bg-purple-100 text-purple-800'
+      'documento_pessoal': 'bg-soft text-primary',
+      'comprovante_residencia': 'bg-ok-bg text-ok',
+      'comprovacao_vinculo': 'bg-soft text-primary'
     };
-    return colors[tipo as keyof typeof colors] || 'bg-gray-100 text-gray-800';
+    return colors[tipo as keyof typeof colors] || 'bg-secondary text-foreground';
   };
 
   const formatFileSize = (bytes?: number) => {

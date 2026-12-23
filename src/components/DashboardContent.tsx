@@ -458,10 +458,10 @@ export function DashboardContent() {
             activeSection={activeSection}
           />
 
-        <div className="w-full px-3 sm:px-4 lg:px-6 py-4 sm:py-6">
+        <div key={activeSection} className="sc-view mx-auto w-full max-w-[1360px] px-4 pb-8 pt-[18px] md:px-7 md:pb-10 md:pt-6">
           {/* Complete Dashboard Content */}
           {activeSection === 'dashboard' && (
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-3.5 sm:space-y-6">
               <CriticalAlerts
                 policies={normalizedPolicies}
                 antigas={enhancedDashboardStats.naoRenovadas}

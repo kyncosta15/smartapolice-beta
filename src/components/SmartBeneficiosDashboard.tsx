@@ -158,11 +158,11 @@ const getStatusColor = (status: string) => {
     case 'ativo': return 'bg-green-500';
     case 'inativo': return 'bg-gray-500';
     case 'pendente': return 'bg-yellow-500';
-    case 'recebido': return 'bg-blue-500';
+    case 'recebido': return 'bg-primary';
     case 'em_validacao': return 'bg-orange-500';
-    case 'em_execucao': return 'bg-purple-500';
+    case 'em_execucao': return 'bg-primary';
     case 'concluido': return 'bg-green-500';
-    case 'cancelado': return 'bg-red-500';
+    case 'cancelado': return 'bg-destructive';
     default: return 'bg-gray-500';
   }
 };
@@ -214,9 +214,9 @@ export const SmartBeneficiosDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+    <div className="min-h-screen bg-soft">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 p-3 sm:p-6">
+      <header className="bg-card border-b border-border p-3 sm:p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-full flex items-center justify-center">
@@ -234,16 +234,16 @@ export const SmartBeneficiosDashboard = () => {
           <div className="flex items-center gap-1 sm:gap-4">
             {/* Informações do usuário */}
             {user && profile && (
-              <div className="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1 sm:py-2 bg-gray-50 rounded-lg">
+              <div className="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1 sm:py-2 bg-background rounded-lg">
                 <Avatar className="h-6 w-6 sm:h-8 sm:w-8">
                   <AvatarFallback className="bg-primary text-white text-xs sm:text-sm">
                     {getInitials(profile.full_name || 'U')}
                   </AvatarFallback>
                 </Avatar>
                 <div className="text-xs sm:text-sm hidden md:block">
-                  <p className="font-medium text-gray-900">{profile.full_name}</p>
+                  <p className="font-medium text-foreground">{profile.full_name}</p>
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-500 hidden lg:block">{profile.email}</p>
+                    <p className="text-muted-foreground hidden lg:block">{profile.email}</p>
                     <Badge variant={profile.role === 'administrador' || (profile as any).role === 'corretora_admin' ? 'default' : 'secondary'} className="text-xs">
                       {profile.role === 'administrador' ? 'Administrador' : (profile as any).role === 'corretora_admin' ? 'Corretor Admin' : 'RH'}
                     </Badge>
@@ -256,13 +256,13 @@ export const SmartBeneficiosDashboard = () => {
               variant="outline" 
               size="sm" 
               onClick={handleLogout}
-              className="text-red-600 border-red-200 hover:bg-red-50 text-xs"
+              className="text-bad border-bad/30 hover:bg-bad-bg text-xs"
             >
               <LogOut className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
               <span className="hidden sm:block">Sair</span>
             </Button>
             
-            <Badge className="bg-green-100 text-green-800 border-green-300 text-xs hidden lg:block">
+            <Badge className="bg-ok-bg text-ok border-ok/30 text-xs hidden lg:block">
               {isLoading ? 'Carregando...' : 'SmartBenefícios Ativo'}
             </Badge>
           </div>
@@ -275,47 +275,47 @@ export const SmartBeneficiosDashboard = () => {
           <div className="relative mb-6">
             <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:grid-cols-7 bg-white/60 backdrop-blur-xl border border-white/20 shadow-lg shadow-black/5 rounded-2xl p-1 h-auto relative overflow-hidden">
               {/* Background blur effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-50/40 via-white/40 to-purple-50/40 rounded-2xl"></div>
+              <div className="absolute inset-0 bg-soft rounded-2xl"></div>
               
               <TabsTrigger 
                 value="dashboard" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Dashboard
               </TabsTrigger>
               <TabsTrigger 
                 value="colaboradores" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Colaboradores
               </TabsTrigger>
               <TabsTrigger 
                 value="solicitacoes" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Solicitações
               </TabsTrigger>
               <TabsTrigger 
                 value="protocolos" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Protocolos
               </TabsTrigger>
               <TabsTrigger 
                 value="admin" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Gestão
               </TabsTrigger>
               <TabsTrigger 
                 value="relatorios" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Relatórios
               </TabsTrigger>
               <TabsTrigger 
                 value="upload" 
-                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
+                className="text-xs sm:text-sm relative z-10 bg-transparent hover:bg-white/80 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-500 ease-out py-3 px-4 rounded-xl hover:scale-[1.02] active:scale-[0.98] font-medium backdrop-blur-sm border-0 data-[state=active]:shadow-blue-100/50"
               >
                 Upload
               </TabsTrigger>

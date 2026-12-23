@@ -23,12 +23,12 @@ const SEVERIDADE_META: Record<string, { label: string; color: string; icon: type
   },
   media: {
     label: 'Atenção',
-    color: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+    color: 'bg-warn-bg text-warn border-border',
     icon: AlertTriangle,
   },
   baixa: {
     label: 'Observação',
-    color: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
+    color: 'bg-soft text-primary border-border',
     icon: CheckCircle2,
   },
 };
@@ -111,7 +111,7 @@ export default function ConsultoriaParecerPage() {
             <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2">
               <TrendingDown className="size-3.5" /> Economia anual estimada
             </div>
-            <div className="text-2xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400">
+            <div className="text-2xl font-bold tracking-tight text-ok">
               {formatBRL(parecer.economia_anual_estimada)}
             </div>
           </Card>

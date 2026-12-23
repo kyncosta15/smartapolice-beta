@@ -40,7 +40,7 @@ export function DuplicateVehiclesModal({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-amber-500" />
+            <AlertTriangle className="h-5 w-5 text-warn" />
             <DialogTitle>Veículos Duplicados Detectados</DialogTitle>
           </div>
           <DialogDescription>
@@ -55,15 +55,15 @@ export function DuplicateVehiclesModal({
             {duplicates.map((duplicate, index) => (
               <div
                 key={index}
-                className="p-4 border border-amber-200 rounded-lg bg-amber-50/50"
+                className="p-4 border border-warn/30 rounded-lg bg-amber-50/50"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <Badge variant="outline" className="bg-white">
+                      <Badge variant="outline" className="bg-card">
                         {duplicate.placa}
                       </Badge>
-                      <span className="text-sm font-medium text-gray-900">
+                      <span className="text-sm font-medium text-foreground">
                         {duplicate.existingData?.marca || 'Marca não informada'}{' '}
                         {duplicate.existingData?.modelo || 'Modelo não informado'}
                       </span>
@@ -73,11 +73,11 @@ export function DuplicateVehiclesModal({
 
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div className="space-y-1">
-                    <div className="font-semibold text-gray-700 flex items-center gap-1">
-                      <CheckCircle className="h-3 w-3 text-green-600" />
+                    <div className="font-semibold text-foreground flex items-center gap-1">
+                      <CheckCircle className="h-3 w-3 text-ok" />
                       Dados Existentes no Banco
                     </div>
-                    <div className="pl-4 space-y-0.5 text-gray-600">
+                    <div className="pl-4 space-y-0.5 text-muted-foreground">
                       <div>Marca: {duplicate.existingData?.marca || '-'}</div>
                       <div>Modelo: {duplicate.existingData?.modelo || '-'}</div>
                       <div>Categoria: {duplicate.existingData?.categoria || '-'}</div>
@@ -87,11 +87,11 @@ export function DuplicateVehiclesModal({
                   </div>
 
                   <div className="space-y-1">
-                    <div className="font-semibold text-gray-700 flex items-center gap-1">
-                      <AlertTriangle className="h-3 w-3 text-amber-600" />
+                    <div className="font-semibold text-foreground flex items-center gap-1">
+                      <AlertTriangle className="h-3 w-3 text-warn" />
                       Dados da Nova Planilha
                     </div>
-                    <div className="pl-4 space-y-0.5 text-gray-600">
+                    <div className="pl-4 space-y-0.5 text-muted-foreground">
                       <div>Marca: {duplicate.newData?.marca || '-'}</div>
                       <div>Modelo: {duplicate.newData?.modelo || '-'}</div>
                       <div>Categoria: {duplicate.newData?.categoria || '-'}</div>
@@ -132,7 +132,7 @@ export function DuplicateVehiclesModal({
           </Button>
         </DialogFooter>
 
-        <div className="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800">
+        <div className="mt-2 p-3 bg-soft border border-primary/30 rounded-lg text-xs text-primary">
           <strong>Nota:</strong> Se escolher "Manter Dados Existentes", os veículos duplicados serão
           ignorados no upload. Se escolher "Sobrescrever", os dados atuais serão substituídos pelos
           dados da nova planilha.

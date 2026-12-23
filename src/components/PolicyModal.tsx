@@ -53,7 +53,7 @@ export const PolicyModal = ({ isOpen, onClose, policy }: PolicyModalProps) => {
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center space-x-2">
-            <Shield className="h-5 w-5 text-blue-600" />
+            <Shield className="h-5 w-5 text-primary" />
             <span>{isEditMode ? 'Editar Apólice' : 'Nova Apólice'}</span>
           </DialogTitle>
         </DialogHeader>
@@ -255,7 +255,7 @@ export const PolicyModal = ({ isOpen, onClose, policy }: PolicyModalProps) => {
 
                   <div>
                     <Label>Valor Mensal</Label>
-                    <div className="p-2 bg-gray-50 rounded-md">
+                    <div className="p-2 bg-background rounded-md">
                       <span className="font-medium">
                         R$ {formData.premium ? (parseFloat(formData.premium) / 12).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '0,00'}
                       </span>
@@ -314,7 +314,7 @@ export const PolicyModal = ({ isOpen, onClose, policy }: PolicyModalProps) => {
 
                   <div>
                     <Label>Dias para Vencimento</Label>
-                    <div className="p-2 bg-gray-50 rounded-md">
+                    <div className="p-2 bg-background rounded-md">
                       <span className="font-medium">
                         {formData.endDate ? 
                           Math.ceil((new Date(formData.endDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)) + ' dias'
@@ -342,7 +342,7 @@ export const PolicyModal = ({ isOpen, onClose, policy }: PolicyModalProps) => {
           <Button variant="outline" onClick={onClose}>
             Cancelar
           </Button>
-          <Button onClick={handleSave} className="bg-blue-600 hover:bg-blue-700">
+          <Button onClick={handleSave} className="bg-primary hover:bg-primary-hover">
             {isEditMode ? 'Salvar Alterações' : 'Criar Apólice'}
           </Button>
         </div>

@@ -37,15 +37,15 @@ const formatDate = (dateString: string) => {
 const getStatusIcon = (status: PlanilhaUpload['status']) => {
   switch (status) {
     case 'processando':
-      return <Clock className="h-4 w-4 text-yellow-500" />;
+      return <Clock className="h-4 w-4 text-warn" />;
     case 'processado':
-      return <CheckCircle className="h-4 w-4 text-green-500" />;
+      return <CheckCircle className="h-4 w-4 text-ok" />;
     case 'erro':
-      return <AlertCircle className="h-4 w-4 text-red-500" />;
+      return <AlertCircle className="h-4 w-4 text-bad" />;
     case 'cancelado':
-      return <XCircle className="h-4 w-4 text-gray-500" />;
+      return <XCircle className="h-4 w-4 text-muted-foreground" />;
     default:
-      return <Clock className="h-4 w-4 text-gray-500" />;
+      return <Clock className="h-4 w-4 text-muted-foreground" />;
   }
 };
 
@@ -134,7 +134,7 @@ export const PlanilhaHistorico = () => {
                 className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
               >
                 <div className="flex items-center space-x-4">
-                  <FileSpreadsheet className="h-8 w-8 text-blue-500" />
+                  <FileSpreadsheet className="h-8 w-8 text-primary" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground truncate">
                       {upload.nome_arquivo}
@@ -165,7 +165,7 @@ export const PlanilhaHistorico = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDelete(upload.id, upload.nome_arquivo)}
-                    className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                    className="text-bad hover:text-bad hover:bg-bad-bg"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

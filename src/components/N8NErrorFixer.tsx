@@ -171,7 +171,7 @@ export function N8NErrorFixer() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Bug className="h-5 w-5 text-orange-600" />
+            <Bug className="h-5 w-5 text-warn" />
             Corretor do Erro N8N
           </CardTitle>
           <CardDescription>
@@ -181,35 +181,35 @@ export function N8NErrorFixer() {
 
         <CardContent className="space-y-4">
           {/* Status do usuário */}
-          <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
+          <div className="flex items-center gap-2 p-3 bg-soft rounded-lg">
             <Badge variant={user?.id ? "default" : "destructive"}>
               {user?.id ? "Logado" : "Não logado"}
             </Badge>
             {user?.id && (
-              <span className="text-sm text-blue-700">
+              <span className="text-sm text-primary">
                 User ID que será resolvido: {user.id}
               </span>
             )}
           </div>
 
           {/* Dados problemáticos */}
-          <div className="p-3 bg-orange-50 border border-orange-200 rounded-lg">
-            <h4 className="font-semibold text-orange-700 mb-2">Problema Detectado:</h4>
-            <p className="text-sm text-orange-600 mb-2">
-              N8N está enviando dados com <code className="bg-orange-100 px-1 rounded">user_id: null</code>
+          <div className="p-3 bg-warn-bg border border-warn/30 rounded-lg">
+            <h4 className="font-semibold text-warn mb-2">Problema Detectado:</h4>
+            <p className="text-sm text-warn mb-2">
+              N8N está enviando dados com <code className="bg-warn-bg px-1 rounded">user_id: null</code>
             </p>
-            <div className="text-xs font-mono bg-white p-2 rounded border">
-              <span className="text-red-600">"user_id": null</span><br/>
-              <span className="text-gray-600">"segurado": "TULIO VILASBOAS REIS"</span><br/>
-              <span className="text-gray-600">"seguradora": "Liberty Seguros"</span><br/>
-              <span className="text-gray-600">...</span>
+            <div className="text-xs font-mono bg-card p-2 rounded border">
+              <span className="text-bad">"user_id": null</span><br/>
+              <span className="text-muted-foreground">"segurado": "TULIO VILASBOAS REIS"</span><br/>
+              <span className="text-muted-foreground">"seguradora": "Liberty Seguros"</span><br/>
+              <span className="text-muted-foreground">...</span>
             </div>
           </div>
 
           {/* Correção aplicada */}
-          <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-            <h4 className="font-semibold text-green-700 mb-2">Correção Aplicada:</h4>
-            <ul className="text-sm text-green-600 space-y-1">
+          <div className="p-3 bg-ok-bg border border-ok/30 rounded-lg">
+            <h4 className="font-semibold text-ok mb-2">Correção Aplicada:</h4>
+            <ul className="text-sm text-ok space-y-1">
               <li>• UserIdResolver agora resolve user_id automaticamente</li>
               <li>• Estratégias: usuário logado → e-mail → documento → sessão</li>
               <li>• Sistema robusto de persistência implementado</li>
@@ -239,9 +239,9 @@ export function N8NErrorFixer() {
 
           {/* Resultado */}
           {result?.success && (
-            <Card className="bg-green-50 border-green-200">
+            <Card className="bg-ok-bg border-ok/30">
               <CardHeader>
-                <CardTitle className="text-green-700 flex items-center gap-2">
+                <CardTitle className="text-ok flex items-center gap-2">
                   <CheckCircle className="h-5 w-5" />
                   ✅ Erro Corrigido com Sucesso!
                 </CardTitle>
@@ -253,9 +253,9 @@ export function N8NErrorFixer() {
                   <div><strong>Número:</strong> {result.policy.policyNumber}</div>
                   <div><strong>Prêmio:</strong> R$ {result.policy.premium?.toLocaleString('pt-BR')}</div>
                   <div><strong>Parcelas:</strong> {result.policy.installments}</div>
-                  <div className="pt-2 border-t border-green-200">
-                    <strong className="text-green-800">User ID Resolvido:</strong>
-                    <Badge variant="outline" className="ml-2 text-green-700 border-green-300">
+                  <div className="pt-2 border-t border-ok/30">
+                    <strong className="text-ok">User ID Resolvido:</strong>
+                    <Badge variant="outline" className="ml-2 text-ok border-ok/30">
                       {result.policy.resolvedUserId}
                     </Badge>
                   </div>
@@ -266,15 +266,15 @@ export function N8NErrorFixer() {
 
           {/* Erro */}
           {error && (
-            <Card className="bg-red-50 border-red-200">
+            <Card className="bg-bad-bg border-bad/30">
               <CardHeader>
-                <CardTitle className="text-red-700 flex items-center gap-2">
+                <CardTitle className="text-bad flex items-center gap-2">
                   <AlertCircle className="h-5 w-5" />
                   Erro Ainda Não Resolvido
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-red-600">{error}</p>
+                <p className="text-sm text-bad">{error}</p>
               </CardContent>
             </Card>
           )}

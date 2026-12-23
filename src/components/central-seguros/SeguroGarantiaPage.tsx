@@ -142,7 +142,7 @@ export function SeguroGarantiaPage() {
                 {connectionStatus === 'testing' ? (
                   <Loader2 className="size-3.5 text-primary animate-spin" />
                 ) : connectionStatus === 'connected' ? (
-                  <CheckCircle2 className="size-3.5 text-emerald-500" />
+                  <CheckCircle2 className="size-3.5 text-ok" />
                 ) : connectionStatus === 'error' ? (
                   <AlertCircle className="size-3.5 text-destructive" />
                 ) : (

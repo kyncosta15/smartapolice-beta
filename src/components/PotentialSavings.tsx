@@ -39,15 +39,15 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
 
   if (!savingsData || policies.length === 0) {
     return (
-      <Card className="bg-white border border-gray-200">
+      <Card className="bg-card border border-border">
         <CardContent className="flex flex-col items-center justify-center py-12">
-          <div className="p-3 bg-blue-50 rounded-full mb-4">
-            <Target className="h-8 w-8 text-blue-500" />
+          <div className="p-3 bg-soft rounded-full mb-4">
+            <Target className="h-8 w-8 text-primary" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Análise de Economia Potencial
           </h3>
-          <p className="text-center text-gray-600 mb-4 max-w-md">
+          <p className="text-center text-muted-foreground mb-4 max-w-md">
             Faça upload de apólices para calcular automaticamente oportunidades de economia
           </p>
         </CardContent>
@@ -73,10 +73,10 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-50 text-red-600 border-red-200';
-      case 'medium': return 'bg-orange-50 text-orange-600 border-orange-200';
-      case 'low': return 'bg-yellow-50 text-yellow-600 border-yellow-200';
-      default: return 'bg-gray-50 text-gray-600 border-gray-200';
+      case 'high': return 'bg-bad-bg text-bad border-bad/30';
+      case 'medium': return 'bg-warn-bg text-warn border-warn/30';
+      case 'low': return 'bg-warn-bg text-warn border-warn/30';
+      default: return 'bg-background text-muted-foreground border-border';
     }
   };
 
@@ -93,55 +93,55 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
     <div className="space-y-6">
       {/* Header KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+        <Card className="bg-soft border-ok/30">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-green-800">Economia Total</CardTitle>
-            <TrendingDown className="h-4 w-4 text-green-600" />
+            <CardTitle className="text-sm font-medium text-ok">Economia Total</CardTitle>
+            <TrendingDown className="h-4 w-4 text-ok" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-700">
+            <div className="text-2xl font-bold text-ok">
               R$ {breakdown.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-green-600 mt-1">Potencial anual</p>
+            <p className="text-xs text-ok mt-1">Potencial anual</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200">
+        <Card className="bg-card border border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Acima Referencial</CardTitle>
-            <DollarSign className="h-4 w-4 text-red-600" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Acima Referencial</CardTitle>
+            <DollarSign className="h-4 w-4 text-bad" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-gray-900">
+            <div className="text-2xl font-bold text-foreground">
               R$ {breakdown.aboveReference.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-gray-500 mt-1">Valores elevados</p>
+            <p className="text-xs text-muted-foreground mt-1">Valores elevados</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200">
+        <Card className="bg-card border border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Duplicadas</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-orange-600" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Duplicadas</CardTitle>
+            <AlertTriangle className="h-4 w-4 text-warn" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-gray-900">
+            <div className="text-2xl font-bold text-foreground">
               R$ {breakdown.duplicatedCoverage.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-gray-500 mt-1">Coberturas repetidas</p>
+            <p className="text-xs text-muted-foreground mt-1">Coberturas repetidas</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200">
+        <Card className="bg-card border border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Subutilizadas</CardTitle>
-            <Target className="h-4 w-4 text-yellow-600" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Subutilizadas</CardTitle>
+            <Target className="h-4 w-4 text-warn" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-gray-900">
+            <div className="text-2xl font-bold text-foreground">
               R$ {breakdown.underutilized.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-gray-500 mt-1">Baixo uso</p>
+            <p className="text-xs text-muted-foreground mt-1">Baixo uso</p>
           </CardContent>
         </Card>
       </div>
@@ -158,17 +158,17 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
-                <Target className="h-5 w-5 mr-2 text-blue-600" />
+                <Target className="h-5 w-5 mr-2 text-primary" />
                 Resumo da Análise
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <h4 className="font-semibold text-gray-800">Distribuição da Economia</h4>
+                  <h4 className="font-semibold text-foreground">Distribuição da Economia</h4>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Valores Acima Referencial</span>
+                      <span className="text-sm text-muted-foreground">Valores Acima Referencial</span>
                       <span className="font-semibold">
                         R$ {breakdown.aboveReference.toLocaleString('pt-BR')}
                       </span>
@@ -177,7 +177,7 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Coberturas Duplicadas</span>
+                      <span className="text-sm text-muted-foreground">Coberturas Duplicadas</span>
                       <span className="font-semibold">
                         R$ {breakdown.duplicatedCoverage.toLocaleString('pt-BR')}
                       </span>
@@ -186,7 +186,7 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Apólices Subutilizadas</span>
+                      <span className="text-sm text-muted-foreground">Apólices Subutilizadas</span>
                       <span className="font-semibold">
                         R$ {breakdown.underutilized.toLocaleString('pt-BR')}
                       </span>
@@ -195,9 +195,9 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
                   </div>
                 </div>
 
-                <div className="bg-blue-50 p-4 rounded-lg">
-                  <h4 className="font-semibold text-blue-800 mb-3">Insights Principais</h4>
-                  <div className="space-y-2 text-sm text-blue-700">
+                <div className="bg-soft p-4 rounded-lg">
+                  <h4 className="font-semibold text-primary mb-3">Insights Principais</h4>
+                  <div className="space-y-2 text-sm text-primary">
                     <p>• {recommendations.filter(r => r.priority === 'high').length} recomendações de alta prioridade</p>
                     <p>• {recommendations.filter(r => r.priority === 'medium').length} oportunidades de otimização</p>
                     <p>• Economia média por apólice: R$ {(breakdown.total / policies.length).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
@@ -213,36 +213,36 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">
-                <CheckCircle className="h-5 w-5 mr-2 text-green-600" />
+                <CheckCircle className="h-5 w-5 mr-2 text-ok" />
                 Recomendações de Otimização ({recommendations.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 {recommendations.map((rec, index) => (
-                  <div key={index} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                  <div key={index} className="border border-border rounded-lg p-4 hover:bg-background transition-colors">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-2">
                           {getPriorityIcon(rec.priority)}
-                          <h4 className="font-semibold text-gray-900">{rec.policyName}</h4>
+                          <h4 className="font-semibold text-foreground">{rec.policyName}</h4>
                           <Badge className={getPriorityColor(rec.priority)}>
                             {rec.priority === 'high' ? 'Alta' : rec.priority === 'medium' ? 'Média' : 'Baixa'}
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-600 mb-3">{rec.reason}</p>
+                        <p className="text-sm text-muted-foreground mb-3">{rec.reason}</p>
                         <div className="grid grid-cols-3 gap-4 text-sm">
                           <div>
-                            <span className="text-gray-500">Valor Atual:</span>
+                            <span className="text-muted-foreground">Valor Atual:</span>
                             <p className="font-semibold">R$ {rec.currentValue.toLocaleString('pt-BR')}</p>
                           </div>
                           <div>
-                            <span className="text-gray-500">Recomendado:</span>
-                            <p className="font-semibold text-blue-600">R$ {rec.recommendedValue.toLocaleString('pt-BR')}</p>
+                            <span className="text-muted-foreground">Recomendado:</span>
+                            <p className="font-semibold text-primary">R$ {rec.recommendedValue.toLocaleString('pt-BR')}</p>
                           </div>
                           <div>
-                            <span className="text-gray-500">Economia:</span>
-                            <p className="font-semibold text-green-600">R$ {rec.potentialSaving.toLocaleString('pt-BR')}</p>
+                            <span className="text-muted-foreground">Economia:</span>
+                            <p className="font-semibold text-ok">R$ {rec.potentialSaving.toLocaleString('pt-BR')}</p>
                           </div>
                         </div>
                       </div>
@@ -259,7 +259,7 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center">
-                  <PieChart className="h-5 w-5 mr-2 text-blue-600" />
+                  <PieChart className="h-5 w-5 mr-2 text-primary" />
                   Distribuição por Categoria
                 </CardTitle>
               </CardHeader>
@@ -291,7 +291,7 @@ export function PotentialSavings({ policies }: PotentialSavingsProps) {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center">
-                  <BarChart3 className="h-5 w-5 mr-2 text-green-600" />
+                  <BarChart3 className="h-5 w-5 mr-2 text-ok" />
                   Economia por Categoria
                 </CardTitle>
               </CardHeader>

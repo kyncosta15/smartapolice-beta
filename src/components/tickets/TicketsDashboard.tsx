@@ -29,10 +29,10 @@ export function TicketsDashboard() {
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold text-foreground dark:text-white">
               Sinistros & Assistências
             </h1>
-            <p className="text-slate-600 dark:text-slate-400">
+            <p className="text-muted-foreground">
               Gestão completa de sinistros e solicitações de assistência 24h
             </p>
           </div>
@@ -41,8 +41,8 @@ export function TicketsDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Card key={i} className="p-6 animate-pulse">
-              <div className="h-4 bg-slate-200 rounded w-3/4 mb-2"></div>
-              <div className="h-8 bg-slate-200 rounded w-1/2"></div>
+              <div className="h-4 bg-secondary rounded w-3/4 mb-2"></div>
+              <div className="h-8 bg-secondary rounded w-1/2"></div>
             </Card>
           ))}
         </div>
@@ -55,10 +55,10 @@ export function TicketsDashboard() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-foreground dark:text-white">
             Sinistros & Assistências
           </h1>
-          <p className="text-slate-600 dark:text-slate-400">
+          <p className="text-muted-foreground">
             Gestão completa de sinistros e solicitações de assistência 24h
           </p>
         </div>
@@ -73,21 +73,21 @@ export function TicketsDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Totais de Sinistros/Assistências */}
           <div 
-            className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 p-4 rounded-lg transition-colors"
+            className="cursor-pointer hover:bg-background dark:hover:bg-card p-4 rounded-lg transition-colors"
             onClick={() => handleCardClick()}
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                <AlertTriangle className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <div className="p-2 bg-soft rounded-lg">
+                <AlertTriangle className="h-5 w-5 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground dark:text-white">
                 Totais de Sinistros/Assistências
               </h3>
             </div>
-            <div className="text-3xl font-bold text-slate-900 dark:text-white mb-1">
+            <div className="text-3xl font-bold text-foreground dark:text-white mb-1">
               {stats.totalSinistros + stats.totalAssistencias}
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               {stats.sinistrosAbertos + stats.assistenciasAbertas} em aberto • {' '}
               {stats.sinistrosFinalizados + stats.assistenciasFinalizadas} finalizados
             </p>
@@ -95,21 +95,21 @@ export function TicketsDashboard() {
 
           {/* Últimos 60 dias */}
           <div 
-            className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 p-4 rounded-lg transition-colors"
+            className="cursor-pointer hover:bg-background dark:hover:bg-card p-4 rounded-lg transition-colors"
             onClick={() => setFilters(prev => ({ ...prev, periodo: 'ultimos_60' }))}
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
-                <Clock className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+              <div className="p-2 bg-soft rounded-lg">
+                <Clock className="h-5 w-5 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground dark:text-white">
                 Últimos 60 dias
               </h3>
             </div>
-            <div className="text-3xl font-bold text-slate-900 dark:text-white mb-1">
+            <div className="text-3xl font-bold text-foreground dark:text-white mb-1">
               {stats.totalUltimos60Dias}
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               tickets criados no período
             </p>
           </div>
@@ -118,7 +118,7 @@ export function TicketsDashboard() {
 
       {/* Cards de Sinistros */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+        <h2 className="text-lg font-semibold text-foreground dark:text-white mb-3">
           Sinistros
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -127,12 +127,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('sinistro')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <Car className="h-5 w-5 text-blue-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <Car className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Total de Sinistros
               </h3>
             </div>
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold text-primary">
               {stats.totalSinistros}
             </div>
           </Card>
@@ -142,12 +142,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('sinistro', 'aberto')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <AlertTriangle className="h-5 w-5 text-yellow-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <AlertTriangle className="h-5 w-5 text-warn" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Sinistros em Aberto
               </h3>
             </div>
-            <div className="text-2xl font-bold text-yellow-600">
+            <div className="text-2xl font-bold text-warn">
               {stats.sinistrosAbertos}
             </div>
           </Card>
@@ -157,12 +157,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('sinistro', 'finalizado')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <CheckCircle className="h-5 w-5 text-green-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <CheckCircle className="h-5 w-5 text-ok" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Sinistros Finalizados
               </h3>
             </div>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-ok">
               {stats.sinistrosFinalizados}
             </div>
           </Card>
@@ -171,7 +171,7 @@ export function TicketsDashboard() {
 
       {/* Cards de Assistências */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+        <h2 className="text-lg font-semibold text-foreground dark:text-white mb-3">
           Assistências
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -180,12 +180,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('assistencia')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <Wrench className="h-5 w-5 text-blue-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <Wrench className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Total de Assistências
               </h3>
             </div>
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold text-primary">
               {stats.totalAssistencias}
             </div>
           </Card>
@@ -195,12 +195,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('assistencia', 'aberto')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <Clock className="h-5 w-5 text-yellow-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <Clock className="h-5 w-5 text-warn" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Assistências em Aberto
               </h3>
             </div>
-            <div className="text-2xl font-bold text-yellow-600">
+            <div className="text-2xl font-bold text-warn">
               {stats.assistenciasAbertas}
             </div>
           </Card>
@@ -210,12 +210,12 @@ export function TicketsDashboard() {
             onClick={() => handleCardClick('assistencia', 'finalizado')}
           >
             <div className="flex items-center gap-3 mb-2">
-              <CheckCircle className="h-5 w-5 text-green-600" />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+              <CheckCircle className="h-5 w-5 text-ok" />
+              <h3 className="font-semibold text-foreground dark:text-white">
                 Assistências Finalizadas
               </h3>
             </div>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-ok">
               {stats.assistenciasFinalizadas}
             </div>
           </Card>
@@ -226,7 +226,7 @@ export function TicketsDashboard() {
       {showList && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-semibold text-foreground dark:text-white">
               Lista de Tickets
             </h2>
             <Button 

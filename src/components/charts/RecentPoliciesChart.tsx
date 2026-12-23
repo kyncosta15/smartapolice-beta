@@ -71,27 +71,27 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
     if (days < 0) {
       return <Badge variant="destructive">Vencida</Badge>;
     } else if (days <= 30) {
-      return <Badge variant="secondary" className="bg-orange-100 text-orange-700">Vencendo</Badge>;
+      return <Badge variant="secondary" className="bg-warn-bg text-warn">Vencendo</Badge>;
     } else {
-      return <Badge variant="default" className="bg-green-100 text-green-700">Vigente</Badge>;
+      return <Badge variant="default" className="bg-ok-bg text-ok">Vigente</Badge>;
     }
   };
 
   return (
     <div className="w-full">
       <CardHeader className="pb-4">
-        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-gray-900">
-          <FileText className="h-5 w-5 text-blue-600" />
+        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-foreground">
+          <FileText className="h-5 w-5 text-primary" />
           Novas Apólices (Últimos 30 dias)
         </CardTitle>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           {recentPolicies.length} apólices inseridas recentemente
         </p>
       </CardHeader>
 
       <CardContent className="pt-0">
         {recentPolicies.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-gray-500 bg-gray-50 rounded-lg">
+          <div className="flex flex-col items-center justify-center py-8 text-muted-foreground bg-background rounded-lg">
             <FileText className="h-8 w-8 mb-2 opacity-50" />
             <p className="text-center text-sm">
               Nenhuma apólice foi inserida nos últimos 30 dias
@@ -100,15 +100,15 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
         ) : (
           <div className="space-y-4">
             {recentPolicies.map((policy, index) => (
-              <Card key={policy.id || index} className="border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+              <Card key={policy.id || index} className="border border-border shadow-sm hover:shadow-md transition-shadow">
                 <CardContent className="p-4">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     {/* Nome da Apólice */}
                     <div className="flex-1">
-                      <h4 className="font-medium text-gray-900 mb-1">
+                      <h4 className="font-medium text-foreground mb-1">
                         {policy.name || `Apólice ${policy.policyNumber || 'S/N'}`}
                       </h4>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground">
                         {renderValueAsString(policy.insurer) || 'Seguradora não informada'}
                       </p>
                     </div>
@@ -118,10 +118,10 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
                       {/* Data de Inserção - ÍCONE ALTERADO */}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1 mb-1">
-                          <Calendar className="h-4 w-4 text-gray-400" />
-                          <span className="text-xs text-gray-500">Inserida</span>
+                          <Calendar className="h-4 w-4 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">Inserida</span>
                         </div>
-                        <p className="text-sm font-medium text-gray-900">
+                        <p className="text-sm font-medium text-foreground">
                           {formatDate(policy.extractedAt)}
                         </p>
                       </div>
@@ -129,10 +129,10 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
                       {/* Valor - ÍCONE ALTERADO */}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1 mb-1">
-                          <DollarSign className="h-4 w-4 text-gray-400" />
-                          <span className="text-xs text-gray-500">Valor</span>
+                          <DollarSign className="h-4 w-4 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">Valor</span>
                         </div>
-                        <p className={`text-sm font-medium text-green-600 ${isMobile ? 'break-words' : ''}`}>
+                        <p className={`text-sm font-medium text-ok ${isMobile ? 'break-words' : ''}`}>
                           {formatCurrency(policy.monthlyAmount || policy.premium || 0)}
                         </p>
                       </div>
@@ -140,10 +140,10 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
                       {/* Data de Vencimento - ÍCONE ALTERADO */}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1 mb-1">
-                          <Clock className="h-4 w-4 text-gray-400" />
-                          <span className="text-xs text-gray-500">Vencimento</span>
+                          <Clock className="h-4 w-4 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">Vencimento</span>
                         </div>
-                        <p className="text-sm font-medium text-gray-900">
+                        <p className="text-sm font-medium text-foreground">
                           {policy.endDate ? formatDate(policy.endDate) : 'N/A'}
                         </p>
                       </div>
@@ -151,7 +151,7 @@ export const RecentPoliciesChart = ({ policies }: RecentPoliciesChartProps) => {
                       {/* Status */}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1 mb-1">
-                          <span className="text-xs text-gray-500">Status</span>
+                          <span className="text-xs text-muted-foreground">Status</span>
                         </div>
                         {policy.endDate ? getExpirationBadge(policy.endDate) : (
                           <Badge variant="secondary">Sem data</Badge>

@@ -249,7 +249,7 @@ export function ClassificationCharts({
                               Vencida
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ok-bg text-ok text-[10px] font-semibold">
                               <CheckCircle2 className="h-3 w-3" />
                               Vigente
                             </span>
@@ -289,7 +289,7 @@ export function ClassificationCharts({
                         </div>
                         <div className="text-right">
                           <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Vencimento</p>
-                          <p className={`font-semibold tabular-nums mt-0.5 ${isExpired ? 'text-destructive' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                          <p className={`font-semibold tabular-nums mt-0.5 ${isExpired ? 'text-destructive' : 'text-ok'}`}>
                             {formatCalendarDatePtBr(policy.dueDate)}
                           </p>
                         </div>

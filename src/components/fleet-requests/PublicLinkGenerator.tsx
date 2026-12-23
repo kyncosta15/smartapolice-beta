@@ -84,15 +84,15 @@ export function PublicLinkGenerator({ open, onOpenChange }: PublicLinkGeneratorP
         <div className="space-y-6">
           {!generatedLink ? (
             <>
-              <Card className="bg-blue-50 border-blue-200">
+              <Card className="bg-soft border-primary/30">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Link className="h-4 w-4 text-blue-600" />
+                    <div className="w-8 h-8 bg-soft rounded-full flex items-center justify-center flex-shrink-0">
+                      <Link className="h-4 w-4 text-primary" />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="font-medium text-blue-900">Link Permanente para Solicitações</h3>
-                      <div className="text-sm text-blue-700 space-y-1">
+                      <h3 className="font-medium text-primary">Link Permanente para Solicitações</h3>
+                      <div className="text-sm text-primary space-y-1">
                         <p>• O link permite que outros setores solicitem alterações na frota</p>
                         <p>• Não é necessário fazer login para preencher o formulário</p>
                         <p>• Todas as solicitações passam por aprovação antes de serem executadas</p>
@@ -118,7 +118,7 @@ export function PublicLinkGenerator({ open, onOpenChange }: PublicLinkGeneratorP
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-medium">Link Permanente Gerado!</h3>
-                  <Badge variant="outline" className="gap-1 bg-green-50 text-green-700 border-green-200">
+                  <Badge variant="outline" className="gap-1 bg-ok-bg text-ok border-ok/30">
                     <Link className="h-3 w-3" />
                     Link Permanente
                   </Badge>
@@ -160,9 +160,9 @@ export function PublicLinkGenerator({ open, onOpenChange }: PublicLinkGeneratorP
                 </div>
 
                 {/* Informações do Token */}
-                <Card className="bg-green-50 border-green-200">
+                <Card className="bg-ok-bg border-ok/30">
                   <CardContent className="pt-6">
-                    <div className="text-sm text-green-700 space-y-1">
+                    <div className="text-sm text-ok space-y-1">
                       <div><strong>Token:</strong> {generatedLink.token}</div>
                       <div><strong>Status:</strong> Permanente - Não expira</div>
                     </div>

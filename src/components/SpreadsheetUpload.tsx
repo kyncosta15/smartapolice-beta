@@ -574,15 +574,15 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
             <div 
               className={`border-2 border-dashed rounded-lg p-8 text-center transition-all duration-200 ${
                 isDragOver 
-                  ? 'border-blue-400 bg-blue-50' 
-                  : 'border-gray-300 hover:border-gray-400'
+                  ? 'border-primary/30 bg-soft' 
+                  : 'border-border hover:border-gray-400'
               }`}
               onDrop={handleDrop}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
             >
               <FileSpreadsheet className={`h-16 w-16 mx-auto mb-4 ${
-                isDragOver ? 'text-blue-500' : 'text-gray-400'
+                isDragOver ? 'text-primary' : 'text-muted-foreground'
               }`} />
               <h3 className="text-lg font-medium mb-2">
                 {isDragOver ? 'Solte o arquivo aqui' : 'Selecione uma planilha'}
@@ -599,7 +599,7 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
               />
               <Button 
                 asChild 
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-primary hover:bg-primary-hover text-white"
                 disabled={isProcessing}
               >
                 <label htmlFor="file-input" className="cursor-pointer">
@@ -620,13 +620,13 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
           ) : (
             <div className="space-y-4">
               {/* Informações do arquivo */}
-              <div className="border rounded-lg p-6 bg-green-50 border-green-200">
+              <div className="border rounded-lg p-6 bg-ok-bg border-ok/30">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center space-x-3">
-                    <CheckCircle className="h-8 w-8 text-green-600" />
+                    <CheckCircle className="h-8 w-8 text-ok" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900">{file.name}</p>
-                      <div className="flex items-center mt-1 space-x-4 text-sm text-gray-500">
+                      <p className="text-sm font-medium text-foreground">{file.name}</p>
+                      <div className="flex items-center mt-1 space-x-4 text-sm text-muted-foreground">
                         <div className="flex items-center">
                           <HardDrive className="h-4 w-4 mr-1" />
                           {formatFileSize(file.size)}
@@ -646,7 +646,7 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
                       setPreviewData(null);
                       setShowPreview(false);
                     }}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-muted-foreground hover:text-muted-foreground"
                   >
                     <X className="h-4 w-4" />
                   </Button>
@@ -701,11 +701,11 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
 
                     {previewData.errors.length > 0 && (
                       <div>
-                        <h4 className="font-semibold text-red-600 flex items-center gap-2">
+                        <h4 className="font-semibold text-bad flex items-center gap-2">
                           <AlertCircle className="h-4 w-4" />
                           Avisos ({previewData.errors.length})
                         </h4>
-                        <div className="max-h-24 overflow-y-auto border rounded p-2 text-sm text-red-600 bg-red-50">
+                        <div className="max-h-24 overflow-y-auto border rounded p-2 text-sm text-bad bg-bad-bg">
                           {previewData.errors.slice(0, 3).map((error, idx) => (
                             <div key={idx} className="py-1">{error}</div>
                           ))}
@@ -723,7 +723,7 @@ Maria Santos,98765432100,maria@empresa.com,71988776655,1990-03-22,Coordenadora,R
                 <Button 
                   onClick={processAndSaveData}
                   disabled={isProcessing || !previewData}
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-primary hover:bg-primary-hover"
                 >
                   {isProcessing ? (
                     <>

@@ -49,10 +49,10 @@ export function LocationFilter({ onFilterChange }: LocationFilterProps) {
   };
 
   return (
-    <Card className="bg-white border border-gray-200">
+    <Card className="bg-card border border-border">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center text-sm font-medium">
-          <MapPin className="h-4 w-4 mr-2 text-blue-600" />
+          <MapPin className="h-4 w-4 mr-2 text-primary" />
           Filtros por Localização
         </CardTitle>
       </CardHeader>

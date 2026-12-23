@@ -98,14 +98,14 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
     const expiraEm = link.expira_em ? new Date(link.expira_em) : null;
 
     if (!link.ativo) {
-      return <Badge className="bg-gray-100 text-gray-800">Inativo</Badge>;
+      return <Badge className="bg-secondary text-foreground">Inativo</Badge>;
     }
     
     if (expiraEm && expiraEm < now) {
-      return <Badge className="bg-red-100 text-red-800">Expirado</Badge>;
+      return <Badge className="bg-bad-bg text-bad">Expirado</Badge>;
     }
 
-    return <Badge className="bg-green-100 text-green-800">Ativo</Badge>;
+    return <Badge className="bg-ok-bg text-ok">Ativo</Badge>;
   };
 
   const getSubmissoesCount = (linkId: string) => {
@@ -231,7 +231,7 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
         <CardContent>
           {colaboradorLinks.length === 0 ? (
             <div className="text-center py-8">
-              <Link className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <Link className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-lg font-medium mb-2">Nenhum link criado ainda</h3>
               <p className="text-muted-foreground mb-4">
                 Crie links personalizados para que colaboradores preencham informações
@@ -255,12 +255,12 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                           <div className="flex items-center gap-2">
-                            <Users className="h-4 w-4 text-blue-500" />
+                            <Users className="h-4 w-4 text-primary" />
                             <span>{getSubmissoesCount(link.id)} submissões</span>
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <Calendar className="h-4 w-4 text-green-500" />
+                            <Calendar className="h-4 w-4 text-ok" />
                             <span>
                               Criado em {new Date(link.created_at).toLocaleDateString('pt-BR')}
                             </span>
@@ -268,7 +268,7 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
 
                           {link.expira_em && (
                             <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4 text-orange-500" />
+                              <Clock className="h-4 w-4 text-warn" />
                               <span>
                                 Expira em {new Date(link.expira_em).toLocaleDateString('pt-BR')}
                               </span>
@@ -286,13 +286,13 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
 
                         <Separator />
 
-                        <div className="bg-gray-50 p-3 rounded-md">
+                        <div className="bg-background p-3 rounded-md">
                           <div className="flex items-center gap-2 mb-2">
                             <ExternalLink className="h-4 w-4" />
                             <span className="font-medium text-sm">Link do Formulário:</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <code className="bg-white px-2 py-1 rounded text-sm flex-1 overflow-hidden">
+                            <code className="bg-card px-2 py-1 rounded text-sm flex-1 overflow-hidden">
                               {`${window.location.origin}/colaborador/${link.link_token}`}
                             </code>
                             <Button 
@@ -338,7 +338,7 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
         <CardContent>
           {submissoes.length === 0 ? (
             <div className="text-center py-8">
-              <CheckCircle className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <CheckCircle className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Nenhuma submissão ainda</p>
             </div>
           ) : (
@@ -355,9 +355,9 @@ export const GeradorLinksColaborador = ({ colaboradorLinks, submissoes, isLoadin
                   </div>
                   <Badge 
                     className={
-                      submissao.status === 'recebida' ? 'bg-blue-100 text-blue-800' :
-                      submissao.status === 'processada' ? 'bg-green-100 text-green-800' :
-                      'bg-red-100 text-red-800'
+                      submissao.status === 'recebida' ? 'bg-soft text-primary' :
+                      submissao.status === 'processada' ? 'bg-ok-bg text-ok' :
+                      'bg-bad-bg text-bad'
                     }
                   >
                     {submissao.status}

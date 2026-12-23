@@ -397,7 +397,7 @@ export function NewPolicyManualModal({ open, onOpenChange, onSuccess }: NewPolic
                           variant="ghost"
                           size="sm"
                           onClick={() => handleRemoveCobertura(index)}
-                          className="h-10 w-10 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                          className="h-10 w-10 p-0 text-bad hover:text-bad hover:bg-bad-bg"
                         >
                           <X className="w-4 h-4" />
                         </Button>
@@ -409,7 +409,7 @@ export function NewPolicyManualModal({ open, onOpenChange, onSuccess }: NewPolic
             </div>
           </ScrollArea>
 
-          <div className="flex justify-between gap-3 p-6 border-t bg-gray-50">
+          <div className="flex justify-between gap-3 p-6 border-t bg-background">
             <Button
               type="button"
               variant="ghost"

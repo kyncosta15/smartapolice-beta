@@ -689,7 +689,7 @@ export function FrotasFipeNew({ veiculos, loading, hasActiveFilters = false, onV
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Card className="p-4">
             <div className="text-sm text-muted-foreground mb-1">Valorização Total</div>
-            <div className={`text-2xl font-bold ${stats.valorizacaoTotal >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+            <div className={`text-2xl font-bold ${stats.valorizacaoTotal >= 0 ? 'text-ok' : 'text-bad'}`}>
               R$ {Math.abs(stats.valorizacaoTotal).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
           </Card>
@@ -701,13 +701,13 @@ export function FrotasFipeNew({ veiculos, loading, hasActiveFilters = false, onV
           </Card>
           <Card className="p-4">
             <div className="text-sm text-muted-foreground mb-1">Valorizados</div>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-ok">
               {stats.veiculosValorizados}
             </div>
           </Card>
           <Card className="p-4">
             <div className="text-sm text-muted-foreground mb-1">Desvalorizados</div>
-            <div className="text-2xl font-bold text-red-600">
+            <div className="text-2xl font-bold text-bad">
               {stats.veiculosDesvalorizados}
             </div>
           </Card>

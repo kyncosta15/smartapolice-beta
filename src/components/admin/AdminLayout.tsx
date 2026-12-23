@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Crown, LogOut, CheckCircle, User, Mail, DatabaseZap, Webhook, Globe, Radio, LayoutDashboard, Sparkles, Workflow } from 'lucide-react';
 import { SmartApóliceLogo } from '@/components/SmartApoliceLogo';
 import { useAuth } from '@/contexts/AuthContext';
-import adminLogo from '@/assets/admin-sidebar-logo.png';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -70,11 +70,7 @@ function AdminSidebar() {
         {open ? (
           <SmartApóliceLogo size="md" showText={true} />
         ) : (
-          <img 
-            src={adminLogo} 
-            alt="RCaldas Admin" 
-            className="h-12 w-12 object-contain"
-          />
+<BrandLogo variant="symbol" className="h-7" />
         )}
       </SidebarHeader>
 

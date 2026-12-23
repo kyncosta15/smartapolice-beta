@@ -321,28 +321,28 @@ const NewSolicitacaoPage: React.FC = () => {
 
   if (protocolCode) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md border-green-200 bg-green-50">
+      <div className="min-h-screen bg-soft flex items-center justify-center p-4">
+        <Card className="w-full max-w-md border-ok/30 bg-ok-bg">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
               <div className="relative">
                 <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center">
                   <CheckCircle className="w-10 h-10 text-white" />
                 </div>
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-green-600 rounded-full flex items-center justify-center">
+                <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center">
                   <Shield className="w-4 h-4 text-white" />
                 </div>
               </div>
             </div>
-            <CardTitle className="text-green-800">Solicitação Enviada!</CardTitle>
+            <CardTitle className="text-ok">Solicitação Enviada!</CardTitle>
           </CardHeader>
           <CardContent className="text-center space-y-4">
-            <div className="p-4 bg-white rounded-lg border border-green-200">
-              <div className="text-sm text-green-700 mb-2">Seu protocolo:</div>
-              <div className="text-2xl font-bold text-green-800 font-mono">{protocolCode}</div>
+            <div className="p-4 bg-card rounded-lg border border-ok/30">
+              <div className="text-sm text-ok mb-2">Seu protocolo:</div>
+              <div className="text-2xl font-bold text-ok font-mono">{protocolCode}</div>
             </div>
             <Alert>
-              <AlertDescription className="text-green-700">
+              <AlertDescription className="text-ok">
                 Sua solicitação foi recebida e será analisada pelo RH. Guarde este protocolo para acompanhar o andamento.
               </AlertDescription>
             </Alert>
@@ -353,17 +353,17 @@ const NewSolicitacaoPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4">
+    <div className="min-h-screen bg-soft p-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Solicitação de Benefícios</h1>
-          <p className="text-gray-600">SmartBenefícios - Portal do Colaborador</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Solicitação de Benefícios</h1>
+          <p className="text-muted-foreground">SmartBenefícios - Portal do Colaborador</p>
         </div>
 
         {/* Progress Bar */}
         <div className="mb-8">
-          <div className="flex justify-between text-sm text-gray-500 mb-2">
+          <div className="flex justify-between text-sm text-muted-foreground mb-2">
             <span>Passo {Math.min(step + 1, 5)} de 5</span>
             <span>{Math.min(Math.round(((step + 1) / 5) * 100), 100)}%</span>
           </div>
@@ -372,9 +372,9 @@ const NewSolicitacaoPage: React.FC = () => {
 
         {/* Error Display */}
         {error && (
-          <Alert className="mb-6 border-red-200 bg-red-50">
+          <Alert className="mb-6 border-bad/30 bg-bad-bg">
             <AlertTriangle className="h-4 w-4" />
-            <AlertDescription className="text-red-800">{error}</AlertDescription>
+            <AlertDescription className="text-bad">{error}</AlertDescription>
           </Alert>
         )}
 
@@ -441,7 +441,7 @@ const NewSolicitacaoPage: React.FC = () => {
                     <div className="text-sm leading-relaxed">
                       <label htmlFor="lgpd" className="cursor-pointer">
                         Autorizo o tratamento dos meus dados pessoais conforme a{' '}
-                        <span className="text-blue-600 underline">Lei Geral de Proteção de Dados (LGPD)</span>{' '}
+                        <span className="text-primary underline">Lei Geral de Proteção de Dados (LGPD)</span>{' '}
                         para fins de processamento desta solicitação. *
                       </label>
                     </div>
@@ -456,30 +456,30 @@ const NewSolicitacaoPage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div 
                     className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
-                      formData.kind === 'inclusao' ? 'border-green-500 bg-green-50' : 'border-gray-200 hover:border-green-300'
+                      formData.kind === 'inclusao' ? 'border-ok/30 bg-ok-bg' : 'border-border hover:border-ok/30'
                     }`}
                     onClick={() => setFormData(prev => ({ ...prev, kind: 'inclusao' }))}
                   >
                     <div className="flex items-center space-x-3">
-                      <Users className="w-6 h-6 text-green-600" />
+                      <Users className="w-6 h-6 text-ok" />
                       <div>
                         <div className="font-semibold">Inclusão</div>
-                        <div className="text-sm text-gray-600">Adicionar beneficiários</div>
+                        <div className="text-sm text-muted-foreground">Adicionar beneficiários</div>
                       </div>
                     </div>
                   </div>
                   
                   <div 
                     className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
-                      formData.kind === 'exclusao' ? 'border-red-500 bg-red-50' : 'border-gray-200 hover:border-red-300'
+                      formData.kind === 'exclusao' ? 'border-bad/30 bg-bad-bg' : 'border-border hover:border-bad/30'
                     }`}
                     onClick={() => setFormData(prev => ({ ...prev, kind: 'exclusao' }))}
                   >
                     <div className="flex items-center space-x-3">
-                      <User className="w-6 h-6 text-red-600" />
+                      <User className="w-6 h-6 text-bad" />
                       <div>
                         <div className="font-semibold">Exclusão</div>
-                        <div className="text-sm text-gray-600">Remover beneficiários</div>
+                        <div className="text-sm text-muted-foreground">Remover beneficiários</div>
                       </div>
                     </div>
                   </div>
@@ -494,7 +494,7 @@ const NewSolicitacaoPage: React.FC = () => {
                   {/* Titular */}
                   <div 
                     className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
-                      formData.selectedPeople.titular ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300'
+                      formData.selectedPeople.titular ? 'border-primary/30 bg-soft' : 'border-border hover:border-primary/30'
                     }`}
                     onClick={() => setFormData(prev => ({
                       ...prev,
@@ -503,14 +503,14 @@ const NewSolicitacaoPage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
-                        <User className="w-5 h-5 text-blue-600" />
+                        <User className="w-5 h-5 text-primary" />
                         <div>
                           <div className="font-medium">{sessionData.employee.fullName}</div>
                           <Badge variant="outline">Titular</Badge>
                         </div>
                       </div>
                       {formData.selectedPeople.titular && (
-                        <CheckCircle className="w-5 h-5 text-blue-600" />
+                        <CheckCircle className="w-5 h-5 text-primary" />
                       )}
                     </div>
                   </div>
@@ -520,20 +520,20 @@ const NewSolicitacaoPage: React.FC = () => {
                     <div 
                       key={dep.id}
                       className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
-                        formData.selectedPeople.dependents.includes(dep.id) ? 'border-purple-500 bg-purple-50' : 'border-gray-200 hover:border-purple-300'
+                        formData.selectedPeople.dependents.includes(dep.id) ? 'border-primary/30 bg-soft' : 'border-border hover:border-primary/30'
                       }`}
                       onClick={() => toggleDependent(dep.id)}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
-                          <Heart className="w-5 h-5 text-purple-600" />
+                          <Heart className="w-5 h-5 text-primary" />
                           <div>
                             <div className="font-medium">{dep.full_name}</div>
                             <Badge variant="outline">{dep.relationship}</Badge>
                           </div>
                         </div>
                         {formData.selectedPeople.dependents.includes(dep.id) && (
-                          <CheckCircle className="w-5 h-5 text-purple-600" />
+                          <CheckCircle className="w-5 h-5 text-primary" />
                         )}
                       </div>
                     </div>
@@ -545,12 +545,12 @@ const NewSolicitacaoPage: React.FC = () => {
             {/* Step 3 - Documents */}
             {step === 3 && (
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                  <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                  <div className="text-lg font-medium text-gray-700 mb-2">
+                <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
+                  <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                  <div className="text-lg font-medium text-foreground mb-2">
                     Documentos Comprobatórios
                   </div>
-                  <div className="text-sm text-gray-500 mb-4">
+                  <div className="text-sm text-muted-foreground mb-4">
                     Faça upload dos documentos necessários (PDF, JPG, PNG, HEIC - máx. 10MB cada)
                   </div>
                   <Button variant="outline">
@@ -575,7 +575,7 @@ const NewSolicitacaoPage: React.FC = () => {
             {/* Step 4 - Review */}
             {step === 4 && sessionData && (
               <div className="space-y-6">
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-background p-4 rounded-lg">
                   <h3 className="font-semibold mb-3">Resumo da Solicitação</h3>
                   
                   <div className="space-y-2 text-sm">

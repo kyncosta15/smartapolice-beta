@@ -187,9 +187,9 @@ export const ExcluirColaboradorModal = ({ children }: ExcluirColaboradorModalPro
                              Tem certeza que deseja excluir permanentemente <strong>{selectedEmployees.size} colaborador(es)</strong>?
                            </p>
                            
-                           <div className="bg-red-50 border border-red-200 p-3 rounded-lg">
-                             <p className="font-semibold text-red-800 mb-2">⚠️ Esta ação é IRREVERSÍVEL e irá:</p>
-                             <ul className="text-sm text-red-700 space-y-1">
+                           <div className="bg-bad-bg border border-bad/30 p-3 rounded-lg">
+                             <p className="font-semibold text-bad mb-2">⚠️ Esta ação é IRREVERSÍVEL e irá:</p>
+                             <ul className="text-sm text-bad space-y-1">
                                <li>• Remover os colaboradores completamente do sistema</li>
                                <li>• Excluir todos os dependentes associados</li>
                                <li>• Apagar todo o histórico permanentemente</li>
@@ -198,7 +198,7 @@ export const ExcluirColaboradorModal = ({ children }: ExcluirColaboradorModalPro
                            </div>
                            
                            {selectedEmployees.size <= 5 && (
-                             <div className="bg-gray-50 border p-2 rounded text-xs">
+                             <div className="bg-background border p-2 rounded text-xs">
                                <p className="font-medium mb-1">Colaboradores selecionados:</p>
                                {filteredEmployees
                                  .filter(emp => selectedEmployees.has(emp.id))
@@ -267,7 +267,7 @@ export const ExcluirColaboradorModal = ({ children }: ExcluirColaboradorModalPro
                     </div>
 
                     {currentDeletionStep.includes('Excluindo colaboradores') && (
-                      <div className="text-xs text-orange-600 mt-2">
+                      <div className="text-xs text-warn mt-2">
                         ⚠️ Processo irreversível em andamento...
                       </div>
                     )}

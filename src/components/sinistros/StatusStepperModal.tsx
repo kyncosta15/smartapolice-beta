@@ -177,35 +177,35 @@ export function StatusStepperModal({
     // Gradientes elegantes baseados no esquema de cores
     const gradients: Record<string, string> = {
       // Sinistros
-      'aberto': 'bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700',
+      'aberto': 'bg-primary',
       'finalizado_com_indenizacao': 'bg-gradient-to-br from-green-500 via-green-600 to-emerald-700',
-      'na_oficina': 'bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900',
+      'na_oficina': 'bg-primary',
       'aguardando_peca': 'bg-gradient-to-br from-amber-800 via-amber-900 to-orange-900',
-      'aguardando_vistoria': 'bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300',
-      'aguardando_documento': 'bg-gradient-to-br from-gray-400 via-gray-500 to-gray-600',
-      'analise_seguradora': 'bg-gradient-to-br from-blue-800 via-blue-900 to-indigo-900',
-      'processo_liquidacao': 'bg-gradient-to-br from-orange-500 via-orange-600 to-red-600',
-      'finalizado_sem_indenizacao': 'bg-gradient-to-br from-gray-800 via-gray-900 to-black',
-      'finalizado_inatividade': 'bg-gradient-to-br from-red-500 via-red-600 to-red-700',
-      'carro_reserva': 'bg-gradient-to-br from-pink-200 via-pink-300 to-pink-400',
-      'lucros_cessantes': 'bg-gradient-to-br from-pink-400 via-pink-500 to-pink-600',
-      'dc_danos_corporais': 'bg-gradient-to-br from-teal-400 via-teal-500 to-cyan-600',
+      'aguardando_vistoria': 'bg-soft',
+      'aguardando_documento': 'bg-card',
+      'analise_seguradora': 'bg-primary',
+      'processo_liquidacao': 'bg-destructive',
+      'finalizado_sem_indenizacao': 'bg-card to-black',
+      'finalizado_inatividade': 'bg-destructive',
+      'carro_reserva': 'bg-primary',
+      'lucros_cessantes': 'bg-primary',
+      'dc_danos_corporais': 'bg-primary',
       'acordo': 'bg-gradient-to-br from-lime-400 via-lime-500 to-green-500',
-      'aguardando_reparo': 'bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900',
+      'aguardando_reparo': 'bg-primary',
       'finalizado_reparado': 'bg-gradient-to-br from-green-500 via-green-600 to-green-700',
       
       // Assistências
       'finalizado': 'bg-gradient-to-br from-green-500 via-green-600 to-emerald-700',
       'reembolso': 'bg-gradient-to-br from-green-300 via-green-400 to-emerald-500',
-      'aguardando_prestador': 'bg-gradient-to-br from-purple-600 via-purple-700 to-purple-800',
+      'aguardando_prestador': 'bg-primary',
       'atendimento_andamento': 'bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-500',
       'aguardando_documentos': 'bg-gradient-to-br from-lime-500 via-lime-600 to-green-600',
-      'saida_base': 'bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-800',
-      'aguardando_retorno': 'bg-gradient-to-br from-gray-500 via-gray-600 to-gray-700',
+      'saida_base': 'bg-primary',
+      'aguardando_retorno': 'bg-card',
       'vidros': 'bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-400',
     };
     
-    return gradients[status] || 'bg-gradient-to-br from-gray-400 via-gray-500 to-gray-600';
+    return gradients[status] || 'bg-card';
   };
 
   const getLastActivity = () => {
@@ -287,9 +287,9 @@ export function StatusStepperModal({
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg">
               {ticketType === 'sinistro' ? (
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+                <AlertTriangle className="h-5 w-5 text-bad" />
               ) : (
-                <Wrench className="h-5 w-5 text-blue-600" />
+                <Wrench className="h-5 w-5 text-primary" />
               )}
               {ticketType === 'sinistro' ? 'Sinistro' : 'Assistência'} #{ticketData?.id?.slice(0, 8)}
             </DialogTitle>
@@ -312,7 +312,7 @@ export function StatusStepperModal({
                 <div className="flex items-center gap-2">
                   <div className={cn(
                     "h-3 w-3 rounded-full",
-                    isFinalizado ? "bg-green-500" : isCancelado ? "bg-red-500" : "bg-blue-500"
+                    isFinalizado ? "bg-green-500" : isCancelado ? "bg-destructive" : "bg-primary"
                   )} />
                   <span className="font-semibold">
                     {ticketType === 'sinistro' ? 'Sinistro' : 'Assistência'}
@@ -328,7 +328,7 @@ export function StatusStepperModal({
                 <div
                   className={cn(
                     "h-full rounded-full transition-all duration-500",
-                    isFinalizado ? "bg-green-500" : isCancelado ? "bg-red-500" : "bg-blue-500"
+                    isFinalizado ? "bg-green-500" : isCancelado ? "bg-destructive" : "bg-primary"
                   )}
                   style={{ width: `${progress}%` }}
                 />
@@ -361,7 +361,7 @@ export function StatusStepperModal({
                         "hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
                         "disabled:cursor-not-allowed disabled:opacity-50",
                         step.completed
-                          ? "bg-gradient-to-br from-green-400 via-green-500 to-emerald-600 border-green-500 text-white hover:from-green-500 hover:via-green-600 hover:to-emerald-700 shadow-lg shadow-green-500/50"
+                          ? "bg-gradient-to-br from-green-400 via-green-500 to-emerald-600 border-ok/30 text-white hover:from-green-500 hover:via-green-600 hover:to-emerald-700 shadow-lg shadow-green-500/50"
                           : "bg-background border-muted-foreground/30 text-muted-foreground hover:border-primary hover:text-primary"
                       )}
                     >

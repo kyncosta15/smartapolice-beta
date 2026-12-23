@@ -158,7 +158,7 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
                   key={step.key}
                   className={cn(
                     "relative flex items-center gap-3 p-2.5 rounded-xl transition-all duration-300 cursor-pointer",
-                    status === 'completed' && "bg-gradient-to-r from-green-50 to-green-50/50 border border-green-200/50 shadow-sm",
+                    status === 'completed' && "bg-soft border border-border shadow-sm",
                     status === 'current' && "bg-gradient-to-r from-primary/15 to-primary/8 border border-primary/30 shadow-md ring-1 ring-primary/20",
                     status === 'pending' && "bg-muted/20 hover:bg-muted/40 border border-transparent",
                     isClickable && "active:scale-[0.98]"
@@ -175,7 +175,7 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
                     </div>
                     <div className={cn(
                       "w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-300 shadow-sm",
-                      status === 'completed' && "border-green-500 bg-gradient-to-br from-green-500 to-green-600",
+                      status === 'completed' && "border-ok/30 bg-gradient-to-br from-green-500 to-green-600",
                       status === 'current' && "border-primary bg-gradient-to-br from-primary to-primary/90 shadow-lg",
                       status === 'pending' && "border-muted-foreground/30 bg-background"
                     )}>
@@ -194,14 +194,14 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
                     <div className="flex items-center gap-2 mb-1">
                       <span className={cn(
                         "font-medium text-sm truncate",
-                        status === 'completed' && "text-green-800",
+                        status === 'completed' && "text-ok",
                         status === 'current' && "text-primary font-semibold",
                         status === 'pending' && "text-muted-foreground"
                       )}>
                         {step.label}
                       </span>
                       {status === 'completed' && (
-                        <CheckCircle className="w-3.5 h-3.5 text-green-600 flex-shrink-0" />
+                        <CheckCircle className="w-3.5 h-3.5 text-ok flex-shrink-0" />
                       )}
                       {status === 'current' && (
                         <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse flex-shrink-0" />
@@ -213,7 +213,7 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
                         variant="outline"
                         className={cn(
                           "text-xs h-5 px-2 border transition-colors",
-                          status === 'completed' && "bg-green-50 border-green-300 text-green-700",
+                          status === 'completed' && "bg-ok-bg border-ok/30 text-ok",
                           status === 'current' && "bg-primary/10 border-primary/30 text-primary font-medium",
                           status === 'pending' && "bg-muted/30 border-muted text-muted-foreground"
                         )}
@@ -223,7 +223,7 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
                       
                       <div className="flex items-center gap-1 text-xs">
                         {status === 'completed' && (
-                          <span className="text-green-600 font-medium">Concluída</span>
+                          <span className="text-ok font-medium">Concluída</span>
                         )}
                         {status === 'current' && (
                           <span className="text-primary font-medium">Em andamento</span>
@@ -249,12 +249,12 @@ export const CompactStatusStepper: React.FC<StatusStepperProps> = ({
         <div className="border-t bg-gradient-to-r from-muted/10 to-muted/5">
           {/* SLA Warning - Enhanced */}
           {slaInfo?.isOverdue && (
-            <div className="p-3 bg-gradient-to-r from-red-50 to-red-50/50 border-b border-red-200/50">
+            <div className="p-3 bg-soft border-b border-border">
               <div className="flex items-center gap-2 text-sm">
-                <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
-                  <AlertCircle className="w-3.5 h-3.5 text-red-600" />
+                <div className="w-6 h-6 rounded-full bg-bad-bg flex items-center justify-center">
+                  <AlertCircle className="w-3.5 h-3.5 text-bad" />
                 </div>
-                <span className="text-red-700 font-medium">SLA em atraso</span>
+                <span className="text-bad font-medium">SLA em atraso</span>
               </div>
             </div>
           )}

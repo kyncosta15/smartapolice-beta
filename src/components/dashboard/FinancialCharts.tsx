@@ -23,9 +23,9 @@ export function FinancialCharts({ financialData }: FinancialChartsProps) {
 
   return (
     <Card>
-      <CardHeader className="border-b border-gray-100">
+      <CardHeader className="border-b border-border">
         <CardTitle className="flex items-center text-lg">
-          <DollarSign className="h-5 w-5 mr-2 text-green-600" />
+          <DollarSign className="h-5 w-5 mr-2 text-ok" />
           Top 5 - Apólices por Custo
         </CardTitle>
       </CardHeader>

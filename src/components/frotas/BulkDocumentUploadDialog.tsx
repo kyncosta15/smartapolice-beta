@@ -264,16 +264,16 @@ export function BulkDocumentUploadDialog({
             <>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Badge variant="secondary">{items.length} arquivo(s)</Badge>
-                <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200">
+                <Badge className="bg-ok-bg text-ok border-ok/30">
                   {matched} reconhecido(s)
                 </Badge>
                 {unmatched > 0 && (
-                  <Badge className="bg-amber-100 text-amber-800 border-amber-200">
+                  <Badge className="bg-warn-bg text-warn border-warn/30">
                     {unmatched} sem veículo
                   </Badge>
                 )}
                 {successCount > 0 && (
-                  <Badge className="bg-blue-100 text-blue-700 border-blue-200">
+                  <Badge className="bg-soft text-primary border-primary/30">
                     {successCount} enviado(s)
                   </Badge>
                 )}
@@ -323,7 +323,7 @@ export function BulkDocumentUploadDialog({
                           <Loader2 className="h-4 w-4 animate-spin text-primary" />
                         )}
                         {it.status === 'success' && (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <CheckCircle2 className="h-4 w-4 text-ok" />
                         )}
                         {it.status === 'error' && (
                           <AlertCircle className="h-4 w-4 text-destructive" />

@@ -176,12 +176,12 @@ export function FleetRequestApprovalActions({
             <DialogTitle className="flex items-center gap-2">
               {actionType === 'approve' ? (
                 <>
-                  <Check className="h-5 w-5 text-green-600" />
+                  <Check className="h-5 w-5 text-ok" />
                   Aprovar Solicitação
                 </>
               ) : (
                 <>
-                  <X className="h-5 w-5 text-red-600" />
+                  <X className="h-5 w-5 text-bad" />
                   Recusar Solicitação
                 </>
               )}
@@ -189,8 +189,8 @@ export function FleetRequestApprovalActions({
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="bg-gray-50 p-4 rounded-lg">
-              <div className="text-sm text-gray-600 space-y-1">
+            <div className="bg-background p-4 rounded-lg">
+              <div className="text-sm text-muted-foreground space-y-1">
                 <div><strong>Tipo:</strong> {request.tipo}</div>
                 <div><strong>Veículo:</strong> {request.placa || request.chassi || 'N/A'}</div>
                 <div><strong>Solicitante:</strong> {request.payload?.solicitante?.nome || 'N/A'}</div>
@@ -215,8 +215,8 @@ export function FleetRequestApprovalActions({
             </div>
 
             {actionType === 'approve' && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                <p className="text-green-800 text-sm">
+              <div className="bg-ok-bg border border-ok/30 rounded-lg p-3">
+                <p className="text-ok text-sm">
                   <strong>Atenção:</strong> Ao aprovar, a alteração será processada automaticamente no sistema.
                 </p>
               </div>

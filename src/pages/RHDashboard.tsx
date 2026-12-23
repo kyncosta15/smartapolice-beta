@@ -66,8 +66,8 @@ export default function RHDashboard() {
   if (error) {
     return (
       <div className="container mx-auto p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800">{error}</p>
+        <div className="bg-bad-bg border border-bad/30 rounded-lg p-4">
+          <p className="text-bad">{error}</p>
         </div>
       </div>
     );
@@ -202,7 +202,7 @@ export default function RHDashboard() {
             ) : (
               <div className="space-y-3">
                 {renewals.slice(0, 5).map(renewal => (
-                  <div key={renewal.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <div key={renewal.id} className="flex items-center justify-between p-3 bg-background rounded-lg">
                     <div className="flex-1">
                       <div className="font-medium">{renewal.employee_name}</div>
                       <div className="text-sm text-muted-foreground">
@@ -345,7 +345,7 @@ export default function RHDashboard() {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span>Custo Mensal:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="font-medium text-ok">
                       {formatCurrency(kpis.custoMensal * 0.76)} {/* 24% de economia */}
                     </span>
                   </div>
@@ -355,7 +355,7 @@ export default function RHDashboard() {
                   </div>
                   <div className="flex justify-between">
                     <span>Economia:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="font-medium text-ok">
                       {formatCurrency(kpis.custoMensal * 0.24)} /mês
                     </span>
                   </div>

@@ -114,10 +114,10 @@ export function StatusTooltip({
   status: 'success' | 'warning' | 'error' | 'info';
 }) {
   const statusColors = {
-    success: 'text-green-600 bg-green-50 border-green-200',
-    warning: 'text-amber-600 bg-amber-50 border-amber-200', 
-    error: 'text-red-600 bg-red-50 border-red-200',
-    info: 'text-blue-600 bg-blue-50 border-blue-200',
+    success: 'text-ok bg-ok-bg border-ok/30',
+    warning: 'text-warn bg-warn-bg border-warn/30', 
+    error: 'text-bad bg-bad-bg border-bad/30',
+    info: 'text-primary bg-soft border-primary/30',
   };
 
   return (

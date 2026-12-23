@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">Total de Contas</CardTitle>
-              <Building className="h-3 w-3 md:h-4 md:w-4 text-blue-600" />
+              <Building className="h-3 w-3 md:h-4 md:w-4 text-primary" />
             </CardHeader>
             <CardContent className="p-3 pt-0 md:p-6 md:pt-0">
               <div className="text-xl md:text-2xl font-bold">{filteredCompanies.length}</div>
@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
           >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">Total de Apólices</CardTitle>
-              <Shield className="h-3 w-3 md:h-4 md:w-4 text-purple-600" />
+              <Shield className="h-3 w-3 md:h-4 md:w-4 text-primary" />
             </CardHeader>
             <CardContent className="p-3 pt-0 md:p-6 md:pt-0">
               <div className="space-y-2">
@@ -355,7 +355,7 @@ export default function AdminDashboardPage() {
           <Card className="col-span-2 md:col-span-1">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">Total de Veículos</CardTitle>
-              <Car className="h-3 w-3 md:h-4 md:w-4 text-green-600" />
+              <Car className="h-3 w-3 md:h-4 md:w-4 text-ok" />
             </CardHeader>
             <CardContent className="p-3 pt-0 md:p-6 md:pt-0">
               <div className="text-xl md:text-2xl font-bold">
@@ -370,7 +370,7 @@ export default function AdminDashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">Sinistros</CardTitle>
-              <AlertTriangle className="h-3 w-3 md:h-4 md:w-4 text-red-600" />
+              <AlertTriangle className="h-3 w-3 md:h-4 md:w-4 text-bad" />
             </CardHeader>
             <CardContent className="p-3 pt-0 md:p-6 md:pt-0">
               <div className="text-xl md:text-2xl font-bold">{metrics.sinistros_total}</div>
@@ -383,7 +383,7 @@ export default function AdminDashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">Assistências</CardTitle>
-              <LifeBuoy className="h-3 w-3 md:h-4 md:w-4 text-orange-600" />
+              <LifeBuoy className="h-3 w-3 md:h-4 md:w-4 text-warn" />
             </CardHeader>
             <CardContent className="p-3 pt-0 md:p-6 md:pt-0">
               <div className="text-xl md:text-2xl font-bold">{metrics.assistencias_total}</div>
@@ -538,25 +538,25 @@ export default function AdminDashboardPage() {
                     <CardContent className="grid grid-cols-3 gap-3">
                       <div className="text-center">
                         <div className="text-xs text-muted-foreground mb-1">Usuários</div>
-                        <div className="text-lg font-semibold text-blue-600">{company.usuarios}</div>
+                        <div className="text-lg font-semibold text-primary">{company.usuarios}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs text-muted-foreground mb-1">Apólices</div>
-                        <div className="text-lg font-semibold text-purple-600">{company.apolices}</div>
+                        <div className="text-lg font-semibold text-primary">{company.apolices}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs text-muted-foreground mb-1">Veículos</div>
-                        <div className="text-lg font-semibold text-green-600">{company.veiculos}</div>
+                        <div className="text-lg font-semibold text-ok">{company.veiculos}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs text-muted-foreground mb-1">Sinistros</div>
-                        <div className={`text-lg font-semibold ${company.sinistros_abertos > 0 ? 'text-red-600' : 'text-gray-400'}`}>
+                        <div className={`text-lg font-semibold ${company.sinistros_abertos > 0 ? 'text-bad' : 'text-muted-foreground'}`}>
                           {company.sinistros_abertos}
                         </div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs text-muted-foreground mb-1">Assistências</div>
-                        <div className={`text-lg font-semibold ${company.assistencias_abertas > 0 ? 'text-orange-600' : 'text-gray-400'}`}>
+                        <div className={`text-lg font-semibold ${company.assistencias_abertas > 0 ? 'text-warn' : 'text-muted-foreground'}`}>
                           {company.assistencias_abertas}
                         </div>
                       </div>
@@ -640,25 +640,25 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="p-4 text-center cursor-pointer" onClick={() => setSelectedCompany(company)}>
-                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400 font-medium text-sm">
+                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-soft text-primary font-medium text-sm">
                               {company.usuarios}
                             </span>
                           </td>
                           <td className="p-4 text-center cursor-pointer" onClick={() => setSelectedCompany(company)}>
-                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-400 font-semibold text-sm">
+                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-soft text-primary font-semibold text-sm">
                               {company.apolices}
                             </span>
                           </td>
                           <td className="p-4 text-center cursor-pointer" onClick={() => setSelectedCompany(company)}>
-                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-green-500/10 text-green-700 dark:text-green-400 font-medium text-sm">
+                            <span className="inline-flex items-center justify-center h-8 px-3 rounded-full bg-ok-bg text-ok font-medium text-sm">
                               {company.veiculos}
                             </span>
                           </td>
                           <td className="p-4 text-center cursor-pointer" onClick={() => setSelectedCompany(company)}>
                             <span className={`inline-flex items-center justify-center h-8 px-3 rounded-full font-semibold text-sm ${
                               company.sinistros_abertos > 0 
-                                ? 'bg-red-500/10 text-red-700 dark:text-red-400' 
-                                : 'bg-gray-500/10 text-gray-600 dark:text-gray-400'
+                                ? 'bg-bad-bg text-bad' 
+                                : 'bg-gray-500/10 text-muted-foreground'
                             }`}>
                               {company.sinistros_abertos}
                             </span>
@@ -666,8 +666,8 @@ export default function AdminDashboardPage() {
                           <td className="p-4 text-center cursor-pointer" onClick={() => setSelectedCompany(company)}>
                             <span className={`inline-flex items-center justify-center h-8 px-3 rounded-full font-semibold text-sm ${
                               company.assistencias_abertas > 0 
-                                ? 'bg-orange-500/10 text-orange-700 dark:text-orange-400' 
-                                : 'bg-gray-500/10 text-gray-600 dark:text-gray-400'
+                                ? 'bg-warn-bg text-warn' 
+                                : 'bg-gray-500/10 text-muted-foreground'
                             }`}>
                               {company.assistencias_abertas}
                             </span>

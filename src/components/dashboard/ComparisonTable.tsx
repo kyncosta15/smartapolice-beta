@@ -22,8 +22,8 @@ function Variation({ current, previous }: { current?: number; previous?: number 
     rounded === 0
       ? 'text-muted-foreground'
       : rounded > 0
-        ? 'text-emerald-600 dark:text-emerald-400'
-        : 'text-rose-600 dark:text-rose-400';
+        ? 'text-ok'
+        : 'text-bad';
   return (
     <span className={`inline-flex items-center gap-0.5 font-medium ${cls}`}>
       <Icon className="size-3.5" />

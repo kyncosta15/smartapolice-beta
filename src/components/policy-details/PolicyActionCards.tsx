@@ -26,8 +26,8 @@ export function PolicyActionCards({ actions, onStatusChange }: PolicyActionCards
 
   if (actions.length === 0) {
     return (
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/5 border border-emerald-200">
-        <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+      <div className="flex items-center gap-3 p-4 rounded-xl bg-ok-bg border border-ok/30">
+        <CheckCircle2 className="h-5 w-5 text-ok shrink-0" />
         <div>
           <p className="text-sm font-semibold text-foreground">Tudo sob controle</p>
           <p className="text-xs text-muted-foreground">Nenhuma ação pendente no momento.</p>
@@ -75,7 +75,7 @@ export function PolicyActionCards({ actions, onStatusChange }: PolicyActionCards
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-        <AlertTriangle className="h-4 w-4 text-amber-500" />
+        <AlertTriangle className="h-4 w-4 text-warn" />
         Ações recomendadas
       </h3>
       <div className="space-y-2">
@@ -85,16 +85,16 @@ export function PolicyActionCards({ actions, onStatusChange }: PolicyActionCards
             className={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
               action.type === 'overdue'
                 ? 'bg-destructive/5 border-destructive/20'
-                : 'bg-amber-500/5 border-amber-200'
+                : 'bg-warn-bg border-warn/30'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className={`p-1.5 rounded-lg ${
-                action.type === 'overdue' ? 'bg-destructive/10' : 'bg-amber-500/10'
+                action.type === 'overdue' ? 'bg-destructive/10' : 'bg-warn-bg'
               }`}>
                 {action.type === 'overdue' 
                   ? <AlertTriangle className="h-4 w-4 text-destructive" />
-                  : <Clock className="h-4 w-4 text-amber-600" />
+                  : <Clock className="h-4 w-4 text-warn" />
                 }
               </div>
               <div className="min-w-0">

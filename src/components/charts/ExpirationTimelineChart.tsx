@@ -13,17 +13,17 @@ export const ExpirationTimelineChart = ({ policies = [] }: ExpirationTimelineCha
   const chartData = hasData ? generateChartData(policies) : getEmptyStateData();
 
   return (
-    <Card className="bg-white border-0 shadow-none">
+    <Card className="bg-card border-0 shadow-none">
       <CardHeader className="pb-6">
         <div className="flex items-center space-x-3">
-          <div className="p-2 bg-orange-50 rounded-lg">
-            <Calendar className="h-5 w-5 text-orange-600" />
+          <div className="p-2 bg-warn-bg rounded-lg">
+            <Calendar className="h-5 w-5 text-warn" />
           </div>
           <div>
-            <CardTitle className="text-xl font-semibold text-gray-900">
+            <CardTitle className="text-xl font-semibold text-foreground">
               Cronograma de Vencimentos
             </CardTitle>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               {hasData ? 'Apólices com vencimento nos próximos meses' : 'Aguardando dados para análise'}
             </p>
           </div>
@@ -83,17 +83,17 @@ export const ExpirationTimelineChart = ({ policies = [] }: ExpirationTimelineCha
           {!hasData && (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <p className="text-gray-400 text-sm">Faça upload de PDFs para ver os dados</p>
+                <p className="text-muted-foreground text-sm">Faça upload de PDFs para ver os dados</p>
               </div>
             </div>
           )}
         </div>
 
         {hasData && chartData.expirationData.some(item => item.vencimentos > 0) && (
-          <div className="mt-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
+          <div className="mt-4 p-3 bg-warn-bg rounded-lg border border-warn/30">
             <div className="flex items-center space-x-2">
-              <Calendar className="h-4 w-4 text-orange-600" />
-              <p className="text-sm text-orange-700 font-medium">
+              <Calendar className="h-4 w-4 text-warn" />
+              <p className="text-sm text-warn font-medium">
                 Atenção: Há apólices com vencimento próximo
               </p>
             </div>

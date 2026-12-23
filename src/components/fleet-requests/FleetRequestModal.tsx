@@ -427,7 +427,7 @@ export function FleetRequestModal({ open, onOpenChange }: FleetRequestModalProps
             <Card>
               <CardContent className="pt-6">
                 <h3 className="text-lg font-medium mb-4">Contato do Solicitante</h3>
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-background p-4 rounded-lg">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="font-medium">Nome:</span> {user?.name || 'N/A'}

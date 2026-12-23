@@ -44,24 +44,24 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
       title: 'Guincho',
       description: 'Solicitação de guincho para reboque do veículo',
       icon: Truck,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50 border-blue-200'
+      color: 'text-primary',
+      bgColor: 'bg-soft border-primary/30'
     },
     {
       id: 'vidro',
       title: 'Assistência de Vidro',
       description: 'Reparo ou substituição de vidros do veículo',
       icon: Shield,
-      color: 'text-green-600',
-      bgColor: 'bg-green-50 border-green-200'
+      color: 'text-ok',
+      bgColor: 'bg-ok-bg border-ok/30'
     },
     {
       id: 'residencial',
       title: 'Assistência Residencial',
       description: 'Serviços de assistência domiciliar',
       icon: Home,
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50 border-purple-200'
+      color: 'text-primary',
+      bgColor: 'bg-soft border-primary/30'
     }
   ];
 
@@ -224,9 +224,9 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
           {[...Array(3)].map((_, i) => (
             <Card key={i} className="animate-pulse">
               <CardContent className="p-6">
-                <div className="h-8 bg-gray-200 rounded w-1/2 mb-4"></div>
-                <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                <div className="h-8 bg-secondary rounded w-1/2 mb-4"></div>
+                <div className="h-4 bg-secondary rounded w-3/4 mb-2"></div>
+                <div className="h-4 bg-secondary rounded w-1/2"></div>
               </CardContent>
             </Card>
           ))}
@@ -239,8 +239,8 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground mb-2">Assistência 24 Horas</h2>
-        <p className="text-gray-600 dark:text-muted-foreground">
+        <h2 className="text-2xl font-bold text-foreground mb-2">Assistência 24 Horas</h2>
+        <p className="text-muted-foreground">
           Solicite assistência para guincho, vidros ou serviços residenciais
         </p>
       </div>
@@ -252,13 +252,13 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
           return (
             <Card key={service.id} className={`cursor-pointer transition-all hover:shadow-lg ${service.bgColor} dark:bg-card dark:border-border`}>
               <CardHeader className="text-center">
-                <div className="mx-auto w-16 h-16 bg-white dark:bg-background rounded-full flex items-center justify-center mb-4">
+                <div className="mx-auto w-16 h-16 bg-card rounded-full flex items-center justify-center mb-4">
                   <Icon className={`h-8 w-8 ${service.color}`} />
                 </div>
                 <CardTitle className="text-lg dark:text-foreground">{service.title}</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <p className="text-sm text-gray-600 dark:text-muted-foreground mb-4">
+                <p className="text-sm text-muted-foreground mb-4">
                   {service.description}
                 </p>
                 <Button 
@@ -279,17 +279,17 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
         <Card className="dark:bg-card dark:border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 dark:text-foreground">
-              <Phone className="h-5 w-5 text-green-600 dark:text-green-400" />
+              <Phone className="h-5 w-5 text-ok" />
               Central de Atendimento
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              <p className="text-2xl font-bold text-green-600 dark:text-green-400">0800 123 4567</p>
-              <p className="text-sm text-gray-600 dark:text-muted-foreground">
+              <p className="text-2xl font-bold text-ok">0800 123 4567</p>
+              <p className="text-sm text-muted-foreground">
                 Disponível 24 horas por dia, 7 dias por semana
               </p>
-              <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-muted-foreground">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4" />
                 <span>Tempo médio de resposta: 30 minutos</span>
               </div>
@@ -300,17 +300,17 @@ export function AssistenciaDashboard({ loading = false }: AssistenciaDashboardPr
         <Card className="dark:bg-card dark:border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 dark:text-foreground">
-              <MapPin className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <MapPin className="h-5 w-5 text-primary" />
               Cobertura
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               <p className="font-medium dark:text-foreground">Região Metropolitana</p>
-              <p className="text-sm text-gray-600 dark:text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Atendemos toda a região metropolitana e principais rodovias
               </p>
-              <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-muted-foreground">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Car className="h-4 w-4" />
                 <span>Raio de atendimento: 100km</span>
               </div>

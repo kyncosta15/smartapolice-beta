@@ -319,7 +319,7 @@ export function ManageCPFVinculosModal({ open, onOpenChange, onCPFsUpdated }: Ma
                     size="sm"
                     onClick={() => handleRemoveVinculo(vinculo.id)}
                     disabled={loading}
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="text-bad hover:text-bad hover:bg-bad-bg"
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -379,9 +379,9 @@ export function ManageCPFVinculosModal({ open, onOpenChange, onCPFsUpdated }: Ma
                       {documentInfo && (
                         <div className="absolute right-2 top-1/2 -translate-y-1/2">
                           {documentInfo.isValid ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-600" />
+                            <CheckCircle2 className="w-4 h-4 text-ok" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-red-600" />
+                            <XCircle className="w-4 h-4 text-bad" />
                           )}
                         </div>
                       )}
@@ -398,7 +398,7 @@ export function ManageCPFVinculosModal({ open, onOpenChange, onCPFsUpdated }: Ma
                     </Button>
                   </div>
                   {documentInfo && (
-                    <p className={`text-xs mt-1 ${documentInfo.isValid ? 'text-green-600' : 'text-red-600'}`}>
+                    <p className={`text-xs mt-1 ${documentInfo.isValid ? 'text-ok' : 'text-bad'}`}>
                       {documentInfo.isValid 
                         ? `✓ ${documentInfo.type} válido`
                         : `✗ ${documentInfo.type} inválido`
@@ -406,7 +406,7 @@ export function ManageCPFVinculosModal({ open, onOpenChange, onCPFsUpdated }: Ma
                     </p>
                   )}
                   {lookupResult.found && lookupResult.name && (
-                    <p className="text-xs mt-1 text-blue-600">
+                    <p className="text-xs mt-1 text-primary">
                       ✓ Encontrado: {lookupResult.name}
                     </p>
                   )}

@@ -262,13 +262,13 @@ export default function PublicFleetRequestPage() {
 
   if (tokenValid === null) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <div className="flex items-center justify-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             </div>
-            <p className="text-center text-gray-600 mt-4">Validando link...</p>
+            <p className="text-center text-muted-foreground mt-4">Validando link...</p>
           </CardContent>
         </Card>
       </div>
@@ -277,15 +277,15 @@ export default function PublicFleetRequestPage() {
 
   if (tokenValid === false) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <div className="text-center">
-              <AlertTriangle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              <AlertTriangle className="mx-auto h-12 w-12 text-bad mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 Link Inválido ou Expirado
               </h3>
-              <p className="text-gray-500 mb-4">
+              <p className="text-muted-foreground mb-4">
                 O link que você acessou não é válido ou já expirou.
               </p>
               <Button onClick={() => navigate('/auth/smartapolice')} variant="outline">
@@ -300,24 +300,24 @@ export default function PublicFleetRequestPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="w-full max-w-2xl">
           <CardContent className="pt-6">
             <div className="text-center">
-              <CheckCircle className="mx-auto h-16 w-16 text-green-500 mb-6" />
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <CheckCircle className="mx-auto h-16 w-16 text-ok mb-6" />
+              <h2 className="text-2xl font-bold text-foreground mb-4">
                 Solicitação Enviada com Sucesso!
               </h2>
-              <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
-                <p className="text-green-800 mb-2">
+              <div className="bg-ok-bg border border-ok/30 rounded-lg p-6 mb-6">
+                <p className="text-ok mb-2">
                   <strong>Protocolo:</strong> {protocolCode}
                 </p>
-                <p className="text-green-700 text-sm">
+                <p className="text-ok text-sm">
                   Guarde este número para acompanhar sua solicitação
                 </p>
               </div>
               
-              <div className="space-y-3 text-gray-600">
+              <div className="space-y-3 text-muted-foreground">
                 <div className="flex items-center justify-center gap-2">
                   <Clock className="h-4 w-4" />
                   <span>Sua solicitação será analisada em breve</span>
@@ -340,15 +340,15 @@ export default function PublicFleetRequestPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Car className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold text-gray-900">Solicitação de Alteração de Frota</h1>
+            <h1 className="text-3xl font-bold text-foreground">Solicitação de Alteração de Frota</h1>
           </div>
-          <div className="flex items-center justify-center gap-2 text-gray-600">
+          <div className="flex items-center justify-center gap-2 text-muted-foreground">
             <Building2 className="h-4 w-4" />
             <span>{companyName}</span>
           </div>
@@ -676,13 +676,13 @@ export default function PublicFleetRequestPage() {
                   
                   {/* Resumo dos arquivos anexados */}
                   {uploadedFiles.length > 0 && (
-                    <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                      <h5 className="text-sm font-medium text-blue-900 mb-2">
+                    <div className="mt-4 p-4 bg-soft border border-primary/30 rounded-lg">
+                      <h5 className="text-sm font-medium text-primary mb-2">
                         Arquivos que serão enviados ({uploadedFiles.length}):
                       </h5>
                       <div className="space-y-2">
                         {uploadedFiles.map((file, index) => (
-                          <div key={index} className="flex items-center justify-between text-xs text-blue-800">
+                          <div key={index} className="flex items-center justify-between text-xs text-primary">
                             <span className="truncate">{file.name}</span>
                             <span className="ml-2 flex-shrink-0">
                               {(file.size / 1024 / 1024).toFixed(2)} MB
@@ -690,7 +690,7 @@ export default function PublicFleetRequestPage() {
                           </div>
                         ))}
                       </div>
-                      <div className="text-xs text-blue-600 mt-2 pt-2 border-t border-blue-200">
+                      <div className="text-xs text-primary mt-2 pt-2 border-t border-primary/30">
                         Total: {(uploadedFiles.reduce((total, f) => total + f.size, 0) / 1024 / 1024).toFixed(2)} MB
                       </div>
                     </div>

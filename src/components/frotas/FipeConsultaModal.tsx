@@ -122,14 +122,14 @@ export function FipeConsultaModal({ open, onOpenChange, vehicle, onVehicleUpdate
 
     if (result.status === 'ok') {
       return (
-        <Badge className="bg-green-500/10 text-green-500 border-green-500/20">
+        <Badge className="bg-ok-bg text-ok border-border">
           <CheckCircle className="w-3 h-3 mr-1" />
           Padronizado FIPE ✓ ({confidencePercent}%)
         </Badge>
       );
     } else if (result.status === 'review') {
       return (
-        <Badge className="bg-yellow-500/10 text-yellow-500 border-yellow-500/20">
+        <Badge className="bg-warn-bg text-warn border-border">
           <AlertCircle className="w-3 h-3 mr-1" />
           Revisar
         </Badge>
@@ -234,7 +234,7 @@ export function FipeConsultaModal({ open, onOpenChange, vehicle, onVehicleUpdate
                     <div className="text-sm text-muted-foreground">Valor FIPE</div>
                     <div className="flex gap-2">
                       {result.fipeValue.used_year && (
-                        <span className="text-xs text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-1 rounded">
+                        <span className="text-xs text-primary bg-soft px-2 py-1 rounded">
                           Ano {result.fipeValue.used_year}
                         </span>
                       )}
@@ -254,7 +254,7 @@ export function FipeConsultaModal({ open, onOpenChange, vehicle, onVehicleUpdate
                       <span className="ml-2">• Código: {result.fipeValue.fipe_code}</span>
                     )}
                     {result.fipeValue.used_year && (
-                      <div className="mt-2 text-xs text-blue-600 dark:text-blue-400">
+                      <div className="mt-2 text-xs text-primary">
                         ℹ️ Valor referente ao ano {result.fipeValue.used_year} (ano mais próximo disponível)
                       </div>
                     )}
@@ -274,21 +274,21 @@ export function FipeConsultaModal({ open, onOpenChange, vehicle, onVehicleUpdate
 
               {/* Erro ao buscar valor FIPE */}
               {result.status === 'ok' && !result.fipeValue && !isLoading && result.error && (
-                <div className="bg-yellow-500/5 p-4 rounded-lg border border-yellow-500/20 space-y-3">
+                <div className="bg-warn-bg p-4 rounded-lg border border-border space-y-3">
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5" />
+                    <AlertCircle className="w-5 h-5 text-warn mt-0.5" />
                     <div className="flex-1">
-                      <div className="text-sm font-medium text-yellow-700 dark:text-yellow-400 mb-1">
+                      <div className="text-sm font-medium text-warn mb-1">
                         Valor FIPE não encontrado
                       </div>
-                      <div className="text-sm text-yellow-600 dark:text-yellow-500 whitespace-pre-wrap">
+                      <div className="text-sm text-warn whitespace-pre-wrap">
                         {result.error}
                       </div>
                     </div>
                   </div>
                   
                   {/* Dicas para resolver o problema */}
-                  <div className="text-sm text-muted-foreground bg-muted/30 p-3 rounded border border-yellow-500/10">
+                  <div className="text-sm text-muted-foreground bg-muted/30 p-3 rounded border border-border">
                     <p className="font-medium mb-2">💡 Possíveis causas:</p>
                     <ul className="list-disc list-inside space-y-1 text-xs">
                       <li>O modelo normalizado pode ter variação de nome na FIPE</li>
@@ -305,8 +305,8 @@ export function FipeConsultaModal({ open, onOpenChange, vehicle, onVehicleUpdate
 
               {/* Mensagem de Review */}
               {result.status === 'review' && result.normalized?.reason && (
-                <div className="bg-yellow-500/5 p-4 rounded-lg border border-yellow-500/20">
-                  <div className="text-sm font-medium text-yellow-700 dark:text-yellow-400">
+                <div className="bg-warn-bg p-4 rounded-lg border border-border">
+                  <div className="text-sm font-medium text-warn">
                     Motivo: {result.normalized.reason}
                   </div>
                 </div>

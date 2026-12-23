@@ -463,10 +463,10 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
   const totalValue = localInstallments.reduce((sum, inst) => sum + (inst.valor || 0), 0);
 
   return (
-    <Card className="border-0 shadow-lg rounded-xl bg-gradient-to-br from-amber-50 to-amber-100 overflow-hidden">
-      <CardHeader className="bg-white/80 backdrop-blur-sm border-b border-amber-200 pb-3 px-4 sm:px-6 pt-4">
-        <CardTitle className="flex items-center text-lg sm:text-xl font-bold text-amber-900 font-sf-pro">
-          <DollarSign className="h-5 w-5 sm:h-6 sm:w-6 mr-2 sm:mr-3 text-amber-600" />
+    <Card className="border-0 shadow-lg rounded-xl bg-soft overflow-hidden">
+      <CardHeader className="bg-white/80 backdrop-blur-sm border-b border-warn/30 pb-3 px-4 sm:px-6 pt-4">
+        <CardTitle className="flex items-center text-lg sm:text-xl font-bold text-warn font-sf-pro">
+          <DollarSign className="h-5 w-5 sm:h-6 sm:w-6 mr-2 sm:mr-3 text-warn" />
           Informações Financeiras
         </CardTitle>
       </CardHeader>
@@ -478,30 +478,30 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
           </p>
         </div>
         
-        <div className="bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-amber-100">
-          <label className="text-xs sm:text-sm font-medium text-amber-700 font-sf-pro block mb-1">Prêmio Mensal</label>
-          <p className="text-xl sm:text-2xl font-bold text-gray-900 font-sf-pro break-all">
+        <div className="bg-card rounded-xl p-3 sm:p-4 shadow-sm border border-warn/30">
+          <label className="text-xs sm:text-sm font-medium text-warn font-sf-pro block mb-1">Prêmio Mensal</label>
+          <p className="text-xl sm:text-2xl font-bold text-foreground font-sf-pro break-all">
             R$ {monthlyPremium.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
         </div>
 
         <HoverCard openDelay={300} closeDelay={100} onOpenChange={(open) => { if (open) loadHoverSummary(); }}>
           <HoverCardTrigger asChild>
-            <div role="button" tabIndex={0} className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-3 sm:p-4 shadow-sm border border-blue-100 cursor-default pointer-events-auto">
-              <label className="text-xs sm:text-sm font-medium text-blue-700 font-sf-pro flex items-center gap-2 mb-2">
+            <div role="button" tabIndex={0} className="bg-soft rounded-xl p-3 sm:p-4 shadow-sm border border-primary/30 cursor-default pointer-events-auto">
+              <label className="text-xs sm:text-sm font-medium text-primary font-sf-pro flex items-center gap-2 mb-2">
                 <Hash className="h-4 w-4" />
                 Parcelamento
               </label>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="bg-blue-600 text-white rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-bold text-lg sm:text-xl shadow-md shrink-0">
+                  <div className="bg-primary text-white rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-bold text-lg sm:text-xl shadow-md shrink-0">
                     {installmentsCount}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-base sm:text-lg font-bold text-gray-900 font-sf-pro">
+                    <p className="text-base sm:text-lg font-bold text-foreground font-sf-pro">
                       {installmentsCount}x parcelas
                     </p>
-                    <p className="text-xs sm:text-sm text-blue-600 font-sf-pro">
+                    <p className="text-xs sm:text-sm text-primary font-sf-pro">
                       Passe o mouse para ver resumo
                     </p>
                   </div>
@@ -512,14 +512,14 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                 <Button 
                   variant="ghost" 
                   size="sm"
-                  className="text-blue-600 hover:text-blue-700 hover:bg-blue-100 h-8 px-2"
+                  className="text-primary hover:text-primary hover:bg-soft h-8 px-2"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle className="flex items-center gap-2 text-blue-900">
+                  <DialogTitle className="flex items-center gap-2 text-primary">
                     <Calendar className="h-5 w-5" />
                     Editar Parcelas
                   </DialogTitle>
@@ -542,7 +542,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                     return (
                       <div 
                         key={index}
-                        className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100 hover:shadow-md transition-shadow"
+                        className="flex items-center justify-between p-3 bg-soft rounded-lg border border-primary/30 hover:shadow-md transition-shadow"
                       >
                         <div className="flex items-center gap-3">
                           <span
@@ -554,7 +554,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                             {/* Valor - Editável */}
                             {editingIndex === index && editField === 'valor' ? (
                               <div className="flex items-center gap-1">
-                                <span className="text-sm text-gray-500">R$</span>
+                                <span className="text-sm text-muted-foreground">R$</span>
                                 <Input
                                   autoFocus
                                   value={editValue}
@@ -566,7 +566,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                                 <Button
                                   size="icon"
                                   variant="ghost"
-                                  className="h-6 w-6 text-green-600 hover:text-green-700 hover:bg-green-50"
+                                  className="h-6 w-6 text-ok hover:text-ok hover:bg-ok-bg"
                                   onClick={() => handleConfirmEdit(index)}
                                 >
                                   <Check className="h-3.5 w-3.5" />
@@ -574,7 +574,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                                 <Button
                                   size="icon"
                                   variant="ghost"
-                                  className="h-6 w-6 text-red-600 hover:text-red-700 hover:bg-red-50"
+                                  className="h-6 w-6 text-bad hover:text-bad hover:bg-bad-bg"
                                   onClick={handleCancelEdit}
                                 >
                                   <X className="h-3.5 w-3.5" />
@@ -586,10 +586,10 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                                 onClick={() => handleStartEdit(index, valor)}
                                 className="flex items-center gap-1.5 group text-left"
                               >
-                                <span className="text-sm font-semibold text-gray-900">
+                                <span className="text-sm font-semibold text-foreground">
                                   R$ {Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </span>
-                                <Pencil className="h-3 w-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <Pencil className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                               </button>
                             )}
                             
@@ -607,7 +607,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                                 <Button
                                   size="icon"
                                   variant="ghost"
-                                  className="h-6 w-6 text-green-600 hover:text-green-700 hover:bg-green-50"
+                                  className="h-6 w-6 text-ok hover:text-ok hover:bg-ok-bg"
                                   onClick={() => handleConfirmEdit(index)}
                                 >
                                   <Check className="h-3.5 w-3.5" />
@@ -615,7 +615,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                                 <Button
                                   size="icon"
                                   variant="ghost"
-                                  className="h-6 w-6 text-red-600 hover:text-red-700 hover:bg-red-50"
+                                  className="h-6 w-6 text-bad hover:text-bad hover:bg-bad-bg"
                                   onClick={handleCancelEdit}
                                 >
                                   <X className="h-3.5 w-3.5" />
@@ -625,11 +625,11 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                               <button
                                 type="button"
                                 onClick={() => handleStartEditDate(index, vencimento || '')}
-                                className="text-xs flex items-center gap-1 text-blue-600 hover:text-blue-700 group cursor-pointer"
+                                className="text-xs flex items-center gap-1 text-primary hover:text-primary group cursor-pointer"
                               >
                                 <Calendar className="h-3 w-3" />
                                 {vencimento ? formatDatePtBr(vencimento) : 'Inserir data'}
-                                <Pencil className="h-2.5 w-2.5 text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <Pencil className="h-2.5 w-2.5 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                               </button>
                             )}
                           </div>
@@ -639,20 +639,20 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                   })}
                 </div>
                 
-                <div className="mt-4 pt-4 border-t border-gray-200">
+                <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-gray-700">Total:</span>
+                    <span className="text-sm font-semibold text-foreground">Total:</span>
                     <span className={cn(
                       "text-lg font-bold",
                       Math.abs(totalValue - premiumValue) > 0.01 && premiumValue > 0 
-                        ? "text-amber-600" 
-                        : "text-blue-900"
+                        ? "text-warn" 
+                        : "text-primary"
                     )}>
                       R$ {totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
                   {Math.abs(totalValue - premiumValue) > 0.01 && premiumValue > 0 && (
-                    <p className="text-xs text-amber-600 mt-1">
+                    <p className="text-xs text-warn mt-1">
                       ⚠️ Total difere do prêmio anual (R$ {premiumValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})
                     </p>
                   )}
@@ -663,7 +663,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
                     <Button
                       onClick={handleSaveInstallments}
                       disabled={isSaving}
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-primary hover:bg-primary-hover"
                     >
                       {isSaving ? (
                         <>
@@ -687,7 +687,7 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
           <HoverCardContent className="w-80 p-0 z-[100]" side="top" align="start">
             <div className="p-4 space-y-3">
               <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
-                <Hash className="h-4 w-4 text-blue-600" />
+                <Hash className="h-4 w-4 text-primary" />
                 Resumo do Parcelamento
               </h4>
               {hoverSummary ? (
@@ -726,11 +726,11 @@ export const FinancialInfoCard = ({ policy, onInstallmentsUpdate }: FinancialInf
         </HoverCard>
 
         {(policy.forma_pagamento || policy.paymentForm) && (
-          <div className="bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-amber-100">
-            <label className="text-xs sm:text-sm font-medium text-amber-700 font-sf-pro block mb-1">
+          <div className="bg-card rounded-xl p-3 sm:p-4 shadow-sm border border-warn/30">
+            <label className="text-xs sm:text-sm font-medium text-warn font-sf-pro block mb-1">
               Forma de Pagamento
             </label>
-            <p className="text-sm sm:text-base font-medium text-gray-900 font-sf-pro capitalize">
+            <p className="text-sm sm:text-base font-medium text-foreground font-sf-pro capitalize">
               {policy.forma_pagamento || policy.paymentForm}
             </p>
           </div>

@@ -4,142 +4,159 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Condor';
-  src: local('Condor'), local('Condor-Bold');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+  /* .sc-light fixa o tema claro nas páginas públicas (principal e login), como no protótipo */
+  :root,
+  .sc-light {
+    --background: 223 47% 97%;
+    --foreground: 218 17% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 218 17% 18%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 227 65% 13%;
+    --popover-foreground: 218 17% 18%;
+    --primary: 217 91% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 227 65% 13%;
-    --success: 38 35% 65%;
-    --success-foreground: 227 65% 13%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-    --off-white: 0 0% 98%;
-    --off-white-dark: 0 0% 94%;
+    --primary-hover: 218 91% 41%;
+    --secondary: 220 36% 95%;
+    --secondary-foreground: 218 17% 18%;
+    --muted: 220 36% 95%;
+    --muted-foreground: 222 11% 47%;
+    --accent: 219 91% 96%;
+    --accent-foreground: 218 17% 18%;
+    --destructive: 349 58% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 30% 93%;
+    --input: 225 14% 89%;
+    --ring: 217 91% 50%;
+    --success: 160 75% 29%;
+    --success-foreground: 0 0% 100%;
+    --chart-1: 217 91% 50%;
+    --chart-2: 218 17% 18%;
+    --chart-3: 217 93% 71%;
+    --chart-4: 218 92% 80%;
+    --chart-5: 218 94% 88%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 218 17% 18%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 223 47% 97%;
+    --sidebar-accent-foreground: 218 17% 18%;
+    --sidebar-border: 224 30% 93%;
+    --sidebar-ring: 217 91% 50%;
+    --off-white: 223 47% 97%;
+    --off-white-dark: 220 36% 95%;
     --brand-grad-start: var(--primary);
     --brand-grad-end: var(--primary);
-    --floral-white: 50 61% 95%;
-    --prussian-blue: 227 65% 13%;
+    --floral-white: 223 69% 95%;
+    --prussian-blue: 217 91% 50%;
 
-    /* Vínculo — Pessoa Física (azul) */
-    --pf-primary: 213 73% 54%;
-    --pf-bg: 213 73% 96%;
-    --pf-bg-hover: 213 73% 92%;
-    --pf-border: 213 73% 85%;
-    --pf-foreground: 213 73% 30%;
+    /* Protótipo SmartControl: apoio, trilhas e estados */
+    --soft: 219 91% 96%;
+    --track: 220 36% 95%;
+    --ok: 160 75% 29%;
+    --ok-bg: 156 43% 93%;
+    --bad: 349 58% 48%;
+    --bad-bg: 349 81% 96%;
+    --warn: 38 100% 30%;
+    --warn-bg: 41 100% 93%;
+    --tone-2: 217 93% 71%;
+    --tone-3: 218 94% 88%;
+    --public-bg: 223 69% 95%;
 
-    /* Vínculo — Pessoa Jurídica (roxo) */
-    --pj-primary: 245 58% 60%;
-    --pj-bg: 245 58% 96%;
-    --pj-bg-hover: 245 58% 92%;
-    --pj-border: 245 58% 85%;
-    --pj-foreground: 245 58% 35%;
+    /* Vínculo — Pessoa Física */
+    --pf-primary: 217 91% 50%;
+    --pf-bg: 219 91% 96%;
+    --pf-bg-hover: 219 91% 93%;
+    --pf-border: 218 94% 88%;
+    --pf-foreground: 218 91% 41%;
 
-    /* Accent icon (âmbar suave) */
-    --accent-icon: 35 90% 55%;
-    --accent-icon-bg: 35 90% 95%;
+    /* Vínculo — Pessoa Jurídica */
+    --pj-primary: 218 92% 80%;
+    --pj-bg: 220 36% 95%;
+    --pj-bg-hover: 220 36% 92%;
+    --pj-border: 224 30% 93%;
+    --pj-foreground: 218 17% 18%;
 
-    /* Report panel surfaces & primary tints (derived from Prussian Blue) */
-    --primary-bg: 227 50% 96%;
-    --primary-bg-strong: 227 50% 90%;
-    --primary-border: 227 50% 80%;
-    --surface-1: 210 40% 98%;
-    --surface-2: 210 40% 95%;
+    --accent-icon: 217 91% 50%;
+    --accent-icon-bg: 219 91% 96%;
+
+    --primary-bg: 219 91% 96%;
+    --primary-bg-strong: 218 94% 88%;
+    --primary-border: 218 92% 80%;
+    --surface-1: 223 47% 97%;
+    --surface-2: 220 36% 95%;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 217 33% 17%;
-    --card-foreground: 210 40% 98%;
-    --popover: 217 33% 17%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 20%;
-    --input: 217 33% 20%;
-    --ring: 217.2 91.2% 59.8%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 217.2 91.2% 59.8%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 20%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 220 26% 9%;
+    --foreground: 222 42% 95%;
+    --card: 219 25% 14%;
+    --card-foreground: 222 42% 95%;
+    --popover: 219 25% 14%;
+    --popover-foreground: 222 42% 95%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 58%;
+    --secondary: 220 22% 19%;
+    --secondary-foreground: 222 42% 95%;
+    --muted: 220 22% 19%;
+    --muted-foreground: 222 17% 65%;
+    --accent: 220 45% 19%;
+    --accent-foreground: 222 42% 95%;
+    --destructive: 349 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 221 22% 19%;
+    --input: 221 22% 24%;
+    --ring: 217 91% 50%;
+    --success: 159 59% 56%;
+    --success-foreground: 167 41% 13%;
+    --chart-1: 217 91% 50%;
+    --chart-2: 222 42% 95%;
+    --chart-3: 217 93% 71%;
+    --chart-4: 218 92% 80%;
+    --chart-5: 218 94% 88%;
+    --sidebar-background: 219 25% 14%;
+    --sidebar-foreground: 222 42% 95%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 26% 9%;
+    --sidebar-accent-foreground: 222 42% 95%;
+    --sidebar-border: 221 22% 19%;
+    --sidebar-ring: 217 91% 50%;
+    --off-white: 220 26% 9%;
+    --off-white-dark: 219 25% 14%;
 
-    /* Vínculo — Pessoa Física (dark) */
-    --pf-primary: 213 73% 60%;
-    --pf-bg: 213 50% 12%;
-    --pf-bg-hover: 213 50% 16%;
-    --pf-border: 213 73% 25%;
-    --pf-foreground: 213 73% 75%;
+    --soft: 220 45% 19%;
+    --track: 220 22% 19%;
+    --ok: 159 59% 56%;
+    --ok-bg: 167 41% 13%;
+    --bad: 351 100% 76%;
+    --bad-bg: 335 27% 17%;
+    --warn: 39 87% 65%;
+    --warn-bg: 41 56% 13%;
 
-    /* Vínculo — Pessoa Jurídica (dark) */
-    --pj-primary: 245 58% 70%;
-    --pj-bg: 245 40% 14%;
-    --pj-bg-hover: 245 40% 18%;
-    --pj-border: 245 58% 35%;
-    --pj-foreground: 245 58% 80%;
+    --pf-primary: 217 91% 50%;
+    --pf-bg: 220 45% 19%;
+    --pf-bg-hover: 220 45% 24%;
+    --pf-border: 220 45% 30%;
+    --pf-foreground: 218 94% 88%;
 
-    /* Accent icon (dark) */
-    --accent-icon: 35 90% 60%;
-    --accent-icon-bg: 35 50% 15%;
+    --pj-primary: 218 92% 80%;
+    --pj-bg: 220 22% 19%;
+    --pj-bg-hover: 220 22% 24%;
+    --pj-border: 221 22% 24%;
+    --pj-foreground: 222 42% 95%;
 
-    /* Report panel surfaces & primary tints (dark) */
-    --primary-bg: 222 47% 14%;
-    --primary-bg-strong: 222 47% 19%;
-    --primary-border: 217 33% 28%;
-    --surface-1: 222 47% 9%;
-    --surface-2: 222 47% 13%;
+    --accent-icon: 217 93% 71%;
+    --accent-icon-bg: 220 45% 19%;
+
+    --primary-bg: 220 45% 19%;
+    --primary-bg-strong: 220 45% 26%;
+    --primary-border: 220 45% 34%;
+    --surface-1: 220 26% 9%;
+    --surface-2: 219 25% 14%;
   }
 }
 
@@ -148,7 +165,8 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
   }
   
   /* Force Recharts SVG backgrounds to be transparent */
@@ -594,3 +612,126 @@
   animation: car-drive 1.1s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
+
+/* Entrada suave do conteúdo ao trocar de tela (protótipo: .view > *) */
+@keyframes sc-view-up {
+  from {
+    transform: translateY(14px);
+  }
+}
+.sc-view > * {
+  animation: sc-view-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-view > * {
+    animation: none;
+  }
+}
+
+/* Palco do veículo 3D (modal de detalhes do veículo) */
+.sc-stage {
+  position: relative;
+  height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #fff, #e4eafa 75%);
+  color: #272d37;
+}
+@media (min-width: 801px) {
+  .sc-stage {
+    height: 440px;
+  }
+}
+.dark .sc-stage {
+  background: radial-gradient(circle at 50% 35%, #2a3346, #151a25 75%);
+  color: #eef1f8;
+}
+.sc-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.sc-stage-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 11px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.sc-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(11, 99, 243, 0.45);
+}
+.sc-spot::after {
+  content: attr(data-t);
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  background: #fff;
+  color: #272d37;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: 0 4px 14px rgba(20, 40, 100, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.sc-spot:hover::after,
+.sc-spot:focus-visible::after,
+.sc-spot[aria-pressed='true']::after {
+  opacity: 1;
+}
+.sc-spot:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.sc-stage-part {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  width: min(290px, calc(100% - 28px));
+  background: rgba(255, 255, 255, 0.95);
+  color: #272d37;
+  border-radius: 14px;
+  padding: 13px 16px;
+  box-shadow: 0 10px 30px rgba(20, 40, 100, 0.14);
+}
+.sc-stage-part small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+.sc-stage-part b {
+  display: block;
+  margin: 3px 0;
+  font-weight: 600;
+}
+.sc-stage-part p {
+  font-size: 12px;
+  color: #6b7385;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-spot::after {
+    transition: none;
+  }
+}

@@ -278,7 +278,7 @@ export function EmployeeDetailsDrawer({ employeeId, onClose }: EmployeeDetailsDr
                 <Button 
                   variant="link" 
                   size="sm" 
-                  className="p-0 h-auto text-blue-600 text-sm break-all"
+                  className="p-0 h-auto text-primary text-sm break-all"
                   onClick={() => {
                     window.open(`/rh/empresas/${employee.company_id}`, '_blank');
                   }}

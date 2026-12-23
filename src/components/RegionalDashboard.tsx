@@ -56,41 +56,41 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center space-x-2">
-              <MapPin className="h-5 w-5 text-blue-600" />
+              <MapPin className="h-5 w-5 text-primary" />
               <span>Detalhes - {selectedData.name || selectedData.state}</span>
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-blue-600 font-medium">Apólices</p>
-                <p className="text-2xl font-bold text-blue-700">
+              <div className="bg-soft p-4 rounded-lg">
+                <p className="text-sm text-primary font-medium">Apólices</p>
+                <p className="text-2xl font-bold text-primary">
                   {selectedData.policies || selectedData.value}
                 </p>
               </div>
-              <div className="bg-green-50 p-4 rounded-lg">
-                <p className="text-sm text-green-600 font-medium">Receita</p>
-                <p className="text-2xl font-bold text-green-700">
+              <div className="bg-ok-bg p-4 rounded-lg">
+                <p className="text-sm text-ok font-medium">Receita</p>
+                <p className="text-2xl font-bold text-ok">
                   R$ {((selectedData.amount || selectedData.revenue || 0) / 1000).toFixed(0)}K
                 </p>
               </div>
-              <div className="bg-purple-50 p-4 rounded-lg">
-                <p className="text-sm text-purple-600 font-medium">Crescimento</p>
-                <p className="text-2xl font-bold text-purple-700">
+              <div className="bg-soft p-4 rounded-lg">
+                <p className="text-sm text-primary font-medium">Crescimento</p>
+                <p className="text-2xl font-bold text-primary">
                   +{selectedData.growth?.toFixed(1) || '12.5'}%
                 </p>
               </div>
-              <div className="bg-orange-50 p-4 rounded-lg">
-                <p className="text-sm text-orange-600 font-medium">Participação</p>
-                <p className="text-2xl font-bold text-orange-700">
+              <div className="bg-warn-bg p-4 rounded-lg">
+                <p className="text-sm text-warn font-medium">Participação</p>
+                <p className="text-2xl font-bold text-warn">
                   {selectedData.value || '45'}%
                 </p>
               </div>
             </div>
             
-            <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-2">Insights Regionais</h4>
-              <ul className="space-y-2 text-sm text-gray-600">
+            <div className="bg-background p-4 rounded-lg">
+              <h4 className="font-semibold text-foreground mb-2">Insights Regionais</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>• Região com maior potencial de crescimento nos próximos 6 meses</li>
                 <li>• Concentração de apólices corporativas acima da média nacional</li>
                 <li>• Oportunidade de expansão em seguros de vida e patrimonial</li>
@@ -106,14 +106,14 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white">
+        <Card className="bg-primary text-white">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-100 text-sm">Total de Regiões</p>
+                <p className="text-primary text-sm">Total de Regiões</p>
                 <p className="text-3xl font-bold">5</p>
               </div>
-              <MapPin className="h-8 w-8 text-blue-200" />
+              <MapPin className="h-8 w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -130,14 +130,14 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white">
+        <Card className="bg-primary text-white">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-purple-100 text-sm">Crescimento Médio</p>
+                <p className="text-primary text-sm">Crescimento Médio</p>
                 <p className="text-3xl font-bold">+12.8%</p>
               </div>
-              <TrendingUp className="h-8 w-8 text-purple-200" />
+              <TrendingUp className="h-8 w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -156,9 +156,9 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader>
-            <CardTitle className="text-lg font-semibold text-gray-900">Distribuição por Cidades</CardTitle>
+            <CardTitle className="text-lg font-semibold text-foreground">Distribuição por Cidades</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -189,9 +189,9 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-card border border-border shadow-sm hover:shadow-md transition-shadow">
           <CardHeader>
-            <CardTitle className="text-lg font-semibold text-gray-900">Performance por Estado</CardTitle>
+            <CardTitle className="text-lg font-semibold text-foreground">Performance por Estado</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -218,16 +218,16 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
         </Card>
       </div>
 
-      <Card className="bg-white border border-gray-200 shadow-sm">
+      <Card className="bg-card border border-border shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-gray-900">Análise Regional Detalhada</CardTitle>
+          <CardTitle className="text-lg font-semibold text-foreground">Análise Regional Detalhada</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {regionsData.map((region, index) => (
               <div 
                 key={region.name}
-                className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-all cursor-pointer hover:border-blue-300"
+                className="p-4 border border-border rounded-lg hover:shadow-md transition-all cursor-pointer hover:border-primary/30"
                 onClick={() => handleChartClick(region, 'regions')}
               >
                 <div className="flex items-center space-x-3 mb-3">
@@ -235,16 +235,16 @@ export function RegionalDashboard({ policies }: RegionalDashboardProps) {
                     className="w-4 h-4 rounded-full" 
                     style={{ backgroundColor: region.color }}
                   />
-                  <h4 className="font-semibold text-gray-800">{region.name}</h4>
+                  <h4 className="font-semibold text-foreground">{region.name}</h4>
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Participação:</span>
+                    <span className="text-muted-foreground">Participação:</span>
                     <span className="font-medium">{region.value}%</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Crescimento:</span>
-                    <span className="font-medium text-green-600">+{region.growth}%</span>
+                    <span className="text-muted-foreground">Crescimento:</span>
+                    <span className="font-medium text-ok">+{region.growth}%</span>
                   </div>
                 </div>
               </div>

@@ -85,11 +85,11 @@ export function SinistrosDetailsModal({
   const getModalIcon = () => {
     switch (filter) {
       case 'sinistro':
-        return <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />;
+        return <AlertTriangle className="h-5 w-5 text-bad" />;
       case 'assistencia':
-        return <Wrench className="h-5 w-5 text-green-600 dark:text-green-400" />;
+        return <Wrench className="h-5 w-5 text-ok" />;
       default:
-        return <BarChart3 className="h-5 w-5 text-blue-600 dark:text-blue-400" />;
+        return <BarChart3 className="h-5 w-5 text-primary" />;
     }
   };
 

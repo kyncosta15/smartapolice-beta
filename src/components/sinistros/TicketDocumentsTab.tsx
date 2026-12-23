@@ -201,10 +201,10 @@ export function TicketDocumentsTab({ ticketId, ticketType }: TicketDocumentsTabP
   const getFileIcon = (mimeType: string | null) => {
     if (!mimeType) return <File className="h-5 w-5" />;
     
-    if (mimeType.startsWith('image/')) return <ImageIcon className="h-5 w-5 text-blue-500" />;
-    if (mimeType.includes('pdf')) return <FileText className="h-5 w-5 text-red-500" />;
+    if (mimeType.startsWith('image/')) return <ImageIcon className="h-5 w-5 text-primary" />;
+    if (mimeType.includes('pdf')) return <FileText className="h-5 w-5 text-bad" />;
     if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) 
-      return <FileSpreadsheet className="h-5 w-5 text-green-500" />;
+      return <FileSpreadsheet className="h-5 w-5 text-ok" />;
     
     return <File className="h-5 w-5" />;
   };

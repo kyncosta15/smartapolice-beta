@@ -28,9 +28,9 @@ export function InstallmentsDashboard({ policies }: InstallmentsDashboardProps) 
     return (
       <Card>
         <CardContent className="text-center py-8">
-          <Calendar className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Nenhuma apólice encontrada</h3>
-          <p className="text-gray-500">As apólices aparecerão aqui quando forem processadas</p>
+          <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-medium text-foreground mb-2">Nenhuma apólice encontrada</h3>
+          <p className="text-muted-foreground">As apólices aparecerão aqui quando forem processadas</p>
         </CardContent>
       </Card>
     );

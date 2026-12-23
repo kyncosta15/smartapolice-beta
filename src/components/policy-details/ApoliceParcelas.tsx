@@ -60,7 +60,7 @@ export function ApoliceParcelas({ policyId }: ApoliceParcelasProps) {
         </CardTitle>
         {proximoVencimento && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-            <AlertCircle className="h-4 w-4 text-orange-500" />
+            <AlertCircle className="h-4 w-4 text-warn" />
             Próximo vencimento: {new Date(proximoVencimento.vencimento).toLocaleDateString('pt-BR')} — {formatCurrency(proximoVencimento.valor)}
           </div>
         )}
@@ -83,7 +83,7 @@ export function ApoliceParcelas({ policyId }: ApoliceParcelasProps) {
                 const isOverdue = vencDate < today && p.status_pagamento !== 'Pago';
                 
                 return (
-                  <tr key={p.id} className={`border-b last:border-0 ${isOverdue ? 'bg-red-50' : ''}`}>
+                  <tr key={p.id} className={`border-b last:border-0 ${isOverdue ? 'bg-bad-bg' : ''}`}>
                     <td className="py-2 pr-4 font-medium">{p.numero_parcela}</td>
                     <td className="py-2 pr-4">{vencDate.toLocaleDateString('pt-BR')}</td>
                     <td className="py-2 pr-4 text-right font-semibold">{formatCurrency(p.valor)}</td>

@@ -38,7 +38,7 @@ export function VehicleAssignmentIndicator({
       <Tooltip>
         <TooltipTrigger asChild>
           <span className="inline-flex items-center cursor-help">
-            <HardHat className="h-4 w-4 text-amber-500" />
+            <HardHat className="h-4 w-4 text-warn" />
           </span>
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-xs">

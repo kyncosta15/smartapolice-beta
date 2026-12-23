@@ -17,7 +17,7 @@ export const RequestsApprovalFlow: React.FC = () => {
       <div className="flex items-center justify-center py-12">
         <Card className="max-w-md">
           <CardContent className="p-6 text-center">
-            <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-yellow-500" />
+            <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-warn" />
             <h3 className="text-lg font-semibold mb-2">Perfil não encontrado</h3>
             <p className="text-muted-foreground">
               Não foi possível determinar suas permissões. Entre em contato com o suporte.
@@ -33,7 +33,7 @@ export const RequestsApprovalFlow: React.FC = () => {
       <div className="flex items-center justify-center py-12">
         <Card className="max-w-md">
           <CardContent className="p-6 text-center">
-            <Shield className="h-12 w-12 mx-auto mb-4 text-red-500" />
+            <Shield className="h-12 w-12 mx-auto mb-4 text-bad" />
             <h3 className="text-lg font-semibold mb-2">Acesso Negado</h3>
             <p className="text-muted-foreground">
               Você não tem permissão para acessar o sistema de aprovação de solicitações.

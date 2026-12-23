@@ -230,12 +230,12 @@ export function AdminPresenceDashboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-green-100 dark:bg-green-900/30 rounded-full p-3">
-                <Users className="h-5 w-5 text-green-600 dark:text-green-400" />
+              <div className="bg-ok-bg rounded-full p-3">
+                <Users className="h-5 w-5 text-ok" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Usuários Online</p>
-                <p className="text-2xl font-bold text-green-600">{data?.stats.online_users || 0}</p>
+                <p className="text-2xl font-bold text-ok">{data?.stats.online_users || 0}</p>
               </div>
             </div>
           </CardContent>
@@ -244,12 +244,12 @@ export function AdminPresenceDashboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-blue-100 dark:bg-blue-900/30 rounded-full p-3">
-                <Activity className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <div className="bg-soft rounded-full p-3">
+                <Activity className="h-5 w-5 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Sessões Ativas</p>
-                <p className="text-2xl font-bold text-blue-600">{data?.stats.online_sessions || 0}</p>
+                <p className="text-2xl font-bold text-primary">{data?.stats.online_sessions || 0}</p>
               </div>
             </div>
           </CardContent>
@@ -258,12 +258,12 @@ export function AdminPresenceDashboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-purple-100 dark:bg-purple-900/30 rounded-full p-3">
-                <Globe className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+              <div className="bg-soft rounded-full p-3">
+                <Globe className="h-5 w-5 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total IPs</p>
-                <p className="text-2xl font-bold text-purple-600">{data?.stats.total_ips || 0}</p>
+                <p className="text-2xl font-bold text-primary">{data?.stats.total_ips || 0}</p>
               </div>
             </div>
           </CardContent>
@@ -272,12 +272,12 @@ export function AdminPresenceDashboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-amber-100 dark:bg-amber-900/30 rounded-full p-3">
-                <TrendingUp className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+              <div className="bg-warn-bg rounded-full p-3">
+                <TrendingUp className="h-5 w-5 text-warn" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Novos IPs (24h)</p>
-                <p className="text-2xl font-bold text-amber-600">{data?.stats.new_ips_24h || 0}</p>
+                <p className="text-2xl font-bold text-warn">{data?.stats.new_ips_24h || 0}</p>
               </div>
             </div>
           </CardContent>
@@ -286,8 +286,8 @@ export function AdminPresenceDashboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="bg-gray-100 dark:bg-gray-800 rounded-full p-3">
-                <MapPin className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+              <div className="bg-secondary dark:bg-card rounded-full p-3">
+                <MapPin className="h-5 w-5 text-muted-foreground" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">IPs Recorrentes</p>
@@ -302,7 +302,7 @@ export function AdminPresenceDashboard() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Wifi className="h-4 w-4 text-green-500" />
+            <Wifi className="h-4 w-4 text-ok" />
             Online Agora
             <Badge variant="default" className="bg-green-500 ml-2">
               {data?.sessions_online.length || 0}

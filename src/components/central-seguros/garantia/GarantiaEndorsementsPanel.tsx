@@ -59,8 +59,8 @@ const getTypeIcon = (typeId?: number) => {
 
 const getTypeBadgeClass = (typeId?: number) => {
   if (!typeId) return 'bg-muted text-muted-foreground border-border';
-  if ([2, 3, 4].includes(typeId)) return 'bg-emerald-500/15 text-emerald-700 border-emerald-200';
-  if ([5, 10, 11].includes(typeId)) return 'bg-amber-500/15 text-amber-700 border-amber-200';
+  if ([2, 3, 4].includes(typeId)) return 'bg-ok-bg text-ok border-ok/30';
+  if ([5, 10, 11].includes(typeId)) return 'bg-warn-bg text-warn border-warn/30';
   if (typeId === 7) return 'bg-destructive/15 text-destructive border-destructive/20';
   if (typeId === 8) return 'bg-muted text-muted-foreground border-border';
   return 'bg-primary/10 text-primary border-primary/20';
@@ -167,11 +167,11 @@ export function GarantiaEndorsementsPanel() {
           {hasSynced && (
             <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 pt-2 border-t border-border">
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-emerald-500/10"><ArrowUp className="size-4 text-emerald-600" /></div>
+                <div className="p-1.5 rounded-md bg-ok-bg"><ArrowUp className="size-4 text-ok" /></div>
                 <div><p className="text-lg font-bold text-foreground">{aumentos}</p><p className="text-[10px] text-muted-foreground">Aumentos</p></div>
               </div>
               <div className="flex items-center gap-3 p-2">
-                <div className="p-1.5 rounded-md bg-amber-500/10"><ArrowDown className="size-4 text-amber-600" /></div>
+                <div className="p-1.5 rounded-md bg-warn-bg"><ArrowDown className="size-4 text-warn" /></div>
                 <div><p className="text-lg font-bold text-foreground">{reducoes}</p><p className="text-[10px] text-muted-foreground">Reduções / Cancel.</p></div>
               </div>
               <div className="flex items-center gap-3 p-2">

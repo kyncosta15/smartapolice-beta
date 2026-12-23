@@ -27,7 +27,7 @@ export function OverdueInstallmentsList({ overdueInstallments }: OverdueInstallm
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center">
-          <AlertTriangle className="h-5 w-5 mr-2 text-red-500" />
+          <AlertTriangle className="h-5 w-5 mr-2 text-bad" />
           Parcelas Vencidas
         </CardTitle>
       </CardHeader>
@@ -38,18 +38,18 @@ export function OverdueInstallmentsList({ overdueInstallments }: OverdueInstallm
             .slice(0, 6)
             .map((installment, index) => (
             <div key={`overdue-${index}`} 
-                 className="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                 className="flex items-center justify-between p-3 bg-bad-bg rounded-lg">
               <div className="flex-1">
                 <p className="font-medium text-sm">Parcela {installment.numero || 'N/A'}</p>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-muted-foreground">
                   {installment.policyName} • {installment.insurer}
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-red-600">
+                <p className="font-semibold text-bad">
                   {formatCurrency(installment.valor)}
                 </p>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-muted-foreground">
                   Venceu em {new Date(installment.data).toLocaleDateString('pt-BR')}
                 </p>
               </div>
@@ -57,7 +57,7 @@ export function OverdueInstallmentsList({ overdueInstallments }: OverdueInstallm
           ))}
         </div>
         {overdueInstallments.length > 6 && (
-          <p className="text-sm text-gray-500 mt-3 text-center">
+          <p className="text-sm text-muted-foreground mt-3 text-center">
             +{overdueInstallments.length - 6} parcelas vencidas adicionais
           </p>
         )}

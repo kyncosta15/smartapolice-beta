@@ -59,11 +59,11 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
   const getValorizacaoIcon = (preco_fipe: number, preco_nf: number) => {
     const diferenca = preco_fipe - preco_nf;
     if (diferenca > 0) {
-      return <TrendingUp className="h-4 w-4 text-green-600" />;
+      return <TrendingUp className="h-4 w-4 text-ok" />;
     } else if (diferenca < 0) {
-      return <TrendingDown className="h-4 w-4 text-red-600" />;
+      return <TrendingDown className="h-4 w-4 text-bad" />;
     } else {
-      return <Minus className="h-4 w-4 text-gray-400" />;
+      return <Minus className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -73,19 +73,19 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
     
     if (diferenca > 0) {
       return (
-        <Badge className="bg-green-100 text-green-800 border-green-200">
+        <Badge className="bg-ok-bg text-ok border-ok/30">
           +{percentual.toFixed(1)}%
         </Badge>
       );
     } else if (diferenca < 0) {
       return (
-        <Badge className="bg-red-100 text-red-800 border-red-200">
+        <Badge className="bg-bad-bg text-bad border-bad/30">
           {percentual.toFixed(1)}%
         </Badge>
       );
     } else {
       return (
-        <Badge className="bg-gray-100 text-gray-800 border-gray-200">
+        <Badge className="bg-secondary text-foreground border-border">
           0%
         </Badge>
       );
@@ -100,11 +100,11 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
           {[...Array(4)].map((_, i) => (
             <Card key={i} className="animate-pulse border-0 dark:border shadow-sm dark:bg-card">
               <CardHeader className="pb-2">
-                <div className="h-4 bg-gray-200 dark:bg-muted rounded w-24"></div>
+                <div className="h-4 bg-secondary dark:bg-muted rounded w-24"></div>
               </CardHeader>
               <CardContent>
-                <div className="h-8 bg-gray-200 dark:bg-muted rounded w-16 mb-2"></div>
-                <div className="h-3 bg-gray-200 dark:bg-muted rounded w-20"></div>
+                <div className="h-8 bg-secondary dark:bg-muted rounded w-16 mb-2"></div>
+                <div className="h-3 bg-secondary dark:bg-muted rounded w-20"></div>
               </CardContent>
             </Card>
           ))}
@@ -113,15 +113,15 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
         {/* Table Loading */}
         <Card className="border-0 dark:border shadow-sm dark:bg-card">
           <CardHeader>
-            <div className="h-6 bg-gray-200 dark:bg-muted rounded w-48"></div>
+            <div className="h-6 bg-secondary dark:bg-muted rounded w-48"></div>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className="animate-pulse flex space-x-4 p-4 border dark:border-border rounded-lg">
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 bg-gray-200 dark:bg-muted rounded w-3/4"></div>
-                    <div className="h-3 bg-gray-200 dark:bg-muted rounded w-1/2"></div>
+                    <div className="h-4 bg-secondary dark:bg-muted rounded w-3/4"></div>
+                    <div className="h-3 bg-secondary dark:bg-muted rounded w-1/2"></div>
                   </div>
                 </div>
               ))}
@@ -139,16 +139,16 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="border-0 dark:border shadow-sm dark:bg-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600 dark:text-muted-foreground">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 Valorização Total
               </CardTitle>
-              <DollarSign className="h-4 w-4 text-green-600 dark:text-green-400" />
+              <DollarSign className="h-4 w-4 text-ok" />
             </CardHeader>
             <CardContent>
-              <div className={`text-2xl font-bold ${stats.totalValorizacao >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+              <div className={`text-2xl font-bold ${stats.totalValorizacao >= 0 ? 'text-ok' : 'text-bad'}`}>
                 {formatCurrency(stats.totalValorizacao)}
               </div>
-              <p className="text-xs text-gray-500 dark:text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 diferença FIPE vs NF
               </p>
             </CardContent>
@@ -156,16 +156,16 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
 
           <Card className="border-0 dark:border shadow-sm dark:bg-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600 dark:text-muted-foreground">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 Média Percentual
               </CardTitle>
-              <Calculator className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Calculator className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className={`text-2xl font-bold ${stats.mediaPercentual >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+              <div className={`text-2xl font-bold ${stats.mediaPercentual >= 0 ? 'text-ok' : 'text-bad'}`}>
                 {stats.mediaPercentual.toFixed(1)}%
               </div>
-              <p className="text-xs text-gray-500 dark:text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 valorização média
               </p>
             </CardContent>
@@ -173,16 +173,16 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
 
           <Card className="border-0 dark:border shadow-sm dark:bg-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600 dark:text-muted-foreground">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 Valorizados
               </CardTitle>
-              <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-400" />
+              <TrendingUp className="h-4 w-4 text-ok" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+              <div className="text-2xl font-bold text-ok">
                 {stats.positivos}
               </div>
-              <p className="text-xs text-gray-500 dark:text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 de {stats.totalVeiculos} veículos
               </p>
             </CardContent>
@@ -190,16 +190,16 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
 
           <Card className="border-0 dark:border shadow-sm dark:bg-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600 dark:text-muted-foreground">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 Desvalorizados
               </CardTitle>
-              <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-400" />
+              <TrendingDown className="h-4 w-4 text-bad" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-red-600 dark:text-red-400">
+              <div className="text-2xl font-bold text-bad">
                 {stats.negativos}
               </div>
-              <p className="text-xs text-gray-500 dark:text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 de {stats.totalVeiculos} veículos
               </p>
             </CardContent>
@@ -218,13 +218,13 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
         <CardContent>
           {veiculosComFipe.length === 0 ? (
             <div className="text-center py-12">
-              <Calculator className="mx-auto h-12 w-12 text-gray-400 dark:text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-2">
+              <Calculator className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 {hasActiveFilters || veiculos.length === 0 
                   ? 'Nenhum veículo encontrado' 
                   : 'Nenhum dado FIPE disponível'}
               </h3>
-              <p className="text-gray-500 dark:text-muted-foreground">
+              <p className="text-muted-foreground">
                 {hasActiveFilters || veiculos.length === 0
                   ? 'Não foram encontrados veículos com os filtros aplicados. Tente ajustar sua busca.'
                   : 'Para exibir a análise FIPE, é necessário ter veículos com dados de preço FIPE e valor da NF.'}
@@ -252,14 +252,14 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
                       : '-';
 
                     return (
-                      <TableRow key={veiculo.id} className="hover:bg-gray-50 dark:hover:bg-muted/50">
+                      <TableRow key={veiculo.id} className="hover:bg-background dark:hover:bg-muted/50">
                         <TableCell>
                           <div className="space-y-1">
-                            <div className="font-medium text-gray-900 dark:text-foreground">
+                            <div className="font-medium text-foreground">
                               {veiculo.marca} {veiculo.modelo}
                             </div>
                             {veiculo.ano_modelo && (
-                              <div className="text-sm text-gray-500 dark:text-muted-foreground">
+                              <div className="text-sm text-muted-foreground">
                                 {veiculo.ano_modelo}
                               </div>
                             )}
@@ -279,14 +279,14 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
                         </TableCell>
 
                         <TableCell>
-                          <div className="font-medium text-blue-600 dark:text-blue-400">
+                          <div className="font-medium text-primary">
                             {formatCurrency(veiculo.preco_fipe!)}
                           </div>
                         </TableCell>
 
                         <TableCell>
                           <div className={`font-medium flex items-center gap-2 ${
-                            diferenca >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                            diferenca >= 0 ? 'text-ok' : 'text-bad'
                           }`}>
                             {getValorizacaoIcon(veiculo.preco_fipe!, veiculo.preco_nf!)}
                             {formatCurrency(Math.abs(diferenca))}
@@ -298,7 +298,7 @@ export function FrotasFipe({ veiculos, loading, hasActiveFilters = false }: Frot
                         </TableCell>
 
                         <TableCell>
-                          <div className="font-medium text-purple-600 dark:text-purple-400">
+                          <div className="font-medium text-primary">
                             {percentualTabela}
                           </div>
                         </TableCell>

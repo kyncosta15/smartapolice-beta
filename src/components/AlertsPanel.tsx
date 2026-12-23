@@ -55,28 +55,28 @@ export const AlertsPanel = () => {
   const getAlertIcon = (type: string) => {
     switch (type) {
       case 'expiring':
-        return <Calendar className="h-5 w-5 text-orange-600" />;
+        return <Calendar className="h-5 w-5 text-warn" />;
       case 'cost':
-        return <DollarSign className="h-5 w-5 text-red-600" />;
+        return <DollarSign className="h-5 w-5 text-bad" />;
       case 'duplicate':
-        return <FileText className="h-5 w-5 text-blue-600" />;
+        return <FileText className="h-5 w-5 text-primary" />;
       case 'review':
-        return <Clock className="h-5 w-5 text-purple-600" />;
+        return <Clock className="h-5 w-5 text-primary" />;
       case 'underused':
-        return <AlertTriangle className="h-5 w-5 text-yellow-600" />;
+        return <AlertTriangle className="h-5 w-5 text-warn" />;
       default:
-        return <AlertTriangle className="h-5 w-5 text-gray-600" />;
+        return <AlertTriangle className="h-5 w-5 text-muted-foreground" />;
     }
   };
 
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case 'high':
-        return <Badge className="bg-red-100 text-red-700 hover:bg-red-100">Alta</Badge>;
+        return <Badge className="bg-bad-bg text-bad hover:bg-bad-bg">Alta</Badge>;
       case 'medium':
-        return <Badge className="bg-orange-100 text-orange-700 hover:bg-orange-100">Média</Badge>;
+        return <Badge className="bg-warn-bg text-warn hover:bg-warn-bg">Média</Badge>;
       case 'low':
-        return <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">Baixa</Badge>;
+        return <Badge className="bg-soft text-primary hover:bg-soft">Baixa</Badge>;
       default:
         return <Badge variant="secondary">Normal</Badge>;
     }
@@ -97,49 +97,49 @@ export const AlertsPanel = () => {
     <div className="space-y-6">
       {/* Resumo de Alertas */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-red-50 border-red-200">
+        <Card className="bg-bad-bg border-bad/30">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
-              <AlertTriangle className="h-8 w-8 text-red-600" />
+              <AlertTriangle className="h-8 w-8 text-bad" />
               <div>
-                <div className="text-2xl font-bold text-red-700">2</div>
-                <div className="text-sm text-red-600">Alta Prioridade</div>
+                <div className="text-2xl font-bold text-bad">2</div>
+                <div className="text-sm text-bad">Alta Prioridade</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-orange-50 border-orange-200">
+        <Card className="bg-warn-bg border-warn/30">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warn" />
               <div>
-                <div className="text-2xl font-bold text-orange-700">1</div>
-                <div className="text-sm text-orange-600">Média Prioridade</div>
+                <div className="text-2xl font-bold text-warn">1</div>
+                <div className="text-sm text-warn">Média Prioridade</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-soft border-primary/30">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
-              <FileText className="h-8 w-8 text-blue-600" />
+              <FileText className="h-8 w-8 text-primary" />
               <div>
-                <div className="text-2xl font-bold text-blue-700">2</div>
-                <div className="text-sm text-blue-600">Baixa Prioridade</div>
+                <div className="text-2xl font-bold text-primary">2</div>
+                <div className="text-sm text-primary">Baixa Prioridade</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-green-50 border-green-200">
+        <Card className="bg-ok-bg border-ok/30">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
-              <CheckCircle2 className="h-8 w-8 text-green-600" />
+              <CheckCircle2 className="h-8 w-8 text-ok" />
               <div>
-                <div className="text-2xl font-bold text-green-700">12</div>
-                <div className="text-sm text-green-600">Resolvidos (30d)</div>
+                <div className="text-2xl font-bold text-ok">12</div>
+                <div className="text-sm text-ok">Resolvidos (30d)</div>
               </div>
             </div>
           </CardContent>
@@ -160,14 +160,14 @@ export const AlertsPanel = () => {
                     {getAlertIcon(alert.type)}
                     <div className="flex-1">
                       <div className="flex items-center space-x-3 mb-2">
-                        <h3 className="font-semibold text-gray-900">{alert.title}</h3>
+                        <h3 className="font-semibold text-foreground">{alert.title}</h3>
                         {getPriorityBadge(alert.priority)}
-                        <Badge variant="outline" className="bg-gray-50">
+                        <Badge variant="outline" className="bg-background">
                           {getAlertTypeLabel(alert.type)}
                         </Badge>
                       </div>
-                      <p className="text-gray-600 mb-2">{alert.description}</p>
-                      <div className="text-sm text-gray-500">
+                      <p className="text-muted-foreground mb-2">{alert.description}</p>
+                      <div className="text-sm text-muted-foreground">
                         Criado em: {new Date(alert.date).toLocaleDateString('pt-BR')}
                       </div>
                     </div>

@@ -29,18 +29,18 @@ export function PolicySmartHeader({ policy, installmentsSummary }: PolicySmartHe
   const statusConfig = {
     ok: {
       label: 'Em dia',
-      color: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
+      color: 'bg-ok-bg text-ok border-ok/30',
       icon: CheckCircle2,
-      iconColor: 'text-emerald-500',
+      iconColor: 'text-ok',
       message: total > 0 
         ? `Todas as ${pagas} parcelas pagas estão em dia.`
         : 'Nenhuma parcela registrada.',
     },
     attention: {
       label: 'Atenção',
-      color: 'bg-amber-500/10 text-amber-700 border-amber-200',
+      color: 'bg-warn-bg text-warn border-warn/30',
       icon: AlertCircle,
-      iconColor: 'text-amber-500',
+      iconColor: 'text-warn',
       message: `Você possui ${atrasadas} parcela${atrasadas > 1 ? 's' : ''} em atraso que exige${atrasadas > 1 ? 'm' : ''} atenção imediata.`,
     },
     critical: {
@@ -68,7 +68,7 @@ export function PolicySmartHeader({ policy, installmentsSummary }: PolicySmartHe
     <div className="space-y-5">
       {/* Status + Dynamic Message */}
       <div className="flex items-start gap-4">
-        <div className={`p-2.5 rounded-xl ${overallStatus === 'ok' ? 'bg-emerald-500/10' : overallStatus === 'attention' ? 'bg-amber-500/10' : 'bg-destructive/10'}`}>
+        <div className={`p-2.5 rounded-xl ${overallStatus === 'ok' ? 'bg-ok-bg' : overallStatus === 'attention' ? 'bg-warn-bg' : 'bg-destructive/10'}`}>
           <StatusIcon className={`h-6 w-6 ${config.iconColor}`} />
         </div>
         <div className="flex-1 min-w-0">
@@ -92,7 +92,7 @@ export function PolicySmartHeader({ policy, installmentsSummary }: PolicySmartHe
         </div>
         <div className="bg-card rounded-xl border border-border p-3.5">
           <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-1">Já Pago</p>
-          <p className="text-base font-bold text-emerald-600">{percentPago}%</p>
+          <p className="text-base font-bold text-ok">{percentPago}%</p>
         </div>
         <div className="bg-card rounded-xl border border-border p-3.5">
           <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-1">Parcelas</p>

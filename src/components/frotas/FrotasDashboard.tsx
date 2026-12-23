@@ -120,11 +120,11 @@ export function FrotasDashboard({ kpis, veiculos, allVeiculos, loading, searchLo
                   </p>
                   <div className="space-y-1.5 pt-1 border-t border-border">
                     <div className="flex items-center gap-2 text-xs">
-                      <Gauge className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Gauge className="h-3.5 w-3.5 text-ok" />
                       <span><strong>OK</strong> — mais de 30 dias para vencer</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
-                      <Gauge className="h-3.5 w-3.5 text-yellow-500" />
+                      <Gauge className="h-3.5 w-3.5 text-warn" />
                       <span><strong>Atenção</strong> — vence em 30 dias ou menos</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
@@ -150,9 +150,9 @@ export function FrotasDashboard({ kpis, veiculos, allVeiculos, loading, searchLo
         <CardContent className="p-3 md:p-4 pt-0 space-y-4">
           {/* Alert quando busca não retorna resultados */}
           {noResultsFound && (
-            <Alert className="border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/20">
-              <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-              <AlertDescription className="text-amber-800 dark:text-amber-200">
+            <Alert className="border-warn/30 bg-warn-bg">
+              <AlertTriangle className="h-4 w-4 text-warn" />
+              <AlertDescription className="text-warn dark:text-amber-200">
                 <strong>Nenhum resultado encontrado para "{filters.search}"</strong>
                 <p className="text-sm mt-1">Mostrando todos os {allVeiculos.length} veículos disponíveis. Ajuste sua busca para filtrar os resultados.</p>
               </AlertDescription>

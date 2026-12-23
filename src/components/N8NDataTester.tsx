@@ -162,7 +162,7 @@ export function N8NDataTester() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="h-5 w-5 text-blue-600" />
+            <AlertCircle className="h-5 w-5 text-primary" />
             Testador de Dados N8N
           </CardTitle>
           <CardDescription>
@@ -172,12 +172,12 @@ export function N8NDataTester() {
 
         <CardContent className="space-y-4">
           {/* Status do usuário */}
-          <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
+          <div className="flex items-center gap-2 p-3 bg-soft rounded-lg">
             <Badge variant={user?.id ? "default" : "destructive"}>
               {user?.id ? "Logado" : "Não logado"}
             </Badge>
             {user?.id && (
-              <span className="text-sm text-blue-700">
+              <span className="text-sm text-primary">
                 User ID: {user.id}
               </span>
             )}
@@ -218,9 +218,9 @@ export function N8NDataTester() {
 
           {/* Resultado */}
           {result && (
-            <Card className="bg-green-50 border-green-200">
+            <Card className="bg-ok-bg border-ok/30">
               <CardHeader>
-                <CardTitle className="text-green-700 flex items-center gap-2">
+                <CardTitle className="text-ok flex items-center gap-2">
                   <CheckCircle className="h-5 w-5" />
                   Processamento Bem-sucedido
                 </CardTitle>
@@ -242,15 +242,15 @@ export function N8NDataTester() {
 
           {/* Erro */}
           {error && (
-            <Card className="bg-red-50 border-red-200">
+            <Card className="bg-bad-bg border-bad/30">
               <CardHeader>
-                <CardTitle className="text-red-700 flex items-center gap-2">
+                <CardTitle className="text-bad flex items-center gap-2">
                   <AlertCircle className="h-5 w-5" />
                   Erro no Processamento
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-red-600">{error}</p>
+                <p className="text-sm text-bad">{error}</p>
               </CardContent>
             </Card>
           )}
